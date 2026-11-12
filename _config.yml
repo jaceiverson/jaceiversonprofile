@@ -5,9 +5,10 @@ exclude:
   - requirements.txt  # local Python dependencies
   - venv/  # local Python environment
   - README.md  # repository notes
-  - tools/   # local helpers, not part of the site: Cardoku's Apps Script and the Rook test bench
+  - tools/   # local helpers, not part of the site: Cardoku's Apps Script and the Rook and Hearts test benches
   - games/rook-practice.local.html  # private practice launcher; keep in GitHub, not the published site
   - games/rook-report-preview.html  # local review page; keep in GitHub, not the published site
+  - games/hearts-practice.local.html  # private Hearts practice launcher; keep in GitHub, not the published site
   - games/camels-final-screen.html  # local-only final results preview
   - games/camels-final-reveal.local.html  # local-only interactive end-of-game modal preview
   - games/camels-art-preview.html  # local-only art comparison

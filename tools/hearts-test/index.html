@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+  Hearts Test Bench (in the repo, but _config.yml keeps tools/ off the live site)
+
+  Loads the current games/hearts.html (with js/hearts-engine.js and js/hearts.js) into four player frames
+  on one screen, joins them to one online game, and lets bots play any seat. The game files are read fresh
+  on every New Game, so this always tests the latest code. Timings are patched in the frames only; the
+  real files are never changed. Online play goes through the PeerJS cloud server, so this needs internet.
+
+  Run it with tools/hearts-test/run.sh. The rules tests are separate: node --test tools/hearts-test/engine.test.cjs
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearts Test Bench</title>
+  <style>
+    :root {
+      --navy: #143642;
+      --grey: #555c6d;
+      --line: #c4c8d2;
+      --bg: #eef0f3;
+      --accent: #139a43;
+      --warm: #FCF9EE;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font: 14px/1.4 Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--grey);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      padding: 0.6rem 1rem;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    header h1 { font-size: 1rem; margin: 0 0.5rem 0 0; }
+    header label { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+    header input[type=text] { width: 15rem; }
+    header input[type=number] { width: 4.5rem; }
+    header input, header select { font: inherit; padding: 0.15rem 0.35rem; border-radius: 4px; border: 0; }
+    header input[type=checkbox] { accent-color: var(--accent); }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      border: 0;
+      cursor: pointer;
+      background: #fff;
+      color: var(--navy);
+    }
+
+    button.primary { background: var(--accent); color: #fff; }
+    .spacer { flex: 1; }
+
+    #status {
+      padding: 0.4rem 1rem;
+      background: var(--warm);
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+      font-weight: 600;
+      min-height: 2rem;
+    }
+
+    #grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      min-height: 0;
+    }
+
+    /* One player blown up to the whole grid */
+    #grid.focused { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    #grid.focused .seat:not(.focus) { display: none; }
+
+    .seat {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(20, 54, 66, 0.15);
+    }
+
+    .seat-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.3rem 0.6rem;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .seat-bar .name { margin-right: auto; }
+    .seat-bar label { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 500; }
+    .seat-bar button { padding: 0.1rem 0.6rem; border: 1px solid var(--line); }
+    .seat iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>♥️ Hearts Test Bench</h1>
+    <label>Players <input type="text" id="names" value="Jace, Mom, Dad, Sis" title="Host first, then the three guests"></label>
+    <label title="Points that end the game (lowest score wins)">Play to <input type="number" id="target" value="50" min="10" step="5"></label>
+    <label>Speed
+      <select id="speed">
+        <option value="fast">Fast</option>
+        <option value="normal">Normal (real game)</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="liveScores"> Live scores</label>
+    <label><input type="checkbox" id="gameLog"> Game log</label>
+    <label title="Bots won't acknowledge the scorecard, so you can look at it"><input type="checkbox" id="pauseHand"> Pause after each hand</label>
+    <span class="spacer"></span>
+    <button type="button" id="voiceBtn" title="Gives every player a fake mic (a pulsing tone, muted on playback) and joins them all to voice">🎙️ Fake Voice Test</button>
+    <button type="button" id="pauseBtn">Pause Bots</button>
+    <button type="button" class="primary" id="newBtn">New Game</button>
+  </header>
+  <div id="status">Click New Game to start.</div>
+  <div id="grid"></div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const grid = $('grid');
+      const statusEl = $('status');
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+      // Constants in js/hearts.js that the bench overrides, per speed
+      const SPEEDS = {
+        fast: { TRICK_PAUSE: 250, SHUFFLE_MS: 150, DEAL_MS: 40 },
+        normal: {}
+      };
+      const BOT_TICK = 120;
+
+      let seats = [];        // { el, frame, bot (checkbox), name }
+      let paused = false;
+      let runId = 0;         // bumps on New Game so an older setup loop stops
+      let ticker = null;
+
+      const setStatus = text => { statusEl.textContent = text; };
+      const doc = seat => seat.frame.contentDocument;
+
+      async function fetchText(path) {
+        const res = await fetch(path, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Couldn't load ${path} (${res.status})`);
+        return res.text();
+      }
+
+      // Reads hearts.html and its two scripts, patches the timings and the leave-page prompt, and inlines
+      // them into the page with a base URL so relative paths work and no analytics
+      async function loadGame() {
+        const [html, engine, script] = await Promise.all(['/games/hearts.html', '/js/hearts-engine.js', '/js/hearts.js'].map(fetchText));
+        let page = script;
+        for (const [name, value] of Object.entries(SPEEDS[$('speed').value])) {
+          const re = new RegExp(`const ${name} = \\d+;`);
+          if (!re.test(page)) throw new Error(`js/hearts.js no longer has "const ${name} = <number>;" — update the bench`);
+          page = page.replace(re, `const ${name} = ${value};`);
+        }
+        page = page.replace("window.addEventListener('beforeunload'", "window.addEventListener('hearts-bench-no-beforeunload'");
+        const inline = (doc, file, js) => {
+          const re = new RegExp(`<script src="\\.\\./js/${file.replace('.', '\\.')}[^"]*"><\/script>`);
+          if (!re.test(doc)) throw new Error(`hearts.html no longer loads js/${file} — update the bench`);
+          return doc.replace(re, () => `<script>${js}<\/script>`);
+        };
+        // Site-root paths for ../ links, since Chrome's preloader can fetch them before it sees <base>
+        return inline(inline(html, 'hearts-engine.js', engine), 'hearts.js', page)
+          .replace(/(src|href)="\.\.\//g, '$1="/')
+          .replace(/url\('\.\.\//g, "url('/")
+          .replace('<head>', '<head><base href="/games/">')
+          .replace('https://www.googletagmanager.com/gtag/js', 'about:blank');
+      }
+
+      function buildSeats(names, html) {
+        grid.innerHTML = '';
+        grid.classList.remove('focused');
+        seats = names.map((name, i) => {
+          const el = document.createElement('div');
+          el.className = 'seat';
+          el.innerHTML = `<div class="seat-bar">
+              <span class="name"></span>
+              <label><input type="checkbox" checked> Bot</label>
+              <button type="button">Focus</button>
+            </div>
+            <iframe allow="autoplay; microphone; clipboard-write" title="${i === 0 ? 'Host' : 'Player ' + (i + 1)}"></iframe>`;
+          el.querySelector('.name').textContent = `${name}${i === 0 ? ' (host)' : ''}`;
+          const frame = el.querySelector('iframe');
+          frame.srcdoc = html;
+          el.querySelector('button').addEventListener('click', e => {
+            const on = !el.classList.contains('focus');
+            seats.forEach(s => s.el.classList.remove('focus'));
+            el.classList.toggle('focus', on);
+            grid.classList.toggle('focused', on);
+            e.target.textContent = on ? 'Show All' : 'Focus';
+            seats.forEach(s => { if (s.el !== el) s.el.querySelector('button').textContent = 'Focus'; });
+          });
+          grid.appendChild(el);
+          return { el, frame, name, bot: el.querySelector('input') };
+        });
+      }
+
+      // Waits until check() returns something truthy (or gives up)
+      async function waitFor(check, ms, run) {
+        for (let t = 0; t < ms; t += 100) {
+          if (run !== runId) return null;
+          try { const v = check(); if (v) return v; } catch (e) { /* frame still loading */ }
+          await sleep(100);
+        }
+        return null;
+      }
+
+      async function newGame() {
+        const run = ++runId;
+        clearInterval(ticker);
+        const names = $('names').value.split(',').map(s => s.trim()).filter(Boolean);
+        if (names.length !== 4 || new Set(names.map(n => n.toLowerCase())).size !== 4) {
+          setStatus('Enter four different player names, separated by commas.');
+          return;
+        }
+
+        setStatus('Loading the game…');
+        let html;
+        try { html = await loadGame(); } catch (e) { setStatus(e.message); return; }
+        buildSeats(names, html);
+
+        // Host
+        const host = seats[0];
+        if (!await waitFor(() => doc(host).getElementById('hostBtn'), 8000, run)) return setStatus('The host frame never loaded.');
+        doc(host).getElementById('nameInput').value = host.name;
+        doc(host).getElementById('hostBtn').click();
+        setStatus('Hosting…');
+        const code = await waitFor(() => {
+          const el = doc(host).querySelector('#onlineMsg strong');
+          return el && /^[a-z0-9]{6}$/.test(el.textContent) && el.textContent;
+        }, 15000, run);
+        if (!code) return run === runId && setStatus("Couldn't create a game. Is PeerJS reachable (ad blocker, offline)?");
+        const h = doc(host);
+        h.querySelector('[data-option=live]').checked = $('liveScores').checked;
+        h.querySelector('[data-option=log]').checked = $('gameLog').checked;
+        h.querySelectorAll('[data-option]').forEach(box => box.dispatchEvent(new Event('change')));
+        // Shorter game: a custom point total through the real Game Type controls
+        h.getElementById('gameGoalMode').value = 'points';
+        h.getElementById('gameGoalMode').dispatchEvent(new Event('change'));
+        h.getElementById('gameGoalValue').value = String(Number($('target').value) || 50);
+        h.getElementById('gameGoalValue').dispatchEvent(new Event('input'));
+
+        // Guests
+        for (const guest of seats.slice(1)) {
+          setStatus(`Game ${code}: ${guest.name} is joining…`);
+          if (!await waitFor(() => doc(guest).getElementById('joinBtn'), 8000, run)) return;
+          doc(guest).getElementById('nameInput').value = guest.name;
+          doc(guest).getElementById('joinInput').value = code;
+          doc(guest).getElementById('joinBtn').click();
+          if (!await waitFor(() => /Connected/.test(doc(guest).getElementById('onlineMsg').textContent), 15000, run)) {
+            return run === runId && setStatus(`${guest.name} couldn't join game ${code}.`);
+          }
+        }
+
+        if (!await waitFor(() => !doc(host).getElementById('startBtn').disabled, 8000, run)) return;
+        doc(host).getElementById('startBtn').click();
+        // Skip the page header so each frame opens on the table
+        seats.forEach(seat => doc(seat).getElementById('game').scrollIntoView());
+        ticker = setInterval(tick, BOT_TICK);
+      }
+
+      // ---------- Bots ----------
+      // Bots only click what a real player would see, so they exercise the real page and connections.
+
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+
+      function botStep(d) {
+        const q = s => d.querySelector(s);
+        const click = el => { if (el) el.click(); };
+
+        if (q('[data-act="score-seen"]')) return $('pauseHand').checked ? null : click(q('[data-act="score-seen"]'));
+        if (q('[data-act=pass]')) {
+          // Pick three random cards, then pass them
+          if (d.querySelectorAll('#hand .hearts-card.sel').length < 3) return click(pick([...d.querySelectorAll('#hand .hearts-card.live:not(.sel)')]));
+          return click(q('[data-act=pass]'));
+        }
+        if (q('[data-act=confirm-play]')) return click(q('[data-act=confirm-play]'));
+        const live = [...d.querySelectorAll('#hand .hearts-card.live')];
+        if (live.length) click(pick(live));
+      }
+
+      // ---------- Voice ----------
+      // Each frame gets a fake microphone: a quiet tone that "talks" for a second every four seconds,
+      // staggered by player so the green speaking glow moves around the table. Playback is muted.
+      let voiceTesting = false;
+
+      function fakeVoice() {
+        voiceTesting = true;
+        seats.forEach((seat, i) => {
+          const w = seat.frame.contentWindow;
+          const play = w.HTMLMediaElement.prototype.play;
+          w.HTMLMediaElement.prototype.play = function () { this.muted = true; return play.call(this); };
+          w.navigator.mediaDevices.getUserMedia = async () => {
+            const ctx = new w.AudioContext();
+            ctx.resume();
+            const tone = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const out = ctx.createMediaStreamDestination();
+            tone.frequency.value = 220 + 110 * i;
+            gain.gain.value = 0;
+            tone.connect(gain).connect(out);
+            tone.start();
+            w.setTimeout(() => w.setInterval(() => {
+              gain.gain.value = 0.5;
+              w.setTimeout(() => { gain.gain.value = 0; }, 1000);
+            }, 4000), i * 1000);
+            return out.stream;
+          };
+          const join = doc(seat).getElementById('voiceJoinBtn');
+          if (join && !join.hidden) join.click();
+        });
+      }
+
+      // "Name: links/3, talking" for each player, from what's actually on their page
+      function voiceReport() {
+        return seats.map(seat => {
+          const d = doc(seat);
+          const links = d.querySelectorAll('body > audio').length;
+          const talking = d.querySelector('.hearts-seat.speaking, .hearts-lobby-seat.speaking') ? ' 🟢' : '';
+          return `${seat.name} ${links}/3${talking}`;
+        }).join(' · ');
+      }
+
+      function tick() {
+        let hostStatus = '';
+        try { hostStatus = doc(seats[0]).getElementById('status').textContent; } catch (e) { /* reloading */ }
+        const over = /wins? the game|tie for the win/.test(hostStatus);
+        const handDone = /is done|acknowledged/.test(hostStatus);
+
+        if (!paused && !over) {
+          seats.forEach(seat => {
+            if (!seat.bot.checked) return;
+            try { botStep(doc(seat)); } catch (e) { /* frame mid-render */ }
+          });
+        }
+
+        let text = hostStatus ? `Host sees: ${hostStatus}` : 'Starting…';
+        if (voiceTesting) { try { text += `  |  Voice links: ${voiceReport()}`; } catch (e) { /* reloading */ } }
+        if (over) text += '  —  Game over. Scroll the frames to see the summary and full game log, or click New Game.';
+        else if (handDone && $('pauseHand').checked) text += '  —  Paused after the hand. Click "I\'ve checked the scorecard" in each frame to keep going.';
+        else if (paused) text += '  —  Bots paused.';
+        setStatus(text);
+      }
+
+      $('newBtn').addEventListener('click', () => { voiceTesting = false; newGame(); });
+      $('voiceBtn').addEventListener('click', fakeVoice);
+      $('pauseBtn').addEventListener('click', () => {
+        paused = !paused;
+        $('pauseBtn').textContent = paused ? 'Resume Bots' : 'Pause Bots';
+      });
+
+      newGame();
+    })();
+  </script>
+</body>
+
+</html>

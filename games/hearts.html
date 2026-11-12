@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    const heartsParams = new URLSearchParams(location.search);
+    if (heartsParams.get('embed') === '1') document.documentElement.classList.add('hearts-embed');
+    if (heartsParams.get('localPractice') === '1') document.documentElement.classList.add('hearts-private-practice');
+  </script>
+  <title>Hearts — Jace Iverson</title>
+  <meta name="description" content="Play Hearts online with three friends: pass three cards, dodge the Queen of Spades, or shoot the moon.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Bump ?v= whenever the CSS changes, or phones can pair new HTML with a stale cached stylesheet -->
+  <link rel="stylesheet" href="../css/style.css?v=5">
+  <link rel="stylesheet" href="../css/hearts.css?v=2">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'UA-175301597-1');
+  </script>
+  <!-- PeerJS: browser-to-browser connection for online play (no server of our own needed) -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="../js/game-voice.js?v=1"></script>
+  <script src="../js/game-dialogs.js?v=1"></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-brand">Jace Iverson</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar-nav" id="navMenu">
+          <li><a href="/" class="navbar-link">Home</a></li>
+          <li><a href="/projects" class="navbar-link">Projects</a></li>
+          <li><a href="/games/" class="navbar-link active">Games</a></li>
+          <li><a href="/resume" class="navbar-link">Resume</a></li>
+          <li><a href="/links" class="navbar-link">Links</a></li>
+          <li><a href="mailto:iverson.jace@gmail.com" class="navbar-link navbar-cta">Email Me</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page header photo: inline background-image so url() is resolved from this HTML file (not css/style.css). -->
+  <div class="page-header">
+    <div class="page-header-media" style="background-image: url('../img/snowbasin-images/tail-lights.jpeg');"
+      role="presentation" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a></nav>
+      <h1>Hearts</h1>
+      <p>The classic trick-taking card game. Dodge the hearts and the Queen of Spades, or take them all and shoot the moon.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="hearts" id="game">
+
+        <div class="hearts-online" id="onlinePanel" hidden>
+          <span class="hearts-online-msg" id="onlineMsg" aria-live="polite"></span>
+          <span class="hearts-voice-msg" id="voiceMsg" role="alert" hidden></span>
+          <span class="hearts-options" id="practiceOptions" hidden>
+            <label class="hearts-toggle" title="Show or hide the trick-by-trick log during practice">
+              <input type="checkbox" id="practiceLog"> Game log
+            </label>
+          </span>
+          <!-- Opt-in voice chat (js/game-voice.js) -->
+          <span class="hearts-voice" id="voiceControls" hidden>
+            <button type="button" class="btn btn-outline btn-sm" id="voiceJoinBtn">🎙️ Join Voice</button>
+            <button type="button" class="btn btn-outline btn-sm" id="voiceMuteBtn" hidden>Mute</button>
+            <button type="button" class="btn btn-outline btn-sm" id="voiceLeaveBtn" hidden>Leave Voice</button>
+          </span>
+          <button type="button" class="btn btn-outline btn-sm" id="copyBtn" hidden>Copy Link</button>
+          <button type="button" class="btn btn-outline btn-sm" id="copyPracticeSeedBtn" hidden>Copy deal code</button>
+          <button type="button" class="btn btn-navy btn-sm" id="rejoinBtn" hidden>Rejoin</button>
+          <button type="button" class="btn btn-outline btn-sm" id="leaveBtn" hidden>Leave Game</button>
+        </div>
+
+        <section class="hearts-host-config" id="hostOptions" aria-labelledby="hostConfigTitle" hidden>
+          <h2 id="hostConfigTitle">Game settings</h2>
+          <div class="hearts-host-config-controls">
+            <label class="hearts-game-type-control" for="gameGoalMode"><span>Game type</span>
+              <select id="gameGoalMode">
+                <option value="points100">First to 100, lowest score wins (default)</option>
+                <option value="points">Play to a different point total</option>
+                <option value="hands">Set number of hands</option>
+              </select>
+            </label>
+            <label class="hearts-game-goal-value" id="gameGoalValueRow" for="gameGoalValue" hidden>
+              <span id="gameGoalValueLabel">Point total</span>
+              <input id="gameGoalValue" type="number" min="10" max="1000" step="1" value="50">
+            </label>
+            <label class="hearts-toggle" title="Show the points each player has taken during the hand">
+              <input type="checkbox" data-option="live"> Live scores
+            </label>
+            <label class="hearts-toggle" title="Let everyone look back at every trick: who played what and who took it">
+              <input type="checkbox" data-option="log"> Game log
+            </label>
+          </div>
+          <p class="hearts-host-config-note">Game Type is set before the first deal. Live Scores and Game Log can be changed during play.</p>
+        </section>
+
+        <div class="hearts-idle" id="idle">
+          <section class="hearts-start-panel" aria-labelledby="modeTitle">
+            <h2 id="modeTitle">Play Hearts</h2>
+            <div class="hearts-name">
+              <label class="hearts-modal-label" for="nameInput">Your name</label>
+              <input type="text" id="nameInput" maxlength="16" placeholder="Name" autocomplete="off" data-1p-ignore data-lpignore="true">
+              <p class="hearts-name-error" id="nameError" hidden>Enter your name first.</p>
+            </div>
+            <div class="hearts-modes">
+              <div class="hearts-mode">
+                <span class="hearts-mode-icon">♥️</span><strong>Host a Game</strong>
+                <span class="hearts-mode-desc">Start a table and invite three friends.</span>
+                <button type="button" class="btn btn-navy btn-sm" id="hostBtn">Host a Game</button>
+              </div>
+              <div class="hearts-mode hearts-practice-mode" id="practiceModeCard">
+                <span class="hearts-mode-icon">🃏</span><strong>Practice</strong>
+                <span class="hearts-mode-desc">Play with three computer players. Reuse a deal code to replay the same cards.</span>
+                <label class="hearts-modal-label hearts-practice-seed-label" for="practiceSeedInput">Deal code (optional)</label>
+                <input type="text" id="practiceSeedInput" maxlength="12" placeholder="New random deal" autocomplete="off" spellcheck="false">
+                <label class="hearts-practice-rig"><input type="checkbox" id="practiceMoon"> Shoot the moon test hand</label>
+                <span class="hearts-practice-rig-note" id="practiceMoonNote" hidden>Gives you the Ace of Clubs and every heart but the 2, and skips the pass on that hand. Take the first trick with the Ace, then lead hearts.</span>
+                <button type="button" class="btn btn-primary btn-sm" id="practiceBtn">Start Practice</button>
+              </div>
+              <div class="hearts-mode">
+                <span class="hearts-mode-icon">🌐</span><strong>Join a Game</strong>
+                <span class="hearts-mode-desc">Got a code or link from the host?</span>
+                <div class="hearts-join"><input type="text" id="joinInput" placeholder="Game code" aria-label="Game code" autocomplete="off"><button type="button" class="btn btn-primary btn-sm" id="joinBtn">Join</button></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="lobby" hidden>
+          <div class="hearts-status" id="lobbyStatus" aria-live="polite"></div>
+          <div class="hearts-lobby-table" id="lobbySeats"></div>
+          <p class="hearts-lobby-hint" id="lobbyHint"></p>
+          <div class="hearts-lobby-actions" id="lobbyActions">
+            <button type="button" class="btn btn-outline btn-sm" id="shuffleBtn">Shuffle Seats</button>
+            <button type="button" class="btn btn-primary btn-sm" id="startBtn">Start Game</button>
+          </div>
+        </div>
+
+        <div id="table" hidden>
+          <div class="hearts-table-tools" id="tableTools">
+            <button type="button" class="btn btn-outline btn-sm" id="scoreDialogOpen" disabled>Score sheet</button>
+            <button type="button" class="btn btn-outline btn-sm" id="logDialogOpen" hidden>Game log</button>
+          </div>
+          <div class="hearts-desktop-layout" id="desktopLayout">
+            <div class="hearts-scoreboard" id="scoreboard"></div>
+            <div class="hearts-status" id="status" aria-live="polite"></div>
+            <div class="hearts-felt" id="felt"></div>
+            <div class="hearts-actions" id="actions"></div>
+            <div class="hearts-hand-preferences">
+              <label class="hearts-toggle hearts-confirm-card-toggle"><input type="checkbox" id="confirmCardBeforePlayToggle"> Confirm card before play</label>
+            </div>
+            <div class="hearts-hand" id="hand"></div>
+            <div class="hearts-hand-sorting" id="handSorting"></div>
+            <div class="hearts-hand-hint" id="handHint"></div>
+            <div class="hearts-last" id="lastTrick"></div>
+          </div>
+        </div>
+
+        <dialog class="hearts-data-dialog" id="scoreDialog" aria-labelledby="scoreDialogTitle">
+          <div class="hearts-data-dialog-inner">
+            <div class="hearts-data-dialog-heading">
+              <h2 id="scoreDialogTitle">Score sheet</h2><button type="button" class="btn btn-outline btn-sm"
+                data-dialog-close aria-label="Close dialog">×</button>
+            </div>
+            <div class="hearts-history" id="history"></div>
+          </div>
+        </dialog>
+        <dialog class="hearts-data-dialog" id="logDialog" aria-labelledby="logDialogTitle">
+          <div class="hearts-data-dialog-inner">
+            <div class="hearts-data-dialog-heading">
+              <h2 id="logDialogTitle">Game log</h2><button type="button" class="btn btn-outline btn-sm"
+                data-dialog-close aria-label="Close dialog">×</button>
+            </div>
+            <div class="hearts-history hearts-log" id="gameLog"></div>
+          </div>
+        </dialog>
+        <dialog class="hearts-data-dialog hearts-passed-dialog" id="passedCardsDialog"
+          aria-labelledby="passedCardsDialogTitle">
+          <div class="hearts-data-dialog-inner">
+            <div class="hearts-data-dialog-heading">
+              <h2 id="passedCardsDialogTitle">Passed cards</h2><button type="button"
+                class="btn btn-outline btn-sm" data-dialog-close aria-label="Close dialog">×</button>
+            </div>
+            <div class="hearts-passed-cards" id="passedCardList"></div>
+          </div>
+        </dialog>
+
+        <details class="hearts-rules-text hearts-section" data-section="rules">
+          <summary class="section-header">
+            <h2>How to Play</h2>
+            <div class="section-divider"></div>
+            <p class="text-muted">The deck, passing, tricks, scoring, playing online</p>
+          </summary>
+
+          <h3>The Goal</h3>
+          <p>Four players, every player for themselves, and the lowest score wins. Each hand, try not to win
+            tricks that hold hearts or the Queen of Spades. Or take every one of them and shoot the moon.</p>
+
+          <h3>The Deck</h3>
+          <p>A standard 52-card deck. Aces are high and 2s are low. There is no trump suit. Everyone gets 13 cards,
+            and the deal moves one seat to the left each hand.</p>
+
+          <h3>Passing</h3>
+          <ol>
+            <li>After looking at your hand, pick three cards to pass face down. Nobody sees what they were passed
+              until everyone has passed.</li>
+            <li>The direction changes every hand: first hand to the <strong>left</strong>, second to the
+              <strong>right</strong>, third <strong>across</strong>, and on the fourth hand everyone
+              <strong>keeps</strong> their cards. Then it starts over.</li>
+          </ol>
+
+          <h3>Playing Tricks</h3>
+          <ol>
+            <li>Whoever has the 2 of Clubs after the pass leads it to start the first trick.</li>
+            <li>You must follow the suit that was led. If you can't, play any card, except that nobody can play a
+              heart or the Queen of Spades on the first trick (unless that's all they have).</li>
+            <li>The highest card of the suit led wins the trick, and the winner leads the next one.</li>
+            <li>Hearts can't be led until a heart or the Queen of Spades has been played (that's "breaking"
+              hearts), unless you have nothing but hearts left. The Queen of Spades can be led any time.</li>
+          </ol>
+
+          <h3>Scoring</h3>
+          <ul>
+            <li>Each heart you take is 1 point and the Queen of Spades is 13. That's 26 points every hand.</li>
+            <li><strong>Shooting the moon:</strong> take all 13 hearts and the Queen of Spades and you score 0
+              for the hand while everyone else takes 26.</li>
+            <li>The game ends when someone reaches 100 points (or the host's goal, or after the host's number of
+              hands). The lowest score wins. Tied low scores share the win.</li>
+            <li>After each hand, everyone checks the scorecard before the next deal.</li>
+            <li>When the game ends, anyone can download it as a CSV for a spreadsheet: <strong>Hand by Hand</strong>
+              (one row per hand), <strong>Trick by Trick</strong> (one row per trick), or, after a few rounds of
+              <strong>Play Again</strong>, <strong>All Games</strong> from the session. The host can also export the
+              game so far from the Score Sheet at any time.
+            </li>
+          </ul>
+
+          <h3>Playing Online</h3>
+          <p>Enter your name, click <strong>Host a Game</strong>, and send the link to three friends. The host
+            arranges the seats and starts the game. Seats decide who you pass to: the player on your left gets
+            your cards on the first hand. Your browsers connect directly to each other, so the host needs to keep their tab
+            open until the game is done. If anyone else drops, they can rejoin with the same link and the same
+            name.</p>
+
+          <h3>Voice Chat</h3>
+          <p>Want to talk while you play? Click <strong>Join Voice</strong> and allow the microphone. It's opt in:
+            nobody's mic turns on until they click it. You'll hear everyone else who joined, a 🎙️ shows who's in,
+            and a player's seat glows green while they talk. Headphones help keep echo down. Like the game, the
+            audio goes straight between your browsers.</p>
+
+          <h3>Game Options</h3>
+          <p>The host can turn these on or off at any time. Both start off.</p>
+          <ul>
+            <li><strong>Live scores</strong> shows how many points each player has taken during the hand.</li>
+            <li><strong>Game log</strong> lets everyone look back at every trick: who led, what each player played,
+              and who took it. Handy when someone is learning the game.</li>
+          </ul>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">Jace Iverson</span>
+        <div class="footer-links">
+          <a href="https://github.com/jaceiverson" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/jaceiverson" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:iverson.jace@gmail.com">Email</a>
+          <a href="https://buymeacoffee.com/jaceiverson" target="_blank" rel="noopener" class="footer-bmc">☕ Buy me a
+            coffee</a>
+        </div>
+        <span>&copy;
+          <script>document.write(new Date().getFullYear())</script> Jace Iverson
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+  </script>
+  <script src="../js/hearts-engine.js?v=1"></script>
+  <script src="../js/hearts.js?v=2"></script>
+</body>
+
+</html>
