@@ -2,6 +2,7 @@
 exclude:
   - archive/  # old site drafts and templates
   - workflows/  # resume-generation scripts
+  - workers/  # Cloudflare Worker source (deployed with wrangler, not part of the static site)
   - requirements.txt  # local Python dependencies
   - venv/  # local Python environment
   - README.md  # repository notes

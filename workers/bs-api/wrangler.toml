@@ -1,0 +1,9 @@
+name = "bs-api"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+# Only this path runs the Worker; the rest of jaceiverson.com is still served by GitHub Pages.
+routes = [
+  { pattern = "jaceiverson.com/api/bs*", zone_name = "jaceiverson.com" },
+]

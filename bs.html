@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate B.S. Generator — Jace Iverson</title>
+  <meta name="description" content="Generate a random corporate buzzword phrase for your next meeting.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css?v=4">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-175301597-1');
+  </script>
+  <style>
+    .bs-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .bs-phrase {
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bs-comic { margin: 0 0 2.5rem; text-align: center; }
+    .bs-comic img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .bs-comic figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--grey-500); }
+    .bs-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .bs-copied { min-height: 1.4em; font-size: 0.9rem; color: var(--accent); margin: 0.5rem 0 1.5rem; text-align: center; }
+    .bs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .bs-col {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.1rem;
+    }
+    .bs-col h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy-400);
+      margin-bottom: 0.6rem;
+    }
+    .bs-col ul { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; color: var(--grey-700); line-height: 1.6; }
+    .bs-word {
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      background: none;
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 0.05rem 0.35rem;
+      margin-left: -0.35rem;
+      cursor: pointer;
+    }
+    .bs-word:hover { background: var(--navy-50); color: var(--navy); }
+    .bs-word:focus-visible { outline: 2px solid var(--navy-400); outline-offset: 1px; }
+    .bs-word.is-used { background: var(--accent); color: var(--white); font-weight: 600; }
+    .bs-tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--grey-300); margin-bottom: 1.25rem; }
+    .bs-tab {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--grey-700);
+      background: none;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      padding: 0.6rem 1.1rem;
+      cursor: pointer;
+    }
+    .bs-tab:hover { color: var(--navy); }
+    .bs-tab[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--accent); }
+    .bs-tab:focus-visible { outline: 2px solid var(--navy-400); outline-offset: 2px; }
+    .bs-panel-intro { color: var(--grey-700); margin: 0 0 1rem; }
+    .bs-api {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(1rem, 3vw, 1.75rem);
+    }
+    .bs-api h3 { font-size: 0.95rem; color: var(--navy); margin: 1.25rem 0 0.5rem; }
+    .bs-api code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
+    .bs-api pre {
+      background: var(--navy);
+      color: var(--navy-50);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .bs-api-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; color: var(--grey-700); }
+    .bs-api-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--grey-100); vertical-align: top; }
+    .bs-api-table td:first-child { white-space: nowrap; color: var(--navy); }
+    .bs-code { position: relative; }
+    .bs-code pre { padding-right: 5rem; }
+    .bs-code-copy {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--navy-50);
+      background: var(--navy-600);
+      border: 1px solid var(--navy-400);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+    .bs-code-copy:hover { background: var(--navy-400); color: var(--white); }
+    .bs-code-copy:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
+    .bs-try { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+    .bs-api-note { margin-top: 1rem; font-size: 0.85rem; color: var(--grey-500); }
+    .bs-credit { margin-top: 2rem; font-size: 0.9rem; color: var(--grey-500); text-align: center; }
+    .bs-credit a { color: var(--navy-400); }
+    @media (max-width: 768px) {
+      .bs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bs-api-table td { display: block; border-bottom: 0; padding: 0.15rem 0; }
+      .bs-api-table tr { display: block; padding: 0.4rem 0; border-bottom: 1px solid var(--grey-100); }
+      .bs-api-table td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-brand">Jace Iverson</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar-nav" id="navMenu">
+          <li><a href="/" class="navbar-link">Home</a></li>
+          <li><a href="projects" class="navbar-link">Projects</a></li>
+          <li><a href="games/" class="navbar-link">Games</a></li>
+          <li><a href="resume" class="navbar-link">Resume</a></li>
+          <li><a href="links" class="navbar-link">Links</a></li>
+          <li><a href="mailto:iverson.jace@gmail.com" class="navbar-link navbar-cta">Email Me</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-media" style="background-image: url('img/snowbasin-images/haze.jpeg');" role="presentation" aria-hidden="true"></div>
+    <div class="container">
+      <h1>Corporate B.S. Generator</h1>
+      <p>Get your fully synergized and holistic catch phrase to dazzle the execs at your next focused platforms meeting.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width: 960px;">
+
+      <div class="bs-card">
+        <div class="bs-phrase" id="bsPhrase" aria-live="polite"></div>
+      </div>
+      <div class="bs-actions">
+        <button class="btn btn-primary" id="bsGenerate" type="button">Generate</button>
+        <button class="btn btn-navy" id="bsCopy" type="button">Copy</button>
+      </div>
+      <div class="bs-copied" id="bsCopied"></div>
+
+      <figure class="bs-comic">
+        <img src="img/corporate-bs.png" width="600" height="214" alt="Dilbert comic: the boss announces 'Our differentiating value-added strategy is transformational change.' He asks if anyone feels different. One employee says her urge to hurl has increased a little bit, and the boss replies 'That's what change feels like.'">
+        <figcaption>Dilbert &copy; 2005 Scott Adams / UFS, Inc.</figcaption>
+      </figure>
+
+      <div class="bs-tabs" role="tablist" aria-label="B.S. generator details">
+        <button class="bs-tab" role="tab" id="tab-api" aria-controls="panel-api" aria-selected="true" type="button">API</button>
+        <button class="bs-tab" role="tab" id="tab-words" aria-controls="panel-words" aria-selected="false" tabindex="-1" type="button">Word list</button>
+      </div>
+
+      <div class="bs-panel" role="tabpanel" id="panel-api" aria-labelledby="tab-api">
+        <div class="bs-api">
+          <p class="bs-panel-intro">For when you need B.S. at scale.</p>
+
+        <table class="bs-api-table">
+          <tr><td><code>GET /api/bs</code></td><td>JSON: <code>{"bs": "..."}</code></td></tr>
+          <tr><td><code>GET /api/bs?format=text</code></td><td>Just the phrase, as plain text</td></tr>
+          <tr><td><code>GET /api/bs/words.json</code></td><td>The full word lists, if you'd rather roll your own</td></tr>
+        </table>
+
+        <div class="bs-try">
+          <a href="https://jaceiverson.com/api/bs" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Try it out</a>
+          <a href="https://jaceiverson.com/api/bs?format=text" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Try plain text</a>
+        </div>
+
+        <h3>curl</h3>
+        <pre><code>curl https://jaceiverson.com/api/bs
+# {"bs":"dynamically communicate standards compliant virtualization"}</code></pre>
+
+        <h3>Python</h3>
+        <pre><code>import requests
+
+bs = requests.get("https://jaceiverson.com/api/bs").json()["bs"]
+print(bs)</code></pre>
+
+        <h3>JavaScript</h3>
+        <pre><code>const { bs } = await fetch("https://jaceiverson.com/api/bs").then(r =&gt; r.json());</code></pre>
+
+        <p class="bs-api-note">Every call dynamically delivers a fresh, best-of-breed phrase, 24/7. Our frictionless, cross-platform architecture (CORS is open) lets any site seamlessly leverage existing mission-critical paradigms for high-payoff, low-risk high-yield ROI. Please synergize responsibly.</p>
+        </div>
+      </div>
+
+      <div class="bs-panel" role="tabpanel" id="panel-words" aria-labelledby="tab-words" hidden>
+        <p class="bs-panel-intro">Proactively engineer some B.S. of your own: click a word to swap it into your phrase. The words in your current phrase are highlighted.</p>
+        <div class="bs-grid" id="bsGrid"></div>
+      </div>
+
+      <p class="bs-credit">
+        Word list and idea from the original
+        <a href="https://www.atrixnet.com/bs-generator.html" target="_blank" rel="noopener">Corporate B.S. Generator at atrixnet.com</a>.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">Jace Iverson</span>
+        <div class="footer-links">
+          <a href="https://github.com/jaceiverson" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/jaceiverson" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:iverson.jace@gmail.com">Email</a>
+          <a href="https://buymeacoffee.com/jaceiverson" target="_blank" rel="noopener" class="footer-bmc">☕ Buy me a coffee</a>
+        </div>
+        <span>&copy; <script>document.write(new Date().getFullYear())</script> Jace Iverson</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bs-words.js"></script>
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+
+
+    const phraseEl = document.getElementById('bsPhrase');
+    const copiedEl = document.getElementById('bsCopied');
+    let words = null;
+    let current = [];          // the four words in the phrase, in BS_ORDER
+    const wordButtons = {};    // column -> Map(word -> button)
+
+    const phraseText = () => current.join(' ');
+
+    // Show the phrase and highlight its words in the word list.
+    function update() {
+      phraseEl.textContent = phraseText();
+      copiedEl.textContent = '';
+      BS_ORDER.forEach((k, i) => {
+        wordButtons[k]?.forEach((btn, w) => {
+          const on = w === current[i];
+          btn.classList.toggle('is-used', on);
+          btn.setAttribute('aria-pressed', on);
+        });
+      });
+    }
+
+    function generate() {
+      if (!words) return;
+      current = BS_ORDER.map(k => words[k][Math.floor(Math.random() * words[k].length)]);
+      update();
+    }
+
+    // Swap one word of the phrase for a word clicked in the list.
+    function choose(column, word) {
+      current[BS_ORDER.indexOf(column)] = word;
+      update();
+    }
+
+    document.getElementById('bsGenerate').addEventListener('click', generate);
+    document.getElementById('bsCopy').addEventListener('click', async () => {
+      const text = phraseText();
+      try {
+        await navigator.clipboard.writeText(text);
+        copiedEl.textContent = 'Copied. Go forth and synergize.';
+      } catch (e) {
+        copiedEl.textContent = text;
+      }
+    });
+
+    function renderLists() {
+      const grid = document.getElementById('bsGrid');
+      grid.replaceChildren(...BS_ORDER.map(k => {
+        wordButtons[k] = new Map();
+        const col = document.createElement('div');
+        col.className = 'bs-col';
+        const h = document.createElement('h3');
+        h.textContent = k;
+        const ul = document.createElement('ul');
+        [...words[k]].sort((a, b) => a.localeCompare(b)).forEach(w => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bs-word';
+          btn.textContent = w;
+          btn.addEventListener('click', () => choose(k, w));
+          wordButtons[k].set(w, btn);
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+        col.append(h, ul);
+        return col;
+      }));
+    }
+
+    // Add a Copy button to each code example in the API tab.
+    document.querySelectorAll('.bs-api pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'bs-code';
+      pre.replaceWith(wrap);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bs-code-copy';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent);
+          btn.textContent = 'Copied!';
+        } catch (e) {
+          btn.textContent = 'Press ⌘C';
+          getSelection().selectAllChildren(pre);
+        }
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      });
+      wrap.append(pre, btn);
+    });
+
+    const tabs = [...document.querySelectorAll('.bs-tab')];
+    function selectTab(tab) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(next);
+        next.focus();
+      });
+    });
+
+    loadBsWords()
+      .then(data => { words = data; renderLists(); generate(); })
+      .catch(() => { phraseEl.textContent = 'Could not load the word list.'; });
+  </script>
+</body>
+</html>
