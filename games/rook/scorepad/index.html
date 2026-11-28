@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rook Scorepad — Jace Iverson</title>
+  <meta name="description" content="A scorepad for keeping score when we play Rook in person.">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Bump ?v= whenever the CSS changes, or phones can pair new HTML with a stale cached stylesheet -->
+  <link rel="stylesheet" href="../../../css/style.css?v=5">
+  <link rel="stylesheet" href="../../../css/rook-scorepad.css?v=12">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'UA-175301597-1');
+  </script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-brand">Jace Iverson</a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar-nav" id="navMenu">
+          <li><a href="/" class="navbar-link">Home</a></li>
+          <li><a href="/projects" class="navbar-link">Projects</a></li>
+          <li><a href="/games/" class="navbar-link active">Games</a></li>
+          <li><a href="/resume" class="navbar-link">Resume</a></li>
+          <li><a href="/links" class="navbar-link">Links</a></li>
+          <li><a href="mailto:iverson.jace@gmail.com" class="navbar-link navbar-cta">Email Me</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-media" style="background-image: url('../../../img/snowbasin-images/sunset.jpeg');"
+      role="presentation" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a> / <a href="/games/rook">Rook</a></nav>
+      <h1>Rook Scorepad</h1>
+      <p>Maybe better than a piece of paper. Maybe not.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="sp" id="scorepad">
+
+        <!-- Team totals. The names are editable in place. -->
+        <div class="sp-totals">
+          <div class="sp-team sp-t0" id="team0">
+            <textarea class="sp-name sp-fit" id="name0" rows="2" maxlength="30"
+              aria-label="Team 1 name (up to 30 characters)" spellcheck="false">Team 1</textarea>
+            <div class="sp-score" id="score0">0</div>
+          </div>
+          <div class="sp-team sp-t1" id="team1">
+            <textarea class="sp-name sp-fit" id="name1" rows="2" maxlength="30"
+              aria-label="Team 2 name (up to 30 characters)" spellcheck="false">Team 2</textarea>
+            <div class="sp-score" id="score1">0</div>
+          </div>
+        </div>
+
+        <div class="sp-winner" id="winner" role="status" hidden></div>
+
+        <!-- Entry for one hand, in two steps: set the bid when bidding ends, then score it after the hand -->
+        <form class="sp-panel" id="roundForm" autocomplete="off">
+          <div class="sp-steps-head">
+            <h2>Hand <span id="handNo">1</span></h2>
+            <ol class="sp-steps" aria-label="Steps">
+              <li id="stepPill1" class="current">1. Bid</li>
+              <li id="stepPill2">2. Score</li>
+            </ol>
+          </div>
+
+          <!-- Step 1: the bid -->
+          <div id="bidStep">
+            <fieldset class="sp-field">
+              <legend>Who took the bid?</legend>
+              <div class="sp-seg" role="radiogroup">
+                <label class="sp-seg-opt sp-t0"><input type="radio" name="bidTeam" value="0" checked>
+                  <span class="sp-fit" id="bidLabel0">Team 1</span></label>
+                <label class="sp-seg-opt sp-t1"><input type="radio" name="bidTeam" value="1">
+                  <span class="sp-fit" id="bidLabel1">Team 2</span></label>
+              </div>
+            </fieldset>
+
+            <div class="sp-field">
+              <label for="bid">Bid</label>
+              <div class="sp-stepper">
+                <button type="button" class="sp-step" data-target="bid" data-step="-5" aria-label="Lower bid">−</button>
+                <input type="number" id="bid" inputmode="numeric" min="100" max="180" step="5" value="120">
+                <button type="button" class="sp-step" data-target="bid" data-step="5" aria-label="Raise bid">+</button>
+              </div>
+            </div>
+
+            <div class="sp-actions">
+              <button type="submit" class="btn btn-navy">Set bid</button>
+            </div>
+          </div>
+
+          <!-- Step 2: points after the hand -->
+          <div id="scoreStep" hidden>
+            <div class="sp-bid-summary" id="bidSummary">
+              <span id="bidSummaryText"></span>
+              <button type="button" class="sp-link" id="changeBid">Change bid</button>
+            </div>
+
+            <h3>Scores:</h3>
+            <div class="sp-field-row">
+              <div class="sp-field">
+                <label for="taken0" class="sp-taken-label"><span class="sp-fit sp-t0-text" id="takenLabel0">Team 1</span><span class="sp-taken-sub">points taken</span></label>
+                <div class="sp-stepper">
+                  <button type="button" class="sp-step" data-target="taken0" data-step="-5"
+                    aria-label="Fewer points">−</button>
+                  <input type="number" id="taken0" inputmode="numeric" min="0" max="180" step="5" value="90">
+                  <button type="button" class="sp-step" data-target="taken0" data-step="5"
+                    aria-label="More points">+</button>
+                </div>
+              </div>
+              <div class="sp-field">
+                <label for="taken1" class="sp-taken-label"><span class="sp-fit sp-t1-text" id="takenLabel1">Team 2</span><span class="sp-taken-sub">points taken</span></label>
+                <div class="sp-stepper">
+                  <button type="button" class="sp-step" data-target="taken1" data-step="-5"
+                    aria-label="Fewer points">−</button>
+                  <input type="number" id="taken1" inputmode="numeric" min="0" max="180" step="5" value="90">
+                  <button type="button" class="sp-step" data-target="taken1" data-step="5"
+                    aria-label="More points">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sp-preview" id="preview" aria-live="polite"></div>
+
+            <div class="sp-actions">
+              <button type="submit" class="btn btn-navy">Score hand</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- History -->
+        <div class="sp-panel">
+          <div class="sp-history-head">
+            <h2>Hands</h2>
+            <div class="sp-view" role="group" aria-label="Score view">
+              <button type="button" class="sp-view-opt" data-view="paper" aria-pressed="true">Paper</button>
+              <button type="button" class="sp-view-opt" data-view="grid" aria-pressed="false">Grid</button>
+            </div>
+          </div>
+          <p class="sp-empty" id="empty">No hands yet.</p>
+
+          <!-- Paper view (default): each hand's points, underlined, with the running total written below -->
+          <section class="sp-paper" id="paper" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th class="sp-t0-text"><span class="sp-fit" id="paperHead0">Team 1</span></th>
+                  <th class="sp-t1-text"><span class="sp-fit" id="paperHead1">Team 2</span></th>
+                </tr>
+              </thead>
+              <tbody id="paperBody"></tbody>
+            </table>
+          </section>
+
+          <!-- Grid view -->
+          <div class="sp-table-wrap" id="gridWrap" hidden>
+            <table class="sp-table" id="history" hidden>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Bid</th>
+                  <th class="num"><span class="sp-fit" id="histHead0">Team 1</span></th>
+                  <th class="num"><span class="sp-fit" id="histHead1">Team 2</span></th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+
+          <div class="sp-history-foot">
+            <button type="button" class="btn btn-outline btn-sm" id="undo" disabled>Undo last hand</button>
+          </div>
+        </div>
+
+        <!-- Game settings -->
+        <div class="sp-panel sp-settings">
+          <div class="sp-field">
+            <label for="target">Play to</label>
+            <input type="number" id="target" inputmode="numeric" min="50" max="5000" step="50" value="500">
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="newGame">New game</button>
+        </div>
+
+        <!-- Past games: New game saves the current game here. Kept in this phone's browser only. -->
+        <div class="sp-panel" id="pastPanel" hidden>
+          <h2>Past games</h2>
+          <p class="sp-past-note">Saved on this phone. Tap a game to see its scorecard.</p>
+          <div class="sp-past-list" id="pastList"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">Jace Iverson</span>
+        <div class="footer-links">
+          <a href="https://github.com/jaceiverson" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/jaceiverson" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:iverson.jace@gmail.com">Email</a>
+          <a href="https://buymeacoffee.com/jaceiverson" target="_blank" rel="noopener" class="footer-bmc">☕ Buy me a
+            coffee</a>
+        </div>
+        <span>&copy;
+          <script>document.write(new Date().getFullYear())</script> Jace Iverson
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+  </script>
+  <script src="../../../js/rook-scorepad.js?v=12"></script>
+</body>
+
+</html>

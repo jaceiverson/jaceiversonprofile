@@ -1,0 +1,538 @@
+/* Rook scorepad (games/rook/scorepad/) */
+
+/* Team colors match the Rook game: Team 1 = navy, Team 2 = accent green */
+.sp {
+  --t0: var(--navy-400);
+  --t1: var(--accent);
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sp [hidden] { display: none !important; }
+.sp .neg { color: #c62828; }
+.sp-t0-text { color: var(--t0); }
+.sp-t1-text { color: var(--t1); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Site .btn-outline is built for dark backgrounds; invert it on this light page */
+.sp .btn-outline { color: var(--navy); border-color: var(--navy-100); background: var(--white); }
+.sp .btn-outline:hover:not(:disabled) { color: var(--navy); border-color: var(--navy); background: var(--navy-50); }
+.sp .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.sp .btn-outline.confirm { color: #fff; background: #c62828; border-color: #c62828; }
+
+/* ----- Totals ----- */
+.sp-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.sp-team {
+  position: relative;   /* holds the grand slam sparkle burst */
+  border: 2px solid var(--grey-100);
+  border-top: 6px solid var(--team);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  padding: 0.75rem 0.75rem 1rem;
+  text-align: center;
+  min-width: 0;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.sp-team.sp-t0 { --team: var(--t0); }
+.sp-team.sp-t1 { --team: var(--t1); }
+.sp-team.leading { border-color: var(--team); border-top-width: 6px; }
+
+/*
+ * Team names stay on one line and shrink as they get longer; only a name too long for one line at the smallest
+ * size wraps to a second line (js/rook-scorepad.js fitText). Each spot sets its largest and smallest font size;
+ * names are capped at 20 characters, which fits two lines at 11px in the narrowest spot.
+ */
+.sp-fit {
+  --fit-max: 16px;
+  --fit-wrap: 13px;   /* smallest size on one line; a longer name wraps and keeps shrinking from here */
+  --fit-min: 11px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;   /* last resort if a name still won't fit */
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Editable name: one line tall; the script makes it two lines only for a name that needs it */
+.sp-name {
+  --fit-max: 17px;
+  display: block;
+  width: 100%;
+  height: calc(1.2em + 0.5rem + 2px);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--navy);
+  background: transparent;
+  border: 1px dashed transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.25rem;
+  resize: none;
+  overflow: hidden;
+}
+/* Keep the scores lined up at the bottom when one team's name wraps and the other's doesn't */
+.sp-team { display: flex; flex-direction: column; justify-content: space-between; }
+.sp-name:hover { border-color: var(--grey-300); }
+.sp-name:focus { outline: none; border-color: var(--team); background: var(--grey-50); }
+
+.sp-score {
+  font-size: clamp(2.5rem, 12vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--team);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grand slam burst over the team's score (js/rook-scorepad.js sparkleBurst) */
+.sp-burst { position: absolute; left: 50%; top: 62%; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.sp-burst i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-style: normal;
+  font-size: var(--size, 16px);
+  line-height: 1;
+  color: #f0b400;
+  text-shadow: 0 0 6px rgba(255, 214, 80, 0.9);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: sp-burst 1.1s ease-out forwards;
+}
+@keyframes sp-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-sparkle { animation: none; }
+}
+
+.sp-winner {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  background: var(--team);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+.sp-winner.sp-t0 { --team: var(--t0); }
+.sp-winner.sp-t1 { --team: var(--t1); }
+
+/* ----- Panels ----- */
+.sp-panel {
+  background: var(--grey-50);
+  border: 1px solid var(--grey-100);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+.sp-panel h2 { color: var(--navy); font-size: 1.2rem; margin: 0 0 1rem; }
+
+.sp-field { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.sp-field > label,
+.sp-field > legend {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+.sp-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+/* Both columns are the same height and push their steppers to the bottom, so the +/− boxes stay level
+   even when one team's name takes two lines and the other's takes one */
+.sp-field-row .sp-field { margin-bottom: 0.25rem; display: flex; flex-direction: column; min-width: 0; }
+.sp-field-row .sp-stepper { margin-top: auto; }
+/* Labels sit on the bottom too, so "points taken" lines up when only one name wraps */
+.sp-field > .sp-taken-label { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.1rem; flex: 1; }
+.sp-taken-label .sp-fit { --fit-max: 16px; --fit-wrap: 12px; --fit-min: 11px; font-weight: 700; }
+.sp-taken-sub { font-size: 0.75rem; font-weight: 500; color: var(--grey-500); }
+
+.sp-panel h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--grey-500);
+  margin: 0 0 0.6rem;
+}
+
+/* Bidding-team toggle */
+.sp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.sp-seg-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--white);
+  border: 2px solid var(--grey-300);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.35rem;
+  overflow: hidden;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.sp-seg-opt.sp-t0 { --team: var(--t0); }
+.sp-seg-opt.sp-t1 { --team: var(--t1); }
+.sp-seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.sp-seg-opt:has(input:checked) { background: var(--team); border-color: var(--team); color: #fff; }
+.sp-seg-opt:has(input:focus-visible) { outline: 3px solid var(--navy-100); outline-offset: 2px; }
+
+/* Number steppers: big tap targets for phones */
+.sp-stepper {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  border: 1px solid var(--grey-300);
+  border-radius: var(--radius);
+  background: var(--white);
+  overflow: hidden;
+}
+.sp-stepper input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--navy);
+  border: 0;
+  border-left: 1px solid var(--grey-100);
+  border-right: 1px solid var(--grey-100);
+  padding: 0.5rem 0.25rem;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.sp-stepper input::-webkit-outer-spin-button,
+.sp-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sp-stepper input:focus { outline: none; background: var(--navy-50); }
+.sp-step {
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--white);
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sp-step:hover { background: var(--navy-50); }
+.sp-step:active { background: var(--navy-100); }
+
+.sp-preview {
+  font-size: 0.95rem;
+  color: var(--grey-800);
+  background: var(--white);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1rem;
+}
+.sp-preview.set { border-left-color: #c62828; }
+.sp-warn { display: block; color: #c62828; font-size: 0.85rem; margin-top: 0.25rem; }
+
+.sp-actions .btn { width: 100%; justify-content: center; }
+
+/* ----- Two-step entry: bid, then score ----- */
+.sp-steps-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
+.sp-steps-head h2 { margin: 0; }
+.sp-steps { display: flex; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.sp-steps li {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--grey-500);
+  background: var(--white);
+  border: 1px solid var(--grey-300);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+.sp-steps li.current { color: #fff; background: var(--navy); border-color: var(--navy); }
+.sp-steps li.done { color: var(--accent-hover); background: var(--accent-100); border-color: var(--accent-100); }
+.sp-steps li.done::before { content: '✓ '; }
+
+.sp-bid-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  color: var(--grey-800);
+  background: var(--white);
+  border: 1px solid var(--grey-100);
+  border-left: 5px solid var(--team);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1rem;
+}
+.sp-bid-summary.sp-t0 { --team: var(--t0); }
+.sp-bid-summary.sp-t1 { --team: var(--t1); }
+.sp-bid-summary strong { color: var(--team); }
+
+.sp-link {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy-400);
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  cursor: pointer;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.sp-link:hover { color: var(--navy); }
+
+/* ----- History ----- */
+.sp-history-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+.sp-history-head h2 { margin: 0; }
+.sp-empty { color: var(--grey-500); font-size: 0.9rem; }
+
+.sp-table-wrap { overflow-x: auto; }
+.sp-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.sp-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--grey-500);
+  border-bottom: 2px solid var(--grey-100);
+  padding: 0.4rem 0.5rem;
+  vertical-align: bottom;
+}
+.sp-table th .sp-fit { --fit-max: 13px; --fit-wrap: 11.5px; --fit-min: 10px; font-weight: 600; }
+.sp-table td { padding: 0.5rem; border-bottom: 1px solid var(--grey-100); color: var(--grey-800); vertical-align: middle; }
+.sp-table tr:last-child td { border-bottom: 0; }
+.sp-table .num { text-align: right; }
+.sp-run { display: block; font-size: 0.75rem; color: var(--grey-500); }
+
+.sp-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.4rem; }
+.sp-dot-0 { background: var(--t0); }
+.sp-dot-1 { background: var(--t1); }
+
+.sp-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  margin-left: 0.25rem;
+  vertical-align: 1px;
+}
+.sp-tag.made { background: var(--accent-100); color: var(--accent-hover); }
+.sp-tag.set { background: #fde2e2; color: #c62828; }
+.sp-tag.slam { background: var(--warm-dark); color: var(--navy); }
+.sp-tag.playing { background: var(--navy-50); color: var(--navy-400); }
+.sp-pending-row td { color: var(--grey-500); font-style: italic; }
+
+/* View toggle: Paper / Grid */
+.sp-view {
+  display: inline-flex;
+  border: 1px solid var(--grey-300);
+  border-radius: 999px;
+  background: var(--white);
+  padding: 2px;
+}
+.sp-view-opt {
+  font: 600 0.8rem 'Inter', sans-serif;
+  color: var(--grey-700);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  cursor: pointer;
+}
+.sp-view-opt[aria-pressed="true"] { color: #fff; background: var(--navy); }
+.sp-view-opt:focus-visible { outline: 3px solid var(--navy-100); outline-offset: 1px; }
+
+.sp-history-foot { display: flex; justify-content: flex-end; margin-top: 0.85rem; }
+
+/* ----- Paper view: same look as the online game's Paper Scorecard (css/rook.css .rook-paper-scorecard) ----- */
+.sp-paper {
+  position: relative;
+  padding: 0.85rem 1rem 1.25rem 2.5rem;
+  border: 1px solid #e2d487;
+  border-radius: 4px;
+  background-color: #fff9d8;
+  /* red margin line */
+  background-image: linear-gradient(to right, transparent 0, transparent 1.55rem, rgba(205, 73, 73, 0.38) 1.55rem,
+    rgba(205, 73, 73, 0.38) 1.62rem, transparent 1.62rem);
+  box-shadow: 0 2px 8px rgba(80, 70, 30, 0.12);
+  font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+  /* torn top edge */
+  clip-path: polygon(0 8px, 5% 4px, 10% 9px, 16% 3px, 22% 8px, 29% 4px, 36% 9px, 44% 3px, 51% 8px, 59% 4px, 67% 9px,
+    74% 3px, 82% 8px, 90% 4px, 96% 9px, 100% 5px, 100% 100%, 0 100%);
+}
+.sp-paper table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  /* blue ruled lines */
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.95rem,
+    rgba(94, 154, 190, 0.28) 2.95rem, rgba(94, 154, 190, 0.28) 3rem);
+  background-size: 100% 3rem;
+}
+.sp-paper th,
+.sp-paper td { height: 3rem; padding: 0.15rem 0.8rem; border: 0; font-size: 1.6rem; text-align: left; }
+.sp-paper thead th {
+  font: 600 0.8rem 'Inter', sans-serif;
+  vertical-align: bottom;
+  padding-bottom: 0.4rem;
+}
+.sp-paper thead .sp-fit { --fit-max: 15px; --fit-min: 11px; }
+.sp-paper tbody td { vertical-align: bottom; padding-bottom: 0.12rem; line-height: 1.2; }
+/* the line drawn under each hand's points before writing the new total */
+.sp-paper .sp-paper-hand.has-total td > span:first-child {
+  display: inline-block;
+  min-width: 2.75rem;
+  padding: 0 0.15rem;
+  border-bottom: 2px solid rgba(70, 70, 55, 0.75);
+}
+.sp-paper .sp-paper-total td { font-weight: 700; }
+.sp-paper-minus { color: #c62828; }
+/* the bidding team's score, circled in pencil when they made the bid */
+.sp-paper-made {
+  display: inline-block;
+  padding: 0 0.4rem;
+  margin: 0 -0.1rem;
+  line-height: 1.1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+/* Grand slam: a few gold sparkles around the 180 that gently twinkle */
+.sp-slam { position: relative; display: inline-block; }
+.sp-sparkle {
+  position: absolute;
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  line-height: 1;
+  color: #e0a800;
+  text-shadow: 0 0 4px rgba(255, 214, 80, 0.8);
+  pointer-events: none;
+  animation: sp-twinkle 1.8s ease-in-out infinite;
+}
+.sp-sparkle:nth-of-type(1) { top: -0.55rem; right: -0.7rem; font-size: 0.75rem; }
+.sp-sparkle:nth-of-type(2) { top: -0.35rem; left: -0.75rem; font-size: 0.55rem; animation-delay: 0.5s; }
+.sp-sparkle:nth-of-type(3) { bottom: -0.2rem; right: -0.85rem; font-size: 0.6rem; animation-delay: 0.9s; }
+.sp-sparkle:nth-of-type(4) { top: 0.15rem; right: -1.25rem; font-size: 0.45rem; animation-delay: 1.3s; }
+@keyframes sp-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.35; transform: scale(0.6) rotate(25deg); }
+}
+
+/* the bid while the hand is being played (dashed circle on the last line) */
+.sp-paper-bid {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--grey-700);
+  border: 1.5px solid rgba(85, 92, 109, 0.55);
+  border-radius: 50%;
+  transform: rotate(-4deg) translateY(-0.2rem);
+}
+.sp-paper .sp-paper-pending td { color: var(--grey-500); }
+.sp-paper .sp-paper-pending .sp-paper-bid { margin-left: 0; border-style: dashed; }
+
+@media (max-width: 480px) {
+  .sp-paper { padding-left: 2.1rem; padding-right: 0.5rem; }
+  .sp-paper th, .sp-paper td { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 1.45rem; }
+}
+
+/* ----- Past games ----- */
+.sp-past-note { font-size: 0.85rem; color: var(--grey-500); margin: -0.5rem 0 0.85rem; }
+.sp-past-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.sp-past-game {
+  background: var(--white);
+  border: 1px solid var(--grey-100);
+  border-radius: var(--radius);
+}
+.sp-past-game summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "date tag" "score score";
+  gap: 0.2rem 0.5rem;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  list-style: none;
+}
+.sp-past-game summary::-webkit-details-marker { display: none; }
+.sp-past-game summary:focus-visible { outline: 3px solid var(--navy-100); outline-offset: 2px; border-radius: var(--radius); }
+.sp-past-date { grid-area: date; font-size: 0.8rem; color: var(--grey-500); }
+.sp-past-date::before { content: '▸ '; display: inline-block; transition: transform var(--transition); }
+.sp-past-game[open] .sp-past-date::before { transform: rotate(90deg); }
+.sp-past-game summary .sp-tag { grid-area: tag; margin: 0; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-past-score {
+  grid-area: score;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.sp-past-score > span:not(.sp-past-dash) { min-width: 0; overflow-wrap: anywhere; }
+.sp-past-score strong { font-size: 1.15rem; }
+.sp-past-dash { color: var(--grey-300); }
+.sp-past-game .sp-paper { margin: 0 0.6rem; }
+.sp-past-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0.85rem;
+}
+.sp-past-target { font-size: 0.8rem; color: var(--grey-500); }
+
+/* ----- Settings ----- */
+.sp-settings { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.sp-settings .sp-field { margin: 0; }
+.sp-settings input {
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  width: 7rem;
+  border: 1px solid var(--grey-300);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+  background: var(--white);
+}
+
+@media (max-width: 480px) {
+  .sp-totals { gap: 0.4rem; }
+  .sp-team { padding: 0.5rem 0.4rem 0.75rem; }   /* more width for the name */
+  .sp-panel { padding: 1rem; }
+  .sp-field-row { gap: 0.5rem; }
+  .sp-stepper { grid-template-columns: 2.25rem 1fr 2.25rem; }
+}
+
+/* Smallest phones: the two side-by-side point boxes need a bit more room for a three-digit number */
+@media (max-width: 360px) {
+  .sp-field-row .sp-stepper { grid-template-columns: 1.9rem 1fr 1.9rem; }
+  .sp-field-row .sp-stepper input { font-size: 1.1rem; }
+}
