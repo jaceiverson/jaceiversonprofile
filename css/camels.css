@@ -54,14 +54,16 @@ body.camel-page { background: #f6f3e9; }
 .camel-game .player-table-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .camel-game .player-table-heading .eyebrow { margin: 0; }
 .camel-game .player-table .players { grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); align-items: stretch; margin-bottom: 0; }
-.camel-game .player-navigation { display: none; }
+.camel-game .player-navigation, .camel-game .player-active-nav { display: none; }
 .camel-game .betting-table { margin-top: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 @media (max-width:1200px) { .camel-game .table-grid { grid-template-columns: 1fr; } .camel-game .table-grid>aside { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .camel-game .pocket { margin-top: 0; } }
 @media (max-width:680px) {
   .camel-game .player-table .players { display: block; touch-action: pan-y; }
   .camel-game .player-table .player { display: none; }
   .camel-game .player-table .player.mobile-selected { display: block; }
-  .camel-game .player-navigation { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .camel-game .player-navigation { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .camel-game .player-active-nav { display: flex; justify-content: center; margin-top: 10px; }
+  .camel-game .player-active-nav #activePlayer { width: 100%; min-height: 44px; }
   .camel-game .player-navigation>button { min-width: 44px; min-height: 44px; }
   .camel-game .player-navigation #playerPosition { text-align: center; flex: 1; }
   .camel-game .table-grid>aside { display: block; } .camel-game .pocket { margin-top: 16px; }
@@ -225,7 +227,6 @@ dialog.camel-game { position: fixed; inset: 0; margin: auto; height: fit-content
 @media (max-width:680px) {
   .camel-game .player-table .player.mobile-selected { display: flex; }
   .camel-game .player-navigation { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; }
-  .camel-game .player-navigation #activePlayer { grid-column: 1 / -1; }
 }
 
 .camel-game .betting-table>.finish-piles { margin-top: 0; margin-bottom: 20px; }

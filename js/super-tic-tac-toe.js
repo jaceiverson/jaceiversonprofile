@@ -32,6 +32,9 @@
   let rule = 'dead';
   let state;
   let history;
+  let firstTurn = 'X';          // Pass & Play only; online games always start with X
+  let drawnLines = new Set();   // win lines already on screen, so only new ones animate
+  const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Online play: null myMark means local pass-and-play
   let peer = null;
@@ -45,22 +48,25 @@
   const voice = new GameVoice({ onChange: () => renderVoice() });
   let theirVoice = null;
 
-  function newState() {
+  function newState(first = 'X') {
     return {
       cells: Array.from({ length: 9 }, () => Array(9).fill(null)),
       winners: Array(9).fill(null),   // 'X', 'O', TIE, or null per small board
-      turn: 'X',
+      lines: Array(9).fill(null),     // the three cells that won each small board
+      turn: first,
       target: null,                   // board the next player is sent to (null = first move)
       last: null,                     // [board, cell] of the previous move
       gameWinner: null                // 'X', 'O', TIE, or null
     };
   }
 
+  function winningLine(cells) {
+    return LINES.find(([a, b, c]) => cells[a] && cells[a] !== TIE && cells[a] === cells[b] && cells[a] === cells[c]) || null;
+  }
+
   function lineWinner(cells) {
-    for (const [a, b, c] of LINES) {
-      if (cells[a] && cells[a] !== TIE && cells[a] === cells[b] && cells[a] === cells[c]) return cells[a];
-    }
-    return null;
+    const line = winningLine(cells);
+    return line ? cells[line[0]] : null;
   }
 
   const isFull = b => state.cells[b].every(Boolean);
@@ -90,8 +96,8 @@
 
     // A small board's owner never changes once decided (matters for Dead Square)
     if (state.winners[b] === null) {
-      const w = lineWinner(state.cells[b]);
-      if (w) state.winners[b] = w;
+      const line = winningLine(state.cells[b]);
+      if (line) { state.winners[b] = state.cells[b][line[0]]; state.lines[b] = line; }
       else if (isFull(b)) state.winners[b] = TIE;
     }
 
@@ -103,6 +109,8 @@
     else if (playableBoards().length === 0) state.gameWinner = TIE;
 
     render();
+    // Online, only the winner gets the fireworks
+    if (big && (myMark === null || big === myMark)) fireworks(big);
     return true;
   }
 
@@ -135,9 +143,25 @@
     return `${who}, free move! Pick any highlighted board`;
   }
 
+  // SVG line through three cells of a 3x3 grid, drawn in the winner's color.
+  // `inset` matches the grid's padding so cell centers land at 1/6, 3/6, 5/6.
+  function lineSvg(line, winner, cls, animate) {
+    const pt = i => [(i % 3) + 0.5, Math.floor(i / 3) + 0.5];
+    const [x1, y1] = pt(line[0]);
+    const [x2, y2] = pt(line[2]);
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const ex = (x2 - x1) / len * 0.38, ey = (y2 - y1) / len * 0.38;  // run a little past the end cells
+    const pct = v => (v / 3 * 100).toFixed(3) + '%';
+    const attrs = `x1="${pct(x1 - ex)}" y1="${pct(y1 - ey)}" x2="${pct(x2 + ex)}" y2="${pct(y2 + ey)}" pathLength="1"`;
+    return `<svg class="sttt-line ${cls} ${winner.toLowerCase()}${animate ? ' draw' : ''}" aria-hidden="true">` +
+      `<line class="halo" ${attrs}/><line class="stroke" ${attrs}/></svg>`;
+  }
+
   function render() {
     const playable = playableBoards();
     gameEl.classList.toggle('dead-mode', rule === 'dead');
+    const nowDrawn = new Set();
+    const animateLine = key => { nowDrawn.add(key); return !drawnLines.has(key) && !reduceMotion(); };
 
     boardEl.innerHTML = '';
     for (let b = 0; b < 9; b++) {
@@ -159,8 +183,16 @@
         cell.addEventListener('click', () => onCellClick(b, c));
         mini.appendChild(cell);
       }
+      const line = state.lines && state.lines[b];
+      if (line) mini.insertAdjacentHTML('beforeend', lineSvg(line, w, 'small', animateLine('b' + b)));
       boardEl.appendChild(mini);
     }
+
+    if (state.gameWinner && state.gameWinner !== TIE) {
+      const bigLine = winningLine(state.winners);
+      if (bigLine) boardEl.insertAdjacentHTML('beforeend', lineSvg(bigLine, state.gameWinner, 'big', animateLine('game')));
+    }
+    drawnLines = nowDrawn;
 
     statusEl.innerHTML = statusText(playable);
     newBtn.textContent = state.gameWinner ? 'Play Again' : 'New Game';
@@ -173,7 +205,7 @@
   }
 
   function reset() {
-    state = newState();
+    state = newState(myMark === null ? firstTurn : 'X');
     history = [];
     render();
   }
@@ -197,6 +229,109 @@
     state = history.pop();
     render();
   });
+
+  // ---------- Fireworks ----------
+
+  let fireworksCanvas = null;
+
+  function fireworks(winner) {
+    if (reduceMotion()) return;
+    if (fireworksCanvas) fireworksCanvas.remove();
+    const canvas = fireworksCanvas = document.createElement('canvas');
+    canvas.className = 'sttt-fireworks';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    let W, H;
+    const size = () => {
+      W = innerWidth; H = innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    window.addEventListener('resize', size);
+
+    const css = getComputedStyle(gameEl);
+    const main = css.getPropertyValue(winner === 'X' ? '--x-color' : '--o-color').trim() || '#2e7d32';
+    const palette = [main, main, '#ffd54f', '#ff8a65', '#ffffff', '#4fc3f7'];
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+
+    const rockets = [];
+    const sparks = [];
+    const ROCKETS = 12;
+    for (let i = 0; i < ROCKETS; i++) {
+      rockets.push({
+        at: i * 220 + Math.random() * 150,   // ms after start
+        x: W * (0.15 + Math.random() * 0.7),
+        y: H,
+        tx: H * (0.12 + Math.random() * 0.35), // height where it bursts
+        vy: -(H * 0.018 + Math.random() * H * 0.006),
+        color: pick(palette),
+        launched: false,
+        done: false
+      });
+    }
+
+    function burst(x, y, color) {
+      const n = 55 + Math.floor(Math.random() * 30);
+      const speed = 2.5 + Math.random() * 2.5;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
+        const v = speed * (0.6 + Math.random() * 0.5);
+        sparks.push({
+          x, y, px: x, py: y,
+          vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+          life: 1, decay: 0.011 + Math.random() * 0.01,
+          color: Math.random() < 0.8 ? color : pick(palette)
+        });
+      }
+    }
+
+    const start = performance.now();
+    function frame(now) {
+      if (canvas !== fireworksCanvas) return;  // replaced by a newer show
+      const t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round';
+
+      for (const r of rockets) {
+        if (r.done || t < r.at) continue;
+        r.launched = true;
+        const py = r.y;
+        r.y += r.vy;
+        r.vy *= 0.985;
+        ctx.strokeStyle = r.color;
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(r.x, py + 10); ctx.lineTo(r.x, r.y); ctx.stroke();
+        if (r.y <= r.tx || r.vy > -1.5) { r.done = true; burst(r.x, r.y, r.color); }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.px = s.x; s.py = s.y;
+        s.vx *= 0.97; s.vy = s.vy * 0.97 + 0.06;  // drag + gravity
+        s.x += s.vx; s.y += s.vy;
+        s.life -= s.decay;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(s.px, s.py); ctx.lineTo(s.x, s.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      if (rockets.every(r => r.done) && sparks.length === 0) {
+        window.removeEventListener('resize', size);
+        canvas.remove();
+        if (fireworksCanvas === canvas) fireworksCanvas = null;
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
 
   // ---------- Online play ----------
 
@@ -418,7 +553,18 @@
     leave();
     openPicker();
   });
-  document.getElementById('localBtn').addEventListener('click', () => modal.close());
+  const firstBtns = document.querySelectorAll('.sttt-first-btn');
+  firstBtns.forEach(btn => btn.addEventListener('click', () => {
+    firstTurn = btn.dataset.first === 'O' ? 'O' : 'X';
+    firstBtns.forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+  }));
+  document.getElementById('localBtn').addEventListener('click', () => {
+    modal.close();
+    reset();
+  });
   GameDialogs.bind(modal);
   document.getElementById('hostBtn').addEventListener('click', () => {
     if (!requireName()) return;

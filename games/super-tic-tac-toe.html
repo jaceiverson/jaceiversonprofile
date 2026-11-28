@@ -24,9 +24,13 @@
   <script src="../js/game-voice.js?v=1"></script>
   <style>
     /* Player colors: X = navy, O = accent green */
-    .sttt {
+    .sttt,
+    .sttt-modal {
       --x-color: var(--navy-400);
       --o-color: var(--accent);
+    }
+
+    .sttt {
       max-width: 620px;
       margin: 0 auto;
     }
@@ -330,6 +334,80 @@
     /* Dead Square: the big mark fades so the board underneath stays playable */
     .sttt.dead-mode .sttt-mini.playable[data-winner]::after { background: rgba(255, 255, 255, 0.35); opacity: 0.45; }
 
+    /* Win lines: inset matches each grid's padding so the line hits cell centers */
+    .sttt-board { position: relative; }
+
+    .sttt-line {
+      position: absolute;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .sttt-line.small { z-index: 1; top: 4px; left: 4px; width: calc(100% - 8px); height: calc(100% - 8px); }
+    .sttt-line.big { z-index: 2; top: 10px; left: 10px; width: calc(100% - 20px); height: calc(100% - 20px); }
+
+    .sttt-line line { fill: none; stroke-linecap: round; }
+    .sttt-line .halo { stroke: rgba(255, 255, 255, 0.9); }
+    .sttt-line.x .stroke { stroke: var(--x-color); }
+    .sttt-line.o .stroke { stroke: var(--o-color); }
+    .sttt-line.small .stroke { stroke-width: 5px; }
+    .sttt-line.small .halo { stroke-width: 9px; }
+    .sttt-line.big .stroke { stroke-width: 12px; }
+    .sttt-line.big .halo { stroke-width: 20px; }
+    .sttt-line.big { filter: drop-shadow(0 2px 6px rgba(20, 54, 66, 0.35)); }
+
+    .sttt-line.draw line {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+      animation: sttt-draw 0.45s ease-out forwards;
+    }
+
+    .sttt-line.big.draw line { animation-duration: 0.8s; animation-delay: 0.35s; }
+
+    @keyframes sttt-draw {
+      0% { stroke-dashoffset: 1; opacity: 0; }
+      10% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    .sttt-fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Pass & Play: who goes first */
+    .sttt-first {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .sttt-first-btn {
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 2px solid var(--grey-300);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .sttt-first-btn.x { color: var(--x-color); }
+    .sttt-first-btn.o { color: var(--o-color); }
+    .sttt-first-btn:hover { background: var(--navy-50); }
+    .sttt-first-btn.active { border-color: var(--navy); background: var(--navy-50); box-shadow: 0 0 0 2px var(--navy-100); }
+    #localBtn { margin-top: auto; }
+
     .sttt-rules-text {
       margin-top: 2.5rem;
     }
@@ -420,7 +498,8 @@
             <div class="section-divider"></div>
           </div>
           <ol>
-            <li>X goes first and can play anywhere.</li>
+            <li>The first player can play anywhere. Online, X always goes first; in Pass &amp; Play you choose
+              whether X or O starts.</li>
             <li>The cell you pick sends your opponent to the matching board. Play the top-right cell of any
               board, and your opponent has to play in the top-right board.</li>
             <li>Get three in a row on a small board to win that square of the big board. A small board that
@@ -472,12 +551,17 @@
     </div>
 
     <div class="sttt-modes">
-      <button type="button" class="sttt-mode" id="localBtn">
+      <div class="sttt-mode">
         <span class="sttt-mode-icon">🤝</span>
         <strong>Pass &amp; Play</strong>
         <span class="sttt-mode-desc">Take turns on this device.</span>
-        <span class="btn btn-primary btn-sm">Start Game</span>
-      </button>
+        <div class="sttt-first" role="group" aria-label="Who goes first">
+          <span>Goes first:</span>
+          <button type="button" class="sttt-first-btn x active" data-first="X" aria-pressed="true">X</button>
+          <button type="button" class="sttt-first-btn o" data-first="O" aria-pressed="false">O</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="localBtn">Start Game</button>
+      </div>
 
       <div class="sttt-mode">
         <span class="sttt-mode-icon">🌐</span>
@@ -519,7 +603,7 @@
       menu.classList.toggle('open');
     });
   </script>
-  <script src="../js/super-tic-tac-toe.js?v=6"></script>
+  <script src="../js/super-tic-tac-toe.js?v=7"></script>
 </body>
 
 </html>

@@ -8,7 +8,7 @@
     if (players.length < 2 || players.length > 8) throw Error('Choose 2–8 players.');
     const g = { players: players.map(p => ({ ...p, money: 3, tickets: [], pyramids: 0, hand: [...COLORS], partner: null })),
       board: Array.from({ length: 21 }, () => []), tiles: [], bets: { winner: [], loser: [] },
-      instantRollGold: true, phase: 'playing', turn: starter, leg: 1, revision: 0, log: ['The race is ready. Choose one action each turn.'], journal: [{round:1,entries:['The race is ready. Choose one action each turn.']}], event: null };
+      instantRollGold: true, phase: 'playing', turn: starter, firstStarter: starter, leg: 1, revision: 0, log: ['The race is ready. Choose one action each turn.'], journal: [{round:1,entries:['The race is ready. Choose one action each turn.']}], event: null };
     // Randomize the otherwise arbitrary starting stack order.
     const shuffled = [...COLORS];
     for (let i = 4; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
@@ -29,7 +29,7 @@
   }
   function resetLeg(g) {
     const round = ensureJournal(g);
-    if (!round.entries.length) round.entries.push(`Round ${g.leg} started.`);
+    if (!round.entries.length) round.entries.push(`Round ${g.leg} started. ${g.players[g.turn]?.name ?? 'The first player'} goes first.`);
     g.dice = [...COLORS, 'grey']; g.rolled = [];
     g.supply = Object.fromEntries(COLORS.map(c => [c, [5, 3, 2, 2]]));
     g.acknowledged = g.players.map(() => false); g.roundReviewed = false;
@@ -190,9 +190,14 @@
     }
     return true;
   }
+  // Round N is started by the player N-1 seats after the game's first starter,
+  // no matter who took the last turn of the previous round.
+  function legStarter(g, leg = g.leg) {
+    return Number.isInteger(g.firstStarter) ? (g.firstStarter + leg - 1) % g.players.length : g.turn;
+  }
   function nextLeg(g) {
     if (g.phase !== 'scoring' || (g.roundStep!==null && g.roundStep<3) || !allAcknowledged(g)) return false;
-    g.leg++; resetLeg(g); g.phase = 'playing'; g.event = null; g.revision++; return true;
+    g.leg++; g.turn = legStarter(g); resetLeg(g); g.phase = 'playing'; g.event = null; g.revision++; return true;
   }
   // Only the host holds the full hidden finish-card decks.
   function view(g, seat) {
@@ -209,6 +214,6 @@
     }
     v.mySeat = seat; return v;
   }
-  const api = { COLORS, ALL, create, locate, ranking, crazy, validTile, move, ticketValue, scoreLeg, roundBalance, advanceRound, openFinalBets, revealNext, apply, allAcknowledged, acknowledge, nextLeg, view };
+  const api = { COLORS, ALL, create, locate, ranking, crazy, validTile, move, ticketValue, scoreLeg, roundBalance, advanceRound, openFinalBets, revealNext, apply, allAcknowledged, acknowledge, nextLeg, legStarter, view };
   if (typeof module !== 'undefined') module.exports = api; else root.CamelUp = api;
 })(typeof window !== 'undefined' ? window : globalThis);

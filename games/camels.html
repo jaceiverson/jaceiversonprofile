@@ -11,12 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=5">
-  <link rel="stylesheet" href="../css/camels.css?v=28">
+  <link rel="stylesheet" href="../css/camels.css?v=29">
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script defer src="../js/game-voice.js"></script>
   <script defer src="../js/camels-results.js?v=1"></script>
-  <script defer src="../js/camels-engine.js?v=10"></script>
-  <script defer src="../js/camels.js?v=31"></script>
+  <script defer src="../js/camels-engine.js?v=11"></script>
+  <script defer src="../js/camels.js?v=32"></script>
   <script src="../js/game-dialogs.js?v=1"></script>
 </head>
 
@@ -147,11 +147,14 @@
             </section>
             <section class="player-table" aria-label="Players and their betting slips">
               <div class="player-table-heading"><span class="small">Players &amp; betting slips</span><span class="coin-legend">Silver = 1 · Gold = 5</span></div>
-              <div id="players" class="players" aria-label="Player cards" tabindex="0"></div>
+              <!-- Mobile only: arrows sit above the card so they don't move as card heights change -->
               <div class="player-navigation" aria-label="Browse players">
                 <button id="previousPlayer" aria-label="Previous player">←</button>
                 <span id="playerPosition" class="small" aria-live="polite"></span>
                 <button id="nextPlayer" aria-label="Next player">→</button>
+              </div>
+              <div id="players" class="players" aria-label="Player cards" tabindex="0"></div>
+              <div class="player-active-nav">
                 <button id="activePlayer" class="quiet">Active player</button>
               </div>
             </section>

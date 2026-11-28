@@ -169,7 +169,12 @@
     const requested = Number($('practicePlayers').value);
     const count = Number.isInteger(requested) && requested >= 2 && requested <= 8 ? requested : 8;
     code = 'LOCAL'; seats = Array.from({length:count},(_,i)=>({name:i === 0 ? name() : `Player ${i+1}`,connected:true}));
-    game = E.create(seats); broadcast();
+    game = E.create(seats,Math.random,pickStarter('random')); broadcast();
+  }
+  // 'random' (or anything that isn't a seat) picks a random first player for a brand-new game.
+  function pickStarter(value) {
+    const n = seats.length, seat = Number(value);
+    return value !== 'random' && Number.isInteger(seat) && seat >= 0 && seat < n ? seat : Math.floor(Math.random() * n);
   }
   function actHost(seat, a, revision) {
     if (!game || !online) return;
@@ -198,8 +203,8 @@
     const lobby = view.phase === 'lobby'; $('lobby').hidden = !lobby; $('lobbyPlayers').hidden = !lobby; $('table').hidden = lobby;
     if (lobby) {
       const chosen = $('starter').value;
-      $('starter').innerHTML = view.players.map((p,i) => `<option value="${i}">${esc(p.name)}</option>`).join('');
-      if (view.players[chosen]) $('starter').value = chosen;
+      $('starter').innerHTML = '<option value="random">🎲 Random</option>' + view.players.map((p,i) => `<option value="${i}">${esc(p.name)}</option>`).join('');
+      if (chosen === 'random' || view.players[chosen]) $('starter').value = chosen;
       $('starter').disabled = !host; $('startBtn').hidden = !host;
       $('startBtn').disabled = view.players.length < 2;
       if ($('roundModal').open) $('roundModal').close();
@@ -539,7 +544,7 @@
   }
   $('rejoinBtn').onclick = () => { $('code').value = code; joinRoom(); };
   $('hostBtn').onclick = hostRoom; $('joinBtn').onclick = joinRoom; $('practiceBtn').onclick = startPractice;
-  $('startBtn').onclick = () => { if (host && !game && seats.length>=2 && seats.every(p=>p.connected)) { game = E.create(seats,Math.random,Number($('starter').value)); screen=''; broadcast(); } };
+  $('startBtn').onclick = () => { if (host && !game && seats.length>=2 && seats.every(p=>p.connected)) { game = E.create(seats,Math.random,pickStarter($('starter').value)); screen=''; broadcast(); } };
   $('actions').onclick = e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if ('screen' in b.dataset) { screen=b.dataset.screen; tileSide=null; renderActions(); }
@@ -603,7 +608,9 @@
     if (!['playAgain','backToLobby'].includes(button.id)) return;
     if (button.id === 'playAgain' && !game.players.every(p=>p.connected)) { message('Wait for disconnected players to rejoin before playing again.'); return; }
     seats = game.players.map(p=>({name:p.name,pid:p.pid,token:p.token,connected:p.connected,voice:p.voice}));
-    game = button.id === 'playAgain' ? E.create(seats) : null;
+    // Play Again keeps the rotation going: the player after the last round's starter goes first.
+    const nextStarter = (E.legStarter(game) + 1) % seats.length;
+    game = button.id === 'playAgain' ? E.create(seats,Math.random,nextStarter) : null;
     screen = ''; animation++; lastRevision = -1; diceRenderKey = ''; celebratedFinish = ''; lastRevealCard = '';
     journalOpen.clear(); journalRound = null; journalRenderKey = ''; playerTurnKey = null;
     $('fireworks').innerHTML = ''; message(''); broadcast();

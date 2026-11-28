@@ -25,7 +25,9 @@ class Peer extends EventEmitter {
   reconnect(){}
 }
 function element(){return {value:'',textContent:'',innerHTML:'',hidden:false,disabled:false,checked:false,style:{},dataset:{},offsetWidth:900,classList:{add(){},remove(){},toggle(){}},focus(){},addEventListener(type,handler){this['on'+type]=handler;},contains(){return true;},querySelectorAll(){return [];},querySelector(){return element();},getBoundingClientRect(){return {width:900,height:650};},showModal(){this.open=true;},close(){this.open=false;}};}
-function client(name,{local=new Map(),session=new Map(),engine=E,protocol='http:',replaceState=()=>{},select=()=>null}={}){
+// Practice games now pick a random starter; pin seat 0 by default so these tests stay deterministic.
+const seatZeroEngine={...E,create:(players,rng)=>E.create(players,rng,0)};
+function client(name,{local=new Map(),session=new Map(),engine=seatZeroEngine,protocol='http:',replaceState=()=>{},select=()=>null}={}){
  const els=new Map(ids.map(id=>[id,element()]));
  const get=id=>{if(!els.has(id))els.set(id,element());return els.get(id);};
  const storage=map=>({getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)});
@@ -260,6 +262,7 @@ test('Camel Up Play Again keeps the same peers and voice sessions for all player
  assert.match(h.get('finalResult').innerHTML,/Play Again/);
  h.click('finalResult',{id:'playAgain'});await tick();
  assert.equal(h.get('leg').textContent,'Leg 1');assert.equal(g.get('leg').textContent,'Leg 1');
+ assert.match(h.get('turnTitle').textContent,/Guest’s turn/,'Play Again passes the first turn to the next seat');assert.match(g.get('turnTitle').textContent,/Your turn/);
  assert.match(h.get('players').innerHTML,/Host/);assert.match(h.get('players').innerHTML,/Guest/);
  assert.equal(h.get('roomCode').textContent,code);assert.deepEqual([...peers.keys()].sort(),peerIds);
  for(const c of [h,g]){assert.equal(c.get('voiceJoin').hidden,true);assert.equal(c.get('voiceLeave').hidden,false);assert.equal(c.get('finalResult').hidden,true);c.dispose();}
