@@ -1,0 +1,21 @@
+name = "golf-api"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+# Only this path runs the Worker; the rest of jaceiverson.com is still served by GitHub Pages.
+routes = [
+  { pattern = "jaceiverson.com/api/golf*", zone_name = "jaceiverson.com" },
+]
+
+# Create once with `wrangler d1 create golf-finds`, then paste the id it prints here.
+[[d1_databases]]
+binding = "DB"
+database_name = "golf-finds"
+database_id = "3d80e03b-5104-437d-8d3b-1c27ceef0cb5"
+
+# Optional secrets (wrangler secret put NAME):
+#   TURNSTILE_SECRET  turns on the Cloudflare Turnstile check
+#   TELEGRAM_BOT_TOKEN  from @BotFather; with TELEGRAM_CHAT_ID, sends you an alert per find
+#   TELEGRAM_CHAT_ID    your chat id with the bot
+#   IP_SALT           any random string; salts the IP hash used for rate limiting
