@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess.com Games &amp; Puzzles — jaceiverson</title>
+<meta name="description" content="Games and puzzle stats from Chess.com for jaceiverson.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=6">
+<script src="../../js/theme.js"></script>
+<link rel="stylesheet" href="chess.css?v=3">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'UA-175301597-1');
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<!-- data.js is written by scripts/update_chess_data.py; without it the shim fetches the CSVs instead. -->
+<script src="../data/data.js" defer></script>
+<script src="dash-shim.js" data-base="../data/"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand">Jace Iverson</a>
+      <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="/" class="navbar-link">Home</a></li>
+        <li><a href="/projects" class="navbar-link active">Projects</a></li>
+        <li><a href="/games/" class="navbar-link">Games</a></li>
+        <li><a href="/resume" class="navbar-link">Resume</a></li>
+        <li><a href="/links" class="navbar-link">Links</a></li>
+        <li><a href="mailto:iverson.jace@gmail.com" class="navbar-link navbar-cta">Email Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page header photo: inline background-image so url() is resolved from this HTML file. -->
+<div class="page-header">
+  <div class="page-header-media" style="background-image: url('../../img/snowbasin-images/night-grooming.jpeg');" role="presentation" aria-hidden="true"></div>
+  <div class="container">
+    <p class="crumbs"><a href="/projects">Projects</a> › Chess</p>
+    <h1>Chess.com Stats</h1>
+    <p>Every game and puzzle I've played on Chess.com as jaceiverson, and when I played them.</p>
+  </div>
+</div>
+
+<main id="dash-root" class="container">
+
+<div class="cg">
+  <header id="overview">
+    <nav class="cg-tabs" role="tablist" aria-label="Section">
+      <button type="button" role="tab" data-tab-btn="games" aria-selected="true">Games</button>
+      <button type="button" role="tab" data-tab-btn="puzzles" aria-selected="false">Puzzles</button>
+    </nav>
+  </header>
+
+  <div class="cg-panel" id="games" data-panel="games">
+    <p class="cg-lede">Since <b data-draw="kpi" data-k="first_played_month" class="dash-skeleton">—</b>, jaceiverson has finished <b data-draw="kpi" data-k="games" class="dash-skeleton">—</b> <span data-draw="tk-type">games</span> on <b data-draw="kpi" data-k="days_played" class="dash-skeleton">—</b> different days. The busiest month was <b data-draw="kpi" data-k="busiest_month" class="dash-skeleton">—</b>, with <b data-draw="kpi" data-k="busiest_month_games" class="dash-skeleton">—</b> games, and the most recent game was on <b data-draw="kpi" data-k="last_played" class="dash-skeleton">—</b>.</p>
+
+  <div class="cg-seg" id="type-filter" role="group" aria-label="Game type">
+    <button type="button" data-type-btn="all" aria-pressed="true">All games</button>
+    <button type="button" data-type-btn="bullet" aria-pressed="false"><i class="cg-sw" data-sw="bullet"></i>Bullet</button>
+    <button type="button" data-type-btn="blitz" aria-pressed="false"><i class="cg-sw" data-sw="blitz"></i>Blitz</button>
+    <button type="button" data-type-btn="rapid" aria-pressed="false"><i class="cg-sw" data-sw="rapid"></i>Rapid</button>
+    <button type="button" data-type-btn="daily" aria-pressed="false"><i class="cg-sw" data-sw="daily"></i>Daily</button>
+  </div>
+
+  <div class="cg-kpis" id="kpis">
+    <div class="cg-card" id="kpi-games"><div class="cg-kl">Games</div><b class="cg-kv dash-skeleton" data-draw="kpi" data-k="games">—</b><div class="cg-ks">Finished games</div></div>
+    <div class="cg-card" id="kpi-days"><div class="cg-kl">Days played</div><b class="cg-kv dash-skeleton" data-draw="kpi" data-k="days_played">—</b><div class="cg-ks">Days with at least one game</div></div>
+    <div class="cg-card" id="kpi-gpd"><div class="cg-kl">Games per day</div><b class="cg-kv dash-skeleton" data-draw="kpi" data-k="games_per_day">—</b><div class="cg-ks">Average on days you played</div></div>
+    <div class="cg-card" id="kpi-streak"><div class="cg-kl">Longest streak</div><b class="cg-kv dash-skeleton" data-draw="kpi" data-k="longest_streak">—</b><div class="cg-ks">Days in a row with a game</div></div>
+    <div class="cg-card" id="kpi-busiest"><div class="cg-kl">Busiest day</div><b class="cg-kv dash-skeleton" data-draw="kpi" data-k="busiest_day_games">—</b><div class="cg-ks">games on <span data-draw="kpi" data-k="busiest_day">—</span></div></div>
+    <div class="cg-card" id="kpi-win"><div class="cg-kl">Win rate</div><b class="cg-kv dash-skeleton" data-draw="kpi" data-k="win_pct">—</b><div class="cg-ks"><span data-draw="kpi" data-k="wins">—</span> W · <span data-draw="kpi" data-k="losses">—</span> L · <span data-draw="kpi" data-k="draws">—</span> D</div></div>
+  </div>
+
+  <section class="cg-sec" id="monthly">
+    <div class="cg-head">
+      <div>
+        <h2>Games per month</h2>
+        <p class="cg-sub">Point at a month for exact counts. Switch to days played to see how often you sat down to play.</p>
+      </div>
+      <div class="cg-seg" role="group" aria-label="Measure">
+        <button type="button" data-metric-btn="games" aria-pressed="true">Games</button>
+        <button type="button" data-metric-btn="days" aria-pressed="false">Days played</button>
+      </div>
+    </div>
+    <div class="cg-legend" data-legend="monthly">
+      <span data-lg="bullet"><i class="cg-sw" data-sw="bullet"></i>Bullet</span>
+      <span data-lg="blitz"><i class="cg-sw" data-sw="blitz"></i>Blitz</span>
+      <span data-lg="rapid"><i class="cg-sw" data-sw="rapid"></i>Rapid</span>
+      <span data-lg="daily"><i class="cg-sw" data-sw="daily"></i>Daily</span>
+      <span data-lg="all"><i class="cg-sw" data-sw="all"></i>Days with any game</span>
+    </div>
+    <div class="cg-chart dash-skeleton" id="monthly-chart" data-draw="monthly" data-source="monthly"></div>
+  </section>
+
+  <section class="cg-sec" id="calendar">
+    <div class="cg-head">
+      <div>
+        <h2>Every day you played</h2>
+        <p class="cg-sub"><b data-draw="cal" data-k="days">—</b> days played and <b data-draw="cal" data-k="games">—</b> games in <span data-draw="cal" data-k="year">—</span>. Darker squares mean more games.</p>
+      </div>
+      <select class="dash-select cg-select" data-draw="year" data-source="yearly" aria-label="Year"></select>
+    </div>
+    <div class="cg-chart cg-cal dash-skeleton" id="calendar-chart" data-draw="calendar" data-source="byday"></div>
+  </section>
+
+  <section class="cg-sec" id="hourweek">
+    <h2>When you play: day of week by hour</h2>
+    <p class="cg-sub">Your busiest slot is <b data-draw="hw-slot">—</b>, with <b data-draw="hw-n">—</b> games. Times are in your local time zone, by when each game ended.</p>
+    <div class="cg-chart cg-hw dash-skeleton" id="hourweek-chart" data-draw="hourweek" data-source="hourweek"></div>
+  </section>
+
+  <section class="cg-sec" id="rating">
+    <h2>Rating over time</h2>
+    <p class="cg-sub">Your rating after the last game of each day, standard chess only.</p>
+    <div class="cg-legend" data-legend="rating">
+      <span data-lg="bullet"><i class="cg-sw" data-sw="bullet"></i>Bullet</span>
+      <span data-lg="blitz"><i class="cg-sw" data-sw="blitz"></i>Blitz</span>
+      <span data-lg="rapid"><i class="cg-sw" data-sw="rapid"></i>Rapid</span>
+      <span data-lg="daily"><i class="cg-sw" data-sw="daily"></i>Daily</span>
+    </div>
+    <div class="cg-chart dash-skeleton" id="rating-chart" data-draw="rating" data-source="games"></div>
+  </section>
+
+  <section class="cg-sec" id="by-type">
+    <h2>By game type</h2>
+    <p class="cg-sub">Click a row to filter the whole page to that game type.</p>
+    <div class="cg-table-wrap">
+      <table class="cg-table" data-source="kpis" data-row-key="time_class">
+        <thead><tr>
+          <th data-field="time_class">Type</th>
+          <th data-field="games">Games</th>
+          <th data-field="days_played">Days played</th>
+          <th data-field="games_per_day">Games / day played</th>
+          <th data-field="longest_streak">Longest streak</th>
+          <th data-field="first_played">First game</th>
+          <th data-field="last_played">Last game</th>
+          <th data-field="win_pct">Win rate</th>
+          <th data-field="current_rating">Latest rating</th>
+          <th data-field="peak_rating">Peak rating</th>
+        </tr></thead>
+        <tbody data-draw="typetable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="cg-foot" id="about">
+    <summary>About this data</summary>
+    <p>Pulled from Chess.com's public game archive for jaceiverson. Bullet, blitz and rapid are live games; daily games are correspondence games with days per move, so they are counted on the day they finished. Dates and hours use your browser's time zone. A streak counts consecutive days on which at least one game finished. The one Chess960 game is counted with daily games but left out of the rating chart.</p>
+  </details>
+  </div>
+
+  <div class="cg-panel" id="puzzles" data-panel="puzzles" hidden>
+    <p class="cg-lede">Since <b data-draw="pz-kpi" data-k="first_month" class="dash-skeleton">—</b>, you've done <b data-draw="pz-kpi" data-k="puzzles" class="dash-skeleton">—</b> rated puzzles on <b data-draw="pz-kpi" data-k="days_practiced" class="dash-skeleton">—</b> different days and solved <b data-draw="pz-kpi" data-k="solve_pct" class="dash-skeleton">—</b> of them. Your puzzle rating is <b data-draw="pz-kpi" data-k="current_rating" class="dash-skeleton">—</b>, better than <b data-draw="pz-kpi" data-k="percentile" class="dash-skeleton">—</b>% of players, and it peaked at <b data-draw="pz-kpi" data-k="peak_rating" class="dash-skeleton">—</b> on <b data-draw="pz-kpi" data-k="peak_date" class="dash-skeleton">—</b>. Your busiest day was <b data-draw="pz-kpi" data-k="busiest_day" class="dash-skeleton">—</b>, with <b data-draw="pz-kpi" data-k="busiest_day_puzzles" class="dash-skeleton">—</b> puzzles.</p>
+
+    <div class="cg-kpis" id="pz-kpis">
+      <div class="cg-card" id="pz-kpi-puzzles"><div class="cg-kl">Puzzles</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="puzzles">—</b><div class="cg-ks"><span data-draw="pz-kpi" data-k="solved">—</span> solved · <span data-draw="pz-kpi" data-k="failed">—</span> failed</div></div>
+      <div class="cg-card" id="pz-kpi-rate"><div class="cg-kl">Solve rate</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="solve_pct">—</b><div class="cg-ks">Share of rated puzzles solved</div></div>
+      <div class="cg-card" id="pz-kpi-days"><div class="cg-kl">Days practiced</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="days_practiced">—</b><div class="cg-ks">Days with at least one puzzle</div></div>
+      <div class="cg-card" id="pz-kpi-perday"><div class="cg-kl">Puzzles per day</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="per_day">—</b><div class="cg-ks">Average on days you practiced</div></div>
+      <div class="cg-card" id="pz-kpi-streak"><div class="cg-kl">Longest streak</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="longest_streak">—</b><div class="cg-ks">Days in a row with a puzzle</div></div>
+      <div class="cg-card" id="pz-kpi-busiest"><div class="cg-kl">Busiest day</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="busiest_day_puzzles">—</b><div class="cg-ks">puzzles on <span data-draw="pz-kpi" data-k="busiest_day">—</span></div></div>
+      <div class="cg-card" id="pz-kpi-rating"><div class="cg-kl">Puzzle rating</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="current_rating">—</b><div class="cg-ks">Better than <span data-draw="pz-kpi" data-k="percentile">—</span>% of players</div></div>
+      <div class="cg-card" id="pz-kpi-peak"><div class="cg-kl">Peak rating</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="peak_rating">—</b><div class="cg-ks">on <span data-draw="pz-kpi" data-k="peak_date">—</span></div></div>
+      <div class="cg-card" id="pz-kpi-best"><div class="cg-kl">Best solve streak</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="best_streak">—</b><div class="cg-ks">Puzzles solved in a row</div></div>
+      <div class="cg-card" id="pz-kpi-time"><div class="cg-kl">Time on puzzles</div><b class="cg-kv dash-skeleton" data-draw="pz-kpi" data-k="hours">—</b><div class="cg-ks">Hours, as Chess.com records them</div></div>
+    </div>
+
+    <section class="cg-sec" id="pz-monthly-sec">
+      <div class="cg-head">
+        <div>
+          <h2>Puzzles per month</h2>
+          <p class="cg-sub">Point at a month for exact counts. Switch to days practiced to see how often you did puzzles.</p>
+        </div>
+        <div class="cg-seg" role="group" aria-label="Measure">
+          <button type="button" data-pzmetric-btn="puzzles" aria-pressed="true">Puzzles</button>
+          <button type="button" data-pzmetric-btn="days" aria-pressed="false">Days practiced</button>
+        </div>
+      </div>
+      <div class="cg-legend">
+        <span data-pzlg="solved"><i class="cg-sw" data-pzsw="solved"></i>Solved</span>
+        <span data-pzlg="failed"><i class="cg-sw" data-pzsw="failed"></i>Failed</span>
+        <span data-pzlg="days"><i class="cg-sw" data-pzsw="days"></i>Days with any puzzle</span>
+      </div>
+      <div class="cg-chart dash-skeleton" id="pz-monthly-chart" data-draw="pz-monthly" data-source="pz_monthly"></div>
+    </section>
+
+    <section class="cg-sec" id="pz-calendar-sec">
+      <div class="cg-head">
+        <div>
+          <h2>Every day you did puzzles</h2>
+          <p class="cg-sub"><b data-draw="pz-cal" data-k="days">—</b> days practiced and <b data-draw="pz-cal" data-k="puzzles">—</b> puzzles in <span data-draw="pz-cal" data-k="year">—</span>. Darker squares mean more puzzles.</p>
+        </div>
+        <select class="dash-select cg-select" data-draw="pz-year" data-source="pz_yearly" aria-label="Year"></select>
+      </div>
+      <div class="cg-chart cg-cal dash-skeleton" id="pz-calendar-chart" data-draw="pz-calendar" data-source="pz_daily"></div>
+    </section>
+
+    <section class="cg-sec" id="pz-rating-sec">
+      <h2>Puzzle rating over time</h2>
+      <p class="cg-sub">Your rating at the end of each day you did rated puzzles.</p>
+      <div class="cg-chart dash-skeleton" id="pz-rating-chart" data-draw="pz-rating" data-source="pz_daily"></div>
+    </section>
+
+    <section class="cg-sec" id="pz-weekday-sec">
+      <h2>Puzzles by day of week</h2>
+      <p class="cg-sub">You do the most puzzles on <b data-draw="pz-wd-top">—</b>, with <b data-draw="pz-wd-n">—</b> in total. Chess.com gives puzzle history by day only, so there is no time-of-day view.</p>
+      <div class="cg-chart cg-wd dash-skeleton" id="pz-weekday-chart" data-draw="pz-weekday" data-source="pz_weekday"></div>
+    </section>
+
+    <section class="cg-sec" id="pz-rush-sec">
+      <h2>Puzzle Rush</h2>
+      <p class="cg-sub">Your best of the <b data-draw="pz-rush-stat" data-k="runs">—</b> runs listed was <b data-draw="pz-rush-stat" data-k="best_score">—</b>, on <b data-draw="pz-rush-stat" data-k="best_date">—</b>. The average was <b data-draw="pz-rush-stat" data-k="average_score">—</b>. Each bar is one Survival run, oldest first.</p>
+      <div class="cg-chart cg-wd dash-skeleton" id="pz-rush-chart" data-draw="pz-rush" data-source="pz_rush"></div>
+    </section>
+
+    <section class="cg-sec" id="pz-recent-sec">
+      <h2>Recent rated puzzles</h2>
+      <p class="cg-sub">The last 25 rated puzzles Chess.com lists.</p>
+      <div class="cg-table-wrap">
+        <table class="cg-table" data-source="pz_recent" data-row-key="timestamp">
+          <thead><tr>
+            <th data-field="timestamp">When</th>
+            <th data-field="puzzle_rating">Puzzle rating</th>
+            <th data-field="result">Result</th>
+            <th data-field="rating_change">Change</th>
+            <th data-field="rating_after">Your rating</th>
+            <th data-field="solve_time_s">Time</th>
+            <th data-field="correct_moves">Correct moves</th>
+          </tr></thead>
+          <tbody data-draw="pz-recent"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="cg-foot" id="pz-about">
+      <summary>About the puzzle data</summary>
+      <p>From your public Chess.com puzzle stats, rated puzzles only. Chess.com groups puzzles by day, in Pacific time, so the calendar and weekday chart use those days. "Time on puzzles" is Chess.com's own total. It includes puzzles left open, such as a few days with an hour or more on one puzzle, so it overstates active time. The peak rating is the highest your rating reached during any day. Chess.com's own "highest rating" figure is lower, apparently because it counts a shorter recent window. Puzzle Rush shows the 25 runs Chess.com lists.</p>
+    </details>
+  </div>
+</div>
+
+<script>
+const CG = window.CG = {type: 'all', metric: 'games', year: null};
+CG.TYPES = ['bullet', 'blitz', 'rapid', 'daily'];
+CG.LABEL = {all: 'All games', bullet: 'Bullet', blitz: 'Blitz', rapid: 'Rapid', daily: 'Daily'};
+CG.color = (t) => t === 'all' ? 'var(--color-fg-muted)' : dash.colors[CG.TYPES.indexOf(t) % dash.colors.length];
+CG.day = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+CG.fmtDay = d3.timeFormat('%b %-d, %Y');
+CG.fmtMonth = d3.timeFormat('%b %Y');
+CG.num = d3.format(',');
+CG.mark = (source, field, where, text) => {
+  const s = document.createElement('span');
+  s.dataset.source = source; s.dataset.field = field;
+  if (where) s.dataset.where = where;
+  s.textContent = text; return s;
+};
+CG.wait = (el, s) => {
+  el.classList.toggle('dash-skeleton', s.status === 'loading');
+  if (s.status === 'ok') return false;
+  if (s.status === 'error') { const p = document.createElement('span'); p.className = 'cg-err'; p.textContent = "Couldn't load the games file."; el.replaceChildren(p); }
+  else if (s.status !== 'loading') el.replaceChildren(document.createTextNode('—'));
+  return true;
+};
+CG.tip = (el) => { const t = document.createElement('div'); t.className = 'cg-tip'; t.hidden = true; el.appendChild(t); return t; };
+CG.showTip = (el, tip, title, rows, px, py) => {
+  const h = document.createElement('div'); h.className = 't'; h.textContent = title;
+  const parts = [h];
+  for (const [label, val, color] of rows) {
+    const r = document.createElement('div'); r.className = 'r';
+    const a = document.createElement('span');
+    if (color) { const sw = document.createElement('i'); sw.className = 'cg-sw'; sw.style.background = color; a.append(sw); }
+    a.append(label);
+    const b = document.createElement('b'); b.textContent = val;
+    r.append(a, b); parts.push(r);
+  }
+  tip.replaceChildren(...parts); tip.hidden = false;
+  const W = el.clientWidth;
+  let x = px + 14; if (x + tip.offsetWidth > W) x = Math.max(0, px - 14 - tip.offsetWidth);
+  tip.style.left = x + 'px'; tip.style.top = Math.max(0, py - 10) + 'px';
+};
+CG.hour12 = (h) => `${(h % 12) || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
+CG.DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+CG.apply = () => {
+  document.querySelectorAll('[data-type-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.typeBtn === CG.type)));
+  document.querySelectorAll('[data-metric-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metricBtn === CG.metric)));
+  document.querySelectorAll('[data-legend]').forEach((lg) => {
+    const which = lg.dataset.legend;
+    lg.querySelectorAll('[data-lg]').forEach((i) => {
+      const k = i.dataset.lg;
+      let show;
+      if (CG.type !== 'all') show = k === CG.type;
+      else if (which === 'monthly' && CG.metric === 'days') show = k === 'all';
+      else show = k !== 'all';
+      i.hidden = !show;
+    });
+  });
+  document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = CG.color(s.dataset.sw); });
+};
+CG.redraw = () => { new Set([...document.querySelectorAll('[data-draw]')].map((e) => e.dataset.draw)).forEach((n) => dash.draw(n)); };
+CG.select = (t) => { CG.type = t; CG.apply(); CG.redraw(); };
+
+document.querySelectorAll('[data-type-btn]').forEach((b) => b.addEventListener('click', () => CG.select(b.dataset.typeBtn)));
+document.querySelectorAll('[data-metric-btn]').forEach((b) => b.addEventListener('click', () => { CG.metric = b.dataset.metricBtn; CG.apply(); dash.draw('monthly'); }));
+CG.apply();
+</script>
+
+<script>
+dash.calc('byday', {
+  inputs: ['games'],
+  title: 'Games per day, by type',
+  description: 'Each game counted on the local date it ended; "all" counts every type.',
+  fn: (games) => {
+    const pad = (n) => String(n).padStart(2, '0');
+    const counts = new Map();
+    for (const g of games) {
+      const d = new Date(Number(g.end_time) * 1000);
+      const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      for (const t of ['all', g.time_class]) { const k = date + '|' + t; counts.set(k, (counts.get(k) || 0) + 1); }
+    }
+    return [...counts].map(([k, n]) => { const [date, time_class] = k.split('|'); return {date, time_class, games: n}; })
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  },
+});
+
+dash.calc('monthly', {
+  inputs: ['byday'],
+  title: 'Games and days played per month',
+  description: 'Daily counts added up by month, for every month from the first game to the last, including months with none.',
+  fn: (byday) => {
+    const types = ['all', 'bullet', 'blitz', 'rapid', 'daily'];
+    if (!byday.length) return [];
+    const agg = new Map();
+    for (const r of byday) { const k = r.date.slice(0, 7) + '|' + r.time_class; const a = agg.get(k) || {games: 0, days: 0}; a.games += Number(r.games); a.days += 1; agg.set(k, a); }
+    const last = byday[byday.length - 1].date.slice(0, 7);
+    let [y, m] = byday[0].date.slice(0, 7).split('-').map(Number);
+    const out = [];
+    for (;;) {
+      const month = `${y}-${String(m).padStart(2, '0')}`;
+      for (const t of types) { const a = agg.get(month + '|' + t) || {games: 0, days: 0}; out.push({month, time_class: t, games: a.games, days: a.days}); }
+      if (month >= last) break;
+      m += 1; if (m > 12) { m = 1; y += 1; }
+    }
+    return out;
+  },
+});
+
+dash.calc('yearly', {
+  inputs: ['byday'],
+  title: 'Games and days played per year',
+  description: 'Daily counts added up by calendar year, for each game type and overall.',
+  fn: (byday) => {
+    const types = ['all', 'bullet', 'blitz', 'rapid', 'daily'];
+    if (!byday.length) return [];
+    const agg = new Map();
+    for (const r of byday) { const k = r.date.slice(0, 4) + '|' + r.time_class; const a = agg.get(k) || {games: 0, days: 0}; a.games += Number(r.games); a.days += 1; agg.set(k, a); }
+    const y0 = Number(byday[0].date.slice(0, 4)), y1 = Number(byday[byday.length - 1].date.slice(0, 4));
+    const out = [];
+    for (let y = y0; y <= y1; y++) for (const t of types) { const a = agg.get(y + '|' + t) || {games: 0, days: 0}; out.push({year: String(y), time_class: t, games: a.games, days: a.days}); }
+    return out;
+  },
+});
+
+dash.calc('hourweek', {
+  inputs: ['games'],
+  title: 'Games by weekday and hour',
+  description: 'Games counted by the local weekday (0 = Monday) and hour they ended, for each game type and overall.',
+  fn: (games) => {
+    const types = ['all', 'bullet', 'blitz', 'rapid', 'daily'];
+    const counts = new Map();
+    for (const g of games) {
+      const d = new Date(Number(g.end_time) * 1000);
+      const wd = (d.getDay() + 6) % 7, h = d.getHours();
+      for (const t of ['all', g.time_class]) { const k = `${t}|${wd}|${h}`; counts.set(k, (counts.get(k) || 0) + 1); }
+    }
+    const out = [];
+    for (const t of types) for (let wd = 0; wd < 7; wd++) for (let h = 0; h < 24; h++) out.push({time_class: t, weekday: wd, hour: h, games: counts.get(`${t}|${wd}|${h}`) || 0});
+    return out;
+  },
+});
+
+dash.calc('kpis', {
+  inputs: ['games', 'byday'],
+  title: 'Summary by game type',
+  description: 'For each game type and overall: games, days played, streaks, busiest day and month, results and rating (standard chess only).',
+  fn: (games, byday) => {
+    const types = ['all', 'bullet', 'blitz', 'rapid', 'daily'];
+    const toDate = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    return types.map((t) => {
+      const gs = games.filter((g) => t === 'all' || g.time_class === t).sort((a, b) => Number(a.end_time) - Number(b.end_time));
+      const days = byday.filter((r) => r.time_class === t);
+      const row = {time_class: t, games: gs.length, days_played: days.length, games_per_day: null, longest_streak: null, busiest_day: null, busiest_day_games: null, busiest_month: null, busiest_month_games: null, first_played: null, last_played: null, wins: null, losses: null, draws: null, win_pct: null, current_rating: null, peak_rating: null};
+      if (!gs.length) return row;
+      row.games_per_day = Math.round((gs.length / days.length) * 10) / 10;
+      let best = 1, run = 1;
+      for (let i = 1; i < days.length; i++) { const gap = Math.round((toDate(days[i].date) - toDate(days[i - 1].date)) / 864e5); run = gap === 1 ? run + 1 : 1; if (run > best) best = run; }
+      row.longest_streak = best;
+      const bd = days.reduce((a, b) => (Number(b.games) > Number(a.games) ? b : a));
+      row.busiest_day = bd.date; row.busiest_day_games = Number(bd.games);
+      const months = new Map();
+      for (const r of days) { const k = r.date.slice(0, 7); months.set(k, (months.get(k) || 0) + Number(r.games)); }
+      const bm = [...months].reduce((a, b) => (b[1] > a[1] ? b : a));
+      row.busiest_month = bm[0]; row.busiest_month_games = bm[1];
+      row.first_played = days[0].date; row.last_played = days[days.length - 1].date;
+      row.wins = gs.filter((g) => g.result === 'win').length;
+      row.losses = gs.filter((g) => g.result === 'loss').length;
+      row.draws = gs.filter((g) => g.result === 'draw').length;
+      row.win_pct = Math.round((row.wins / gs.length) * 1000) / 10;
+      if (t !== 'all') {
+        const std = gs.filter((g) => g.rules === 'chess');
+        if (std.length) { row.peak_rating = Math.max(...std.map((g) => Number(g.my_rating))); row.current_rating = Number(std[std.length - 1].my_rating); }
+      }
+      return row;
+    });
+  },
+});
+</script>
+
+<script>
+{
+const CG = window.CG;
+
+dash.draw('kpi', (el) => {
+  const s = dash.data('kpis');
+  if (CG.wait(el, s)) return;
+  let k = el.dataset.k;
+  const r = s.data.find((x) => x.time_class === CG.type);
+  let text = '—';
+  const asMonthOfFirst = k === 'first_played_month';
+  if (asMonthOfFirst) k = 'first_played';
+  const v = r ? r[k] : null;
+  if (v != null && v !== '') {
+    if (asMonthOfFirst) text = CG.fmtMonth(CG.day(v));
+    else if (k === 'win_pct') text = v + '%';
+    else if (k === 'busiest_day' || k === 'last_played' || k === 'first_played') text = CG.fmtDay(CG.day(v));
+    else if (k === 'busiest_month') text = CG.fmtMonth(CG.day(v + '-01'));
+    else text = CG.num(Number(v));
+  }
+  el.replaceChildren(CG.mark('kpis', k, 'time_class=' + CG.type, text));
+});
+
+dash.draw('tk-type', (el) => {
+  el.textContent = CG.type === 'all' ? 'games' : CG.LABEL[CG.type].toLowerCase() + ' games';
+});
+
+dash.draw('monthly', (el) => {
+  const s = dash.data('monthly');
+  if (CG.wait(el, s)) return;
+  const t = CG.type, metric = CG.metric, field = metric === 'days' ? 'days' : 'games';
+  const keys = t !== 'all' ? [t] : metric === 'days' ? ['all'] : CG.TYPES;
+  const months = [...new Set(s.data.map((r) => r.month))];
+  const by = new Map();
+  for (const r of s.data) { if (!by.has(r.month)) by.set(r.month, {month: r.month}); by.get(r.month)[r.time_class] = Number(r[field]); }
+  const data = months.map((m) => by.get(m));
+  const stack = d3.stack().keys(keys).value((d, k) => d[k] || 0)(data);
+  const ymax = d3.max(stack[stack.length - 1] || [], (d) => d[1]) || 1;
+  const W = el.clientWidth || 600, H = 260, mt = 8, mb = 24, mr = 8;
+  const y = d3.scaleLinear([0, ymax], [H - mb, mt]).nice();
+  const ml = 14 + 7 * CG.num(y.domain()[1]).length;
+  const x = d3.scaleBand(months, [ml, W - mr]).paddingInner(0.15);
+  const label = (metric === 'days' ? 'Days played' : 'Games') + ' per month, ' + CG.LABEL[t].toLowerCase();
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').attr('transform', `translate(${ml - 6},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(CG.num)).call((g) => g.select('.domain').remove());
+  const years = months.filter((m) => m.endsWith('-01'));
+  const step = Math.max(1, Math.ceil((years.length * 44) / Math.max(1, W - ml)));
+  svg.append('g').attr('transform', `translate(0,${H - mb})`)
+    .call(d3.axisBottom(x).tickValues(years.filter((_, i) => i % step === 0)).tickFormat((m) => m.slice(0, 4)).tickSize(4))
+    .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
+    .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
+  const bars = svg.append('g');
+  bars.selectAll('g').data(stack).join('g').style('fill', (d) => CG.color(d.key))
+    .selectAll('rect').data((d) => d).join('rect')
+    .attr('x', (d) => x(d.data.month)).attr('width', x.bandwidth())
+    .attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])));
+  el.replaceChildren(svg.node());
+  const tip = CG.tip(el);
+  const show = (ev, d) => {
+    bars.selectAll('rect').style('opacity', (r) => (r.data.month === d.month ? 1 : 0.45));
+    const rows = keys.map((k) => [k === 'all' ? 'Days played' : CG.LABEL[k], CG.num(d[k] || 0), CG.color(k)]);
+    if (keys.length > 1) rows.push(['Total', CG.num(d3.sum(keys, (k) => d[k] || 0)), null]);
+    const [px, py] = d3.pointer(ev, el);
+    CG.showTip(el, tip, CG.fmtMonth(CG.day(d.month + '-01')) + (metric === 'days' && keys[0] !== 'all' ? ' · days played' : ''), rows, px, py);
+  };
+  svg.append('g').selectAll('rect').data(data).join('rect')
+    .attr('x', (d) => x(d.month) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+    .attr('y', mt).attr('height', H - mb - mt).style('fill', 'transparent')
+    .on('pointerenter pointermove pointerdown', show)
+    .on('pointerleave', () => { tip.hidden = true; bars.selectAll('rect').style('opacity', 1); });
+});
+
+CG.curYear = (byday) => {
+  if (CG.year) return CG.year;
+  const ys = byday.map((r) => Number(r.date.slice(0, 4)));
+  return ys.length ? Math.max(...ys) : new Date().getFullYear();
+};
+
+dash.draw('year', (sel) => {
+  const s = dash.data('yearly');
+  const years = s.status === 'ok' ? [...new Set(s.data.map((r) => String(r.year)))].sort().reverse() : [];
+  sel.replaceChildren(...years.map((y) => new Option(y, y)));
+  if (!CG.year && years.length) CG.year = Number(years[0]);
+  if (CG.year) sel.value = String(CG.year);
+  sel.onchange = () => { CG.year = Number(sel.value); dash.draw('calendar'); dash.draw('cal'); };
+});
+
+dash.draw('cal', (el) => {
+  const s = dash.data('yearly');
+  if (CG.wait(el, s)) return;
+  const ys = s.data.map((r) => Number(r.year));
+  const year = CG.year || (ys.length ? Math.max(...ys) : null);
+  const k = el.dataset.k;
+  if (k === 'year') { el.textContent = year ? String(year) : '—'; return; }
+  const r = s.data.find((x) => Number(x.year) === year && x.time_class === CG.type);
+  el.replaceChildren(CG.mark('yearly', k, `year=${year}&time_class=${CG.type}`, r ? CG.num(Number(r[k])) : '—'));
+});
+
+dash.draw('calendar', (el) => {
+  const s = dash.data('byday');
+  if (CG.wait(el, s)) return;
+  const year = CG.curYear(s.data);
+  const color = CG.color(CG.type);
+  const rows = s.data.filter((r) => r.time_class === CG.type && r.date.startsWith(year + '-'));
+  const m = new Map(rows.map((r) => [r.date, Number(r.games)]));
+  const max = d3.max(rows, (r) => Number(r.games)) || 1;
+  const W = el.clientWidth || 600, ml = 30, mt = 18;
+  const cs = Math.max(5, Math.min(16, Math.floor((W - ml - 2) / 54)));
+  const gap = cs > 8 ? 2 : 1, cell = cs - gap;
+  const start = new Date(year, 0, 1), end = new Date(year + 1, 0, 1);
+  const days = d3.timeDays(start, end);
+  const H = mt + 7 * cs + 4;
+  const pad = (n) => String(n).padStart(2, '0');
+  const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `Calendar of games played each day in ${year}, ${CG.LABEL[CG.type].toLowerCase()}`);
+  svg.append('g').selectAll('text').data([[1, 'Mon'], [3, 'Wed'], [5, 'Fri']]).join('text')
+    .attr('x', 0).attr('y', (d) => mt + d[0] * cs + cell / 2).attr('dy', '0.35em').text((d) => (cs < 9 ? d[1][0] : d[1]));
+  svg.append('g').selectAll('text').data(d3.timeMonths(start, end)).join('text')
+    .attr('x', (d) => ml + d3.timeWeek.count(start, d) * cs).attr('y', mt - 6)
+    .text((d) => (cs < 8 ? d3.timeFormat('%b')(d)[0] : d3.timeFormat('%b')(d)));
+  const fmt = d3.timeFormat('%a, %b %-d, %Y');
+  const tipRef = {};
+  svg.append('g').selectAll('rect').data(days).join('rect')
+    .attr('x', (d) => ml + d3.timeWeek.count(start, d) * cs).attr('y', (d) => mt + d.getDay() * cs)
+    .attr('width', cell).attr('height', cell).attr('rx', Math.min(2, cell / 4))
+    .style('fill', (d) => (m.get(key(d)) ? color : 'var(--cds-chart-grid)'))
+    .style('fill-opacity', (d) => { const n = m.get(key(d)); return n ? 0.25 + 0.75 * Math.sqrt(n / max) : 1; })
+    .on('pointerenter pointerdown', (ev, d) => {
+      const n = m.get(key(d)) || 0;
+      const [px, py] = d3.pointer(ev, el);
+      CG.showTip(el, tipRef.tip, fmt(d), [[CG.LABEL[CG.type], CG.num(n) + (n === 1 ? ' game' : ' games'), n ? color : null]], px, py);
+    })
+    .on('pointerleave', () => { tipRef.tip.hidden = true; });
+  el.replaceChildren(svg.node());
+  tipRef.tip = CG.tip(el);
+});
+
+CG.hwPeak = (s) => {
+  const rows = s.data.filter((r) => r.time_class === CG.type);
+  const top = rows.reduce((a, b) => (Number(b.games) > Number(a.games) ? b : a), rows[0]);
+  return top && Number(top.games) > 0 ? top : null;
+};
+
+dash.draw('hw-slot', (el) => {
+  const s = dash.data('hourweek');
+  if (CG.wait(el, s)) return;
+  const top = CG.hwPeak(s);
+  el.textContent = top ? `${CG.DAYS[Number(top.weekday)]}s, ${CG.hour12(Number(top.hour))}–${CG.hour12(Number(top.hour) + 1)}` : '—';
+});
+
+dash.draw('hw-n', (el) => {
+  const s = dash.data('hourweek');
+  if (CG.wait(el, s)) return;
+  const top = CG.hwPeak(s);
+  el.replaceChildren(top ? CG.mark('hourweek', 'games', `time_class=${CG.type}&weekday=${top.weekday}&hour=${top.hour}`, CG.num(Number(top.games))) : document.createTextNode('—'));
+});
+
+dash.draw('hourweek', (el) => {
+  const s = dash.data('hourweek');
+  if (CG.wait(el, s)) return;
+  const color = CG.color(CG.type);
+  const rows = s.data.filter((r) => r.time_class === CG.type);
+  const max = d3.max(rows, (r) => Number(r.games)) || 1;
+  const W = el.clientWidth || 600, ml = 38, mt = 2, mb = 22;
+  const cw = (W - ml) / 24, ch = Math.max(16, Math.min(28, cw));
+  const H = mt + 7 * ch + mb;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `Games by day of week and hour, ${CG.LABEL[CG.type].toLowerCase()}`);
+  svg.append('g').selectAll('text').data(CG.DAYS).join('text')
+    .attr('x', 0).attr('y', (d, i) => mt + i * ch + ch / 2).attr('dy', '0.35em').text((d) => d.slice(0, 3));
+  const every = cw < 16 ? 6 : 3;
+  svg.append('g').selectAll('text').data(d3.range(0, 24, every)).join('text')
+    .attr('x', (h) => ml + h * cw + 1).attr('y', H - 6)
+    .text((h) => (h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : h - 12 + 'p'));
+  const tipRef = {};
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => ml + Number(r.hour) * cw + 1).attr('y', (r) => mt + Number(r.weekday) * ch + 1)
+    .attr('width', Math.max(1, cw - 2)).attr('height', ch - 2).attr('rx', 2)
+    .style('fill', (r) => (Number(r.games) ? color : 'var(--cds-chart-grid)'))
+    .style('fill-opacity', (r) => (Number(r.games) ? 0.2 + 0.8 * Math.sqrt(Number(r.games) / max) : 1))
+    .on('pointerenter pointerdown', (ev, r) => {
+      const [px, py] = d3.pointer(ev, el);
+      const h = Number(r.hour);
+      CG.showTip(el, tipRef.tip, `${CG.DAYS[Number(r.weekday)]}s, ${CG.hour12(h)}–${CG.hour12(h + 1)}`, [[CG.LABEL[CG.type], CG.num(Number(r.games)) + ' games', Number(r.games) ? color : null]], px, py);
+    })
+    .on('pointerleave', () => { tipRef.tip.hidden = true; });
+  el.replaceChildren(svg.node());
+  tipRef.tip = CG.tip(el);
+});
+
+dash.draw('rating', (el) => {
+  const s = dash.data('games');
+  if (CG.wait(el, s)) return;
+  const keys = CG.type === 'all' ? CG.TYPES : [CG.type];
+  const series = keys.map((k) => {
+    const m = new Map();
+    for (const g of s.data) {
+      if (g.time_class !== k || g.rules !== 'chess') continue;
+      const day = d3.timeDay(new Date(Number(g.end_time) * 1000));
+      m.set(day.getTime(), {date: day, rating: Number(g.my_rating)});
+    }
+    return {key: k, values: [...m.values()].sort((a, b) => a.date - b.date)};
+  }).filter((v) => v.values.length);
+  const all = series.flatMap((v) => v.values);
+  if (!all.length) { const p = document.createElement('p'); p.className = 'cg-sub'; p.textContent = 'No rated games of this type.'; el.replaceChildren(p); return; }
+  const W = el.clientWidth || 600, H = 280, mt = 8, mb = 24, mr = 12;
+  const y = d3.scaleLinear(d3.extent(all, (d) => d.rating), [H - mb, mt]).nice();
+  const ml = 14 + 7 * CG.num(y.domain()[1]).length;
+  const x = d3.scaleTime(d3.extent(all, (d) => d.date), [ml, W - mr]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `Rating over time, ${CG.LABEL[CG.type].toLowerCase()}`);
+  svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').attr('transform', `translate(${ml - 6},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(d3.format('d'))).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('transform', `translate(0,${H - mb})`)
+    .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - ml) / 90))).tickSize(4))
+    .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
+    .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-axis)'));
+  const line = d3.line((d) => x(d.date), (d) => y(d.rating));
+  svg.append('g').selectAll('path').data(series).join('path')
+    .attr('d', (d) => line(d.values)).style('fill', 'none').style('stroke', (d) => CG.color(d.key)).style('stroke-width', 1.5);
+  const rule = svg.append('line').attr('y1', mt).attr('y2', H - mb).style('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+  const dots = svg.append('g').selectAll('circle').data(series).join('circle').attr('r', 3.5).style('fill', (d) => CG.color(d.key)).attr('visibility', 'hidden');
+  el.replaceChildren(svg.node());
+  const tip = CG.tip(el);
+  const bis = d3.bisector((d) => d.date).right;
+  svg.append('rect').attr('x', ml).attr('y', mt).attr('width', Math.max(0, W - mr - ml)).attr('height', H - mb - mt).style('fill', 'transparent')
+    .on('pointerenter pointermove pointerdown', (ev) => {
+      const [px, py] = d3.pointer(ev, el);
+      const x0 = x.invert(d3.pointer(ev, svg.node())[0]);
+      const at = series.map((sv) => { const i = bis(sv.values, x0) - 1; return i >= 0 ? sv.values[i] : null; });
+      rule.attr('x1', x(x0)).attr('x2', x(x0)).attr('visibility', 'visible');
+      dots.attr('visibility', (d, i) => (at[i] ? 'visible' : 'hidden')).attr('cx', (d, i) => (at[i] ? x(at[i].date) : 0)).attr('cy', (d, i) => (at[i] ? y(at[i].rating) : 0));
+      const rows = series.map((sv, i) => [CG.LABEL[sv.key], at[i] ? String(at[i].rating) : '—', CG.color(sv.key)]);
+      CG.showTip(el, tip, CG.fmtDay(d3.timeDay(x0)), rows, px, py);
+    })
+    .on('pointerleave', () => { tip.hidden = true; rule.attr('visibility', 'hidden'); dots.attr('visibility', 'hidden'); });
+});
+
+dash.draw('typetable', (tb) => {
+  const s = dash.data('kpis');
+  if (s.status !== 'ok') {
+    tb.replaceChildren();
+    if (s.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.className = 'cg-err'; td.textContent = "Couldn't load the games file."; tr.append(td); tb.append(tr); }
+    return;
+  }
+  const order = [...CG.TYPES, 'all'];
+  const rows = order.map((t) => s.data.find((r) => r.time_class === t)).filter(Boolean);
+  const dateF = (v) => (v ? CG.fmtDay(CG.day(v)) : '—');
+  const numF = (v) => (v == null || v === '' ? '—' : CG.num(Number(v)));
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.time_class;
+    if (r.time_class === CG.type) tr.className = 'cg-sel';
+    const first = document.createElement('td');
+    if (r.time_class !== 'all') { const sw = document.createElement('i'); sw.className = 'cg-sw'; sw.style.background = CG.color(r.time_class); first.append(sw); }
+    first.append(CG.LABEL[r.time_class]);
+    const cells = [numF(r.games), numF(r.days_played), numF(r.games_per_day), numF(r.longest_streak), dateF(r.first_played), dateF(r.last_played), r.win_pct == null ? '—' : r.win_pct + '%', numF(r.current_rating), numF(r.peak_rating)];
+    tr.append(first, ...cells.map((c) => { const td = document.createElement('td'); td.textContent = c; return td; }));
+    tr.addEventListener('click', () => CG.select(r.time_class));
+    return tr;
+  }));
+});
+}
+</script>
+<script src="puzzles.js?v=2"></script>
+<p class="cg-site-foot">Data from Chess.com. Updated <span id="cg-updated">—</span>.</p>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+(window.CHESS_DATA && window.CHESS_DATA.updated ? Promise.resolve(window.CHESS_DATA.updated)
+  : fetch('../data/last_updated.txt', {cache: 'no-cache'}).then((r) => (r.ok ? r.text() : ''))).then((t) => {
+  const d = new Date(String(t).trim());
+  const el = document.getElementById('cg-updated');
+  if (el && !isNaN(d)) el.textContent = d.toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'});
+}).catch(() => {});
+});
+</script>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Jace Iverson</span>
+      <div class="footer-links">
+        <a href="https://github.com/jaceiverson" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jaceiverson" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:iverson.jace@gmail.com">Email</a>
+        <a href="https://buymeacoffee.com/jaceiverson" target="_blank" rel="noopener" class="footer-bmc">☕ Buy me a coffee</a>
+      </div>
+      <span>&copy; <span id="cg-year"></span> Jace Iverson</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('cg-year').textContent = new Date().getFullYear();
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', () => { navToggle.classList.toggle('open'); navMenu.classList.toggle('open'); });
+</script>
+</body>
+</html>

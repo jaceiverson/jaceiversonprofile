@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=4">
+  <link rel="stylesheet" href="./css/style.css?v=6">
+  <script src="js/theme.js"></script>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
   <script>
@@ -138,6 +139,10 @@
       cursor: pointer;
     }
     .bs-code-copy:hover { background: var(--navy-400); color: var(--white); }
+    html.theme-dark .bs-api pre { background: #081820; color: #c4dde4; }
+    html.theme-dark .bs-code-copy { color: #c4dde4; background: #17414f; border-color: #2c5a6a; }
+    html.theme-dark .bs-code-copy:hover { background: #256980; color: #fff; }
+    html.theme-dark .bs-word.is-used { color: #06140c; }
     .bs-code-copy:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
     .bs-try { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
     .bs-api-note { margin-top: 1rem; font-size: 0.85rem; color: var(--grey-500); }
