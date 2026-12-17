@@ -2736,14 +2736,14 @@
     "stat": 1604.0
    },
    {
-    "timestamp": "2026-12-06T04:56:55Z",
+    "timestamp": "2026-12-17T03:39:37Z",
     "stat": 1604.0
    }
   ],
   "totalCount": 6330
  },
- "globalPercentile": 94.0,
- "globalRank": 2731959,
+ "globalPercentile": 94.2,
+ "globalRank": 2776876,
  "puzzlesStats": {
   "totalPuzzleCount": 6330,
   "totalCorrectCount": 3981,
@@ -9453,7 +9453,7 @@
     "timeSpent": 48
    },
    {
-    "timestamp": "2026-12-06T04:56:55Z",
+    "timestamp": "2026-12-17T03:39:37Z",
     "ratingHigh": 1604,
     "ratingOpen": 1604,
     "ratingClose": 1604
@@ -9669,7 +9669,7 @@
     "moveCount": 1,
     "correctMoveCount": 1,
     "targetSolveTime": 4,
-    "averageSolveTime": 22,
+    "averageSolveTime": 21,
     "userSolveTime": 12,
     "userPuzzleRating": 1626,
     "userRatingDiff": 2,

@@ -222,15 +222,31 @@ def main():
     if a.js_only:
         write_data_js()
         return
+    before = snapshot()
     uuid = refresh_games(a.user, a.full)
     if not a.skip_puzzles:
         if not uuid:
             raise SystemExit("could not find the player's id in the game data")
-        refresh_puzzles(uuid)
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    (DATA / "last_updated.txt").write_text(stamp + "\n")
+        # The puzzle request isn't a public API and can be blocked (e.g. from a cloud server).
+        # Keep the games and the last good puzzle files instead of failing the whole refresh.
+        try:
+            refresh_puzzles(uuid)
+        except Exception as err:  # noqa: BLE001
+            print(f"puzzles: skipped, request failed ({err})")
+    stamp_file = DATA / "last_updated.txt"
+    if snapshot() != before or not stamp_file.exists():
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        stamp_file.write_text(stamp + "\n")
+        print("data changed, updated", stamp)
+    else:
+        print("no new data; last_updated.txt left alone")
     write_data_js()
-    print("done", stamp)
+    print("done")
+
+
+def snapshot():
+    """The dashboard's CSVs as they are now, to tell whether a refresh changed anything."""
+    return {rel: (DATA / rel).read_text() for rel in JS_SOURCES.values() if (DATA / rel).exists()}
 
 
 if __name__ == "__main__":

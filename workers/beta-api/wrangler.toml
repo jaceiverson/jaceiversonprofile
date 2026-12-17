@@ -1,0 +1,19 @@
+name = "beta-api"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+# Only this path runs the Worker; the rest of jaceiverson.com is still served by GitHub Pages.
+routes = [
+  { pattern = "jaceiverson.com/api/beta*", zone_name = "jaceiverson.com" },
+]
+
+# At most 3 requests a minute from one visitor (Cloudflare's built-in rate limiter; namespace_id is any number unique to this account).
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2001"
+simple = { limit = 3, period = 60 }
+
+# Secrets (wrangler secret put NAME), the same bot and chat as golf-api:
+#   TELEGRAM_BOT_TOKEN  from @BotFather
+#   TELEGRAM_CHAT_ID    your chat id with the bot

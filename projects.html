@@ -5,13 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Jace Iverson</title>
-  <meta name="description" content="Projects by Jace Iverson: iPhone apps, hidden-API tools, games and utilities. Some cool shit.">
+  <meta name="description"
+    content="Projects by Jace Iverson: iPhone apps, hidden-API tools, games and utilities. Some cool shit.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css?v=6">
-  <link rel="stylesheet" href="./css/projects.css?v=11">
+  <link rel="stylesheet" href="./css/projects.css?v=15">
+  <link rel="stylesheet" href="./css/mini-apps.css?v=3">
   <script src="js/theme.js"></script>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
@@ -58,189 +60,229 @@
 
   <!-- Icons used by the link buttons -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+    </symbol>
   </svg>
 
   <section class="section proj-page">
     <div class="container">
 
       <div class="proj-filters" role="group" aria-label="Show projects">
-        <button type="button" class="proj-chip" data-filter="all" aria-pressed="true">All <span class="proj-chip-n"></span></button>
-        <button type="button" class="proj-chip" data-filter="apps" aria-pressed="false">iPhone apps <span class="proj-chip-n"></span></button>
-        <button type="button" class="proj-chip" data-filter="apis" aria-pressed="false">Hidden APIs <span class="proj-chip-n"></span></button>
-        <button type="button" class="proj-chip" data-filter="site" aria-pressed="false">On this site <span class="proj-chip-n"></span></button>
-        <button type="button" class="proj-chip" data-filter="tools" aria-pressed="false">Tools &amp; libraries <span class="proj-chip-n"></span></button>
+        <button type="button" class="proj-chip" data-filter="all" aria-pressed="true">All <span
+            class="proj-chip-n"></span></button>
+        <button type="button" class="proj-chip" data-filter="apps" aria-pressed="false">iPhone apps <span
+            class="proj-chip-n"></span></button>
+        <button type="button" class="proj-chip" data-filter="apis" aria-pressed="false">Hidden APIs <span
+            class="proj-chip-n"></span></button>
+        <button type="button" class="proj-chip" data-filter="site" aria-pressed="false">On this site <span
+            class="proj-chip-n"></span></button>
+        <button type="button" class="proj-chip" data-filter="tools" aria-pressed="false">Tools &amp; libraries <span
+            class="proj-chip-n"></span></button>
       </div>
 
       <!-- ===================== iPhone apps ===================== -->
       <section class="proj-group apps-section" data-cat="apps" aria-labelledby="g-apps">
         <div class="proj-group-head">
           <h2 id="g-apps">iPhone apps</h2>
-          <p>Built in Swift (and one in Godot), mostly for my family and friends. Pick one to open it on the phone.</p>
         </div>
         <div class="apps-stage">
-        <div class="apps-list">
+          <div class="apps-list">
 
-          <article class="proj" id="playlist-roulette" data-app-bg="#2a1240" data-app-ink="#ffffff" data-status="Coming soon">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/playlist-roulette.png" alt=""></span>
-              <span class="proj-text">
-                <span class="proj-name">Playlist Roulette</span>
-                <span class="proj-blurb">A party game: guess whose music library each song came from.</span>
-                <span class="proj-kind">iPhone</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>A party game for iPhone. Everyone's Apple Music libraries go into the mix, the host plays the songs,
-                and players guess whose song it is, with bonus points for naming the title, artist and album.</p>
-              <p>Phones in the room find each other over the local network. At the end there's an awards ceremony,
-                the final standings and a playlist of every song with who it came from.</p>
-              <div class="card-tags">
-                <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag tag-accent">MusicKit</span><span class="tag">Multipeer Connectivity</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://playlistroulette.app/" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-link"/></svg>playlistroulette.app</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="cardoku" data-app-bg="#10343d" data-app-ink="#ffffff" data-status="Coming soon">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/cardoku.png" alt=""></span>
-              <span class="proj-text">
-                <span class="proj-name">Cardoku</span>
-                <span class="proj-blurb">Sudoku-flavored solitaire, for iPhone and the web.</span>
-                <span class="proj-kind">iPhone · Web</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>Sudoku-flavored solitaire. It started as a web game here on my site and is now rebuilt in Godot,
-                with an iPhone version in testing and a web version you can play now.</p>
-              <div class="card-tags">
-                <span class="tag">Godot</span><span class="tag">GDScript</span><span class="tag tag-accent">Cloudflare Workers</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://play.cardoku.com/" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Play at play.cardoku.com</a>
-                <a href="https://cardoku.com/" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-link"/></svg>cardoku.com</a>
-                <a href="games/cardoku" class="btn btn-navy btn-sm">Original web version</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="skratchpad" data-app-bg="#fffdf6" data-app-ink="#2b2b2b" data-status="Coming soon">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/skratchpad.png" alt=""></span>
-              <span class="proj-text">
-                <span class="proj-name">SkratchPad</span>
-                <span class="proj-blurb">A calm drawing toy for little kids, with a new kid-drawn icon every month.</span>
-                <span class="proj-kind">iPhone</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>A soft, simple drawing app for small children: big crayons, color mixes, coloring pages and a
-                home-screen widget that shows their latest picture. The interface stays out of the way so the
-                kid's drawing is the colorful thing on screen.</p>
-              <p>Parents get their own area, including help setting up Guided Access so little hands stay in the
-                app. Every month the app icon is a new picture drawn by a young artist.</p>
-              <div class="card-tags">
-                <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag tag-accent">WidgetKit</span>
-              </div>
-              <p class="proj-note">No public link yet.</p>
-            </div>
-          </article>
-
-          <article class="proj" id="road-trip" data-app-bg="#0b6b3a" data-app-ink="#ffffff" data-status="Coming soon">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/road-trip.png" alt=""></span>
-              <span class="proj-text">
-                <span class="proj-name">Road Trip</span>
-                <span class="proj-blurb">A green freeway sign for long drives: next cities, miles and ETA.</span>
-                <span class="proj-kind">iPhone</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>A freeway-style green sign for long drives. It shows the next four cities on your route plus your
-                destination, with miles and an ETA based on your actual pace, not just Apple's estimate.</p>
-              <p>The sign shows up in the app, on the Lock Screen as a Live Activity, and in widgets. With a
-                Shortcuts automation it starts on its own when the phone connects to CarPlay.</p>
-              <div class="card-tags">
-                <span class="tag">Swift</span><span class="tag">MapKit</span><span class="tag tag-accent">Live Activities</span><span class="tag">WidgetKit</span>
-              </div>
-              <p class="proj-note">No public link yet.</p>
-            </div>
-          </article>
-
-          <article class="proj" id="gyro-playground" data-app-bg="#f4f7fb" data-app-ink="#1c1c1e" data-status="Coming soon">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/gyro-playground.png" alt="" class="icon-light"><img src="img/projects/gyro-playground-dark.png" alt="" class="icon-dark"></span>
-              <span class="proj-text">
-                <span class="proj-name">Gyro Playground</span>
-                <span class="proj-blurb">Live readings from the iPhone's motion sensors, plus a step-counting lab.</span>
-                <span class="proj-kind">iPhone</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>An instrument panel for the phone's motion sensors. It shows the gyroscope, accelerometer and
-                compass live as you move the phone, records sessions to look at later, and has a lab for testing
-                different step-counting algorithms against each other.</p>
-              <div class="card-tags">
-                <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag tag-accent">Core Motion</span>
-              </div>
-              <p class="proj-note">No public link yet.</p>
-            </div>
-          </article>
-
-          <article class="proj" id="buttons" data-app-bg="#f2f2f7" data-app-ink="#1c1c1e" data-status="Coming soon">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/buttons.png" alt=""></span>
-              <span class="proj-text">
-                <span class="proj-name">Buttons</span>
-                <span class="proj-blurb">A sandbox of buttons, sliders and toggles that feel good to press.</span>
-                <span class="proj-kind">iPhone</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>A SwiftUI sandbox full of buttons, sliders, toggles and bouncy animations, for trying out how
-                controls look and feel.</p>
-              <div class="card-tags">
-                <span class="tag">Swift</span><span class="tag">SwiftUI</span>
-              </div>
-              <p class="proj-note">No public link yet.</p>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="apps-device">
-          <div class="phone" id="phone">
-            <div class="phone-screen">
-              <div class="phone-island" aria-hidden="true"></div>
-              <div class="phone-status" aria-hidden="true">
-                <span>9:41</span>
-                <span class="phone-status-icons">
-                  <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
-                  <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" opacity="0.4"/></svg>
+            <article class="proj" id="playlist-roulette" data-app-bg="#1f0d33" data-app-ink="#ffffff"
+              data-status="Coming soon">
+              <button type="button" class="proj-tile" aria-haspopup="dialog">
+                <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/playlist-roulette.png"
+                    alt=""></span>
+                <span class="proj-text">
+                  <span class="proj-name">Playlist Roulette</span>
+                  <span class="proj-blurb">Become an aux cord hero</span>
+                  <span class="proj-kind">iPhone</span>
                 </span>
+              </button>
+              <div class="proj-detail" hidden>
+                <p>The playlist party game. Everyone submits a playlist (or creates one on the fly with search). How
+                  well do you know your friends' music taste? How well do you know song titles and artist? Can you how
+                  your friends showing them you are an album name knower?</p>
+                <div class="card-tags">
+                  <span class="tag">Swift</span><span class="tag">SwiftUI</span><span
+                    class="tag tag-accent">MusicKit</span><span class="tag">Multipeer Connectivity</span>
+                </div>
+                <div class="proj-links">
+                  <a href="https://playlistroulette.app/" target="_blank" rel="noopener"
+                    class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                      <use href="#i-link" />
+                    </svg>playlistroulette.app</a>
+                </div>
               </div>
-              <div class="phone-home" id="phoneHome"></div>
-              <p class="phone-hint" aria-hidden="true">Tap an app to open it</p>
-              <div class="phone-app-slot" id="phoneApp"></div>
-              <button type="button" class="phone-bar" id="phoneBar" aria-label="Close the app and go to the home screen"></button>
+            </article>
+
+            <article class="proj" id="cardoku" data-app-bg="#10343d" data-app-ink="#ffffff" data-status="Coming soon">
+              <button type="button" class="proj-tile" aria-haspopup="dialog">
+                <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/cardoku.png" alt=""></span>
+                <span class="proj-text">
+                  <span class="proj-name">Cardoku</span>
+                  <span class="proj-blurb">Sudoku-flavored solitaire -- iPhone & web</span>
+                  <span class="proj-kind">iPhone · Web</span>
+                </span>
+              </button>
+              <div class="proj-detail" hidden>
+                <p>Can you figure out how to optimize the sudoku grid with your deck? Compete in the daily challenge or
+                  attempt to complete all 81+ achievements.</p>
+                <div class="card-tags">
+                  <span class="tag">Godot</span><span class="tag tag-accent">Cloudflare</span>
+                </div>
+                <div class="proj-links">
+                  <a href="https://play.cardoku.com/" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg
+                      width="16" height="16" aria-hidden="true">
+                      <use href="#i-link" />
+                    </svg>play.cardoku.com</a>
+                  <a href="games/cardoku" class="btn btn-navy btn-sm">Original web version</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj" id="skratchpad" data-app-bg="#f2edff" data-app-ink="#1d1a29" data-status="Coming soon"
+              data-best="Best on iPad">
+              <button type="button" class="proj-tile" aria-haspopup="dialog">
+                <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/skratchpad.png" alt=""></span>
+                <span class="proj-text">
+                  <span class="proj-name">SkratchPad</span>
+                  <span class="proj-blurb">Drawing app for kids</span>
+                  <span class="proj-kind">iPhone</span>
+                </span>
+              </button>
+              <div class="proj-detail" hidden>
+                <p>I wanted something I could give to my kids and let them be creative. Other apps have library size
+                  limits or want to charge for features. This is always free and lets me customize it exactly how I want
+                  it for my kids.</p>
+                <p>Make your own colors, mixes, templates, word tracing, profiles.</p>
+                <p>Submit your kids drawings for a chance to be featured as the app icon!</p>
+                <div class="card-tags">
+                  <span class="tag">Swift</span><span class="tag">SwiftUI</span><span
+                    class="tag tag-accent">WidgetKit</span>
+                </div>
+                <div class="proj-links">
+                  <a href="https://skratchpad.art/" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg
+                      width="16" height="16" aria-hidden="true">
+                      <use href="#i-link" />
+                    </svg>skratchpad.art</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj" id="road-trip" data-app-bg="#0f0f0f" data-app-ink="#ffffff" data-status="Coming soon">
+              <button type="button" class="proj-tile" aria-haspopup="dialog">
+                <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/road-trip.png" alt=""></span>
+                <span class="proj-text">
+                  <span class="proj-name">Road Trip</span>
+                  <span class="proj-blurb">Green freeway sign for CarPlay</span>
+                  <span class="proj-kind">iPhone</span>
+                </span>
+              </button>
+              <div class="proj-detail" hidden>
+                <p>A freeway-style green sign for long drives. It shows the next four cities on your route plus your
+                  destination, with miles and an ETA based on your actual pace.</p>
+                <p>View the sign in the app, on the Lock Screen as a Live Activity, and in widgets.</p>
+                <div class="card-tags">
+                  <span class="tag">Swift</span><span class="tag">MapKit</span><span class="tag tag-accent">Live
+                    Activities</span><span class="tag">WidgetKit</span>
+                </div>
+                <p class="proj-note">No public link yet.</p>
+              </div>
+            </article>
+
+            <article class="proj" id="gyro-playground" data-app-bg="#ffffff" data-app-ink="#000000"
+              data-status="Coming soon">
+              <button type="button" class="proj-tile" aria-haspopup="dialog">
+                <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/gyro-playground.png" alt=""
+                    class="icon-light"><img src="img/projects/gyro-playground-dark.png" alt="" class="icon-dark"></span>
+                <span class="proj-text">
+                  <span class="proj-name">Gyro Playground</span>
+                  <span class="proj-blurb">Live readings from the iPhone's motion sensors</span>
+                  <span class="proj-kind">iPhone</span>
+                </span>
+              </button>
+              <div class="proj-detail" hidden>
+                <p>Ever wonder how your phone's motion sensors work? This is the app for the curious minds. View live
+                  gryo readings.</p>
+                <div class="card-tags">
+                  <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag tag-accent">Core
+                    Motion</span>
+                </div>
+                <p class="proj-note">No public link yet.</p>
+              </div>
+            </article>
+
+            <article class="proj" id="buttons" data-app-bg="#ffffff" data-app-ink="#1c1c1e" data-status="Coming soon"
+              data-best="Best on iPad">
+              <button type="button" class="proj-tile" aria-haspopup="dialog">
+                <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/buttons.png" alt=""></span>
+                <span class="proj-text">
+                  <span class="proj-name">Buttons</span>
+                  <span class="proj-blurb">UI fidget that isn't too overstimulating</span>
+                  <span class="proj-kind">iPhone</span>
+                </span>
+              </button>
+              <div class="proj-detail" hidden>
+                <p>I noticed my kid pressing a button on a menu and thought it would be good to created a sandbox full
+                  of buttons, sliders, toggles and a keyboard.</p>
+                <div class="card-tags">
+                  <span class="tag">Swift</span><span class="tag">SwiftUI</span>
+                </div>
+                <p class="proj-note">No public link yet.</p>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="apps-device">
+            <div class="phone" id="phone">
+              <div class="phone-screen">
+                <div class="phone-island" aria-hidden="true"></div>
+                <div class="phone-status" aria-hidden="true">
+                  <span id="phoneClock">9:41</span>
+                  <span class="phone-status-icons">
+                    <svg width="17" height="11" viewBox="0 0 17 11">
+                      <rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor" />
+                      <rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor" />
+                      <rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor" />
+                      <rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor" />
+                    </svg>
+                    <svg width="25" height="12" viewBox="0 0 25 12">
+                      <rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor"
+                        opacity="0.4" />
+                      <rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor" />
+                      <rect x="23" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" opacity="0.4" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="phone-home" id="phoneHome"></div>
+                <p class="phone-hint" aria-hidden="true">Tap an app to open it</p>
+                <div class="phone-app-slot" id="phoneApp"></div>
+                <button type="button" class="phone-bar" id="phoneBar"
+                  aria-label="Close the app and go to the home screen"></button>
+              </div>
             </div>
           </div>
-          <div class="phone-desc" id="phoneDesc" hidden></div>
-        </div>
+          <!-- The open app's details: right of the phone on desktop, under it on phones -->
+          <div class="apps-info" id="appsInfo" aria-live="polite"></div>
         </div>
 
-        <!-- Join the beta: one message for all the apps. The form opens the visitor's email app. -->
+        <!-- Join the beta: one form for all the apps. It goes to my Telegram through workers/beta-api, or the visitor's email app as a fallback. -->
         <div class="apps-beta" id="beta">
           <div class="apps-beta-text">
             <h3>Join the beta</h3>
             <p>None of these apps are in the App Store yet. I test them with family and friends through
-              TestFlight, Apple's app for trying apps early. Want in? Send me your info and I'll invite you.</p>
-            <p class="apps-beta-alt">Prefer to just email? <a href="mailto:iverson.jace@gmail.com?subject=iPhone%20app%20beta">iverson.jace@gmail.com</a></p>
+              TestFlight. Want in? Send me your info and I'll invite you.</p>
           </div>
           <form class="beta-form" id="betaForm" novalidate>
             <label class="beta-field">
@@ -256,14 +298,18 @@
               <legend>Which apps?</legend>
               <div class="beta-apps-list" id="betaApps"></div>
             </fieldset>
+            <!-- Honeypot: hidden from people, bots fill it in -->
+            <label class="beta-trap" aria-hidden="true">Website <input type="text" name="website" tabindex="-1"
+                autocomplete="off"></label>
             <label class="beta-field beta-wide">
               <span>Why do you want to join the beta?</span>
               <textarea name="why" id="betaWhy" rows="3" required
                 placeholder="How you'd use it, what you hope it does, or what you'd test."></textarea>
             </label>
             <div class="beta-submit beta-wide">
-              <button type="submit" class="btn btn-primary">Email my request</button>
-              <p class="beta-note">Opens your email app with your request filled in.</p>
+              <button type="submit" class="btn btn-primary" id="betaSend">Send my request</button>
+              <p class="beta-note" id="betaNote">Goes straight to my phone. I'll send a TestFlight invite to your email.
+              </p>
             </div>
             <p class="beta-error beta-wide" id="betaError" role="alert"></p>
           </form>
@@ -271,279 +317,319 @@
       </section>
 
       <div class="proj-layout">
-      <div class="proj-main">
+        <div class="proj-main">
 
 
 
-      <!-- ===================== Hidden APIs ===================== -->
-      <section class="proj-group" data-cat="apis" aria-labelledby="g-apis">
-        <div class="proj-group-head">
-          <h2 id="g-apis">Hidden APIs</h2>
-          <p>Some APIs are public and some you have to go searching for. Thanks, network tools.</p>
+          <!-- ===================== Hidden APIs ===================== -->
+          <section class="proj-group" data-cat="apis" aria-labelledby="g-apis">
+            <div class="proj-group-head">
+              <h2 id="g-apis">Hidden APIs</h2>
+              <p>Some APIs are public and some you have to go searching for. Thanks, network tools.</p>
+            </div>
+            <div class="proj-grid">
+
+              <article class="proj" id="ghin-sights" data-img="img/ghin-golf.png" data-img-alt="GHIN-sights screenshot">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/ghin-sights.png"
+                      alt=""></span>
+                  <span class="proj-text">
+                    <span class="proj-name">GHIN-sights</span>
+                    <span class="proj-blurb">Alternative golf handicap stats, now a Chrome extension.</span>
+                    <span class="proj-kind">Chrome extension</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>Alternative handicap metrics and calculations using the GHIN API. Handicap can be hard to explain
+                    and isn't always the best way to see how your game is trending, so this adds other tables, streaks
+                    and charts. Now a browser extension in the Chrome Web Store!</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag tag-accent">GHIN API</span><span
+                      class="tag">JavaScript</span><span class="tag">Data Analysis</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://chromewebstore.google.com/detail/ghin-sights/kgcacidkdecamdnhlbmioadbogdajhon"
+                      target="_blank" rel="noopener" class="btn btn-navy btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="11.5" fill="#fff" stroke="#e0e0e0" />
+                        <path fill="#EA4335"
+                          d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L3.34 5.5A10 10 0 0 1 12 2z" />
+                        <path fill="#4285F4" d="M20.66 7H12a5 5 0 0 1 4.6 3.03l4.34 7.51A10 10 0 0 0 20.66 7z" />
+                        <path fill="#FBBC05"
+                          d="M3.34 5.5l4.33 7.5A5 5 0 0 0 12 17a5 5 0 0 0 4.33-2.5l-4.1 7.11a10 10 0 0 1-8.89-16.11z" />
+                        <path fill="#34A853" d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+                        <circle cx="12" cy="12" r="3.2" fill="#fff" />
+                        <circle cx="12" cy="12" r="2.4" fill="#4285F4" />
+                      </svg>
+                      Get it on Chrome
+                    </a>
+                    <a href="https://github.com/jaceiverson/ghin_golf" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="chess-stats">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">♟️</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Chess.com Stats</span>
+                    <span class="proj-blurb">Every chess game and puzzle I've played, charted.</span>
+                    <span class="proj-kind">On this site</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>A dashboard of every game and puzzle I've played on Chess.com: when I play, how often, ratings over
+                    time, and Puzzle Rush scores, broken down by bullet, blitz, rapid and daily.</p>
+                  <p>A Python script pulls games from Chess.com's public API, and puzzle history from the same request
+                    Chess.com's own stats page makes.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag tag-accent">Chess.com API</span><span
+                      class="tag">D3.js</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="chessdata/dashboard/" class="btn btn-navy btn-sm">Open the dashboard</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="geoguessr" data-img="img/geoguessr-sheet.png"
+                data-img-alt="GeoGuessr scores in a Google Sheet">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🌍</span>
+                  <span class="proj-text">
+                    <span class="proj-name">GeoGuessr</span>
+                    <span class="proj-blurb">Scores and running stats for challenges with friends.</span>
+                    <span class="proj-kind">Python</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>Pulls data from the hidden GeoGuessr API so I can keep track of scores and stats for challenges I
+                    send to my friends. Really useful when integrated with my ELO library. The scores go into a Google
+                    Sheet that keeps running totals and averages.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag tag-accent">GeoGuessr API</span><span
+                      class="tag">Google Sheets</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://github.com/jaceiverson/geoguessr" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="pl-discord-bot" data-img="img/pl-discord-bot.png"
+                data-img-alt="Premier League Discord Bot screenshot">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">⚽</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Premier League Discord Bot</span>
+                    <span class="proj-blurb">Weekly Premier League predictions and season standings.</span>
+                    <span class="proj-kind">Discord bot</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>A Discord bot that runs week-to-week Premier League match predictions. It uses the Fotmob, IMGBB,
+                    Discord and AWS APIs, with reaction events to track weekly picks and season-long statistics.
+                    Involves some spoofing, including Selenium drivers, to get an active cookie so the API works.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag">Discord API</span><span
+                      class="tag tag-accent">AWS</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- ===================== On this site ===================== -->
+          <section class="proj-group" data-cat="site" aria-labelledby="g-site">
+            <div class="proj-group-head">
+              <h2 id="g-site">On this site</h2>
+              <p>Things you can try right here.</p>
+            </div>
+            <div class="proj-grid">
+
+              <article class="proj" id="games">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🎲</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Games</span>
+                    <span class="proj-blurb">Card and board games for family game night, playable online.</span>
+                    <span class="proj-kind">Web</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>Family favorites, rebuilt for the browser so family and friends can play from anywhere:
+                    Rook, Hearts, Camel Up, Cardoku and Super Tic-Tac-Toe. Rook and Hearts have online play with voice
+                    chat, and Rook has a scorepad too.</p>
+                  <div class="card-tags">
+                    <span class="tag">JavaScript</span><span class="tag tag-accent">Online</span><span class="tag">Voice
+                      Chat</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="games/" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-play" />
+                      </svg>See the games</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="bs-generator" data-img="img/corporate-bs.png"
+                data-img-alt="Corporate B.S. Generator screenshot">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">💼</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Corporate B.S. Generator</span>
+                    <span class="proj-blurb">One click, one fully synergized catch phrase. Now with an API.</span>
+                    <span class="proj-kind">Web · API</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>One click, one fully synergized catch phrase for your next meeting. A revival of the classic
+                    atrixnet.com generator, now with a real API (a Cloudflare Worker) so your scripts and bots can
+                    holistically leverage B.S. too: <code>jaceiverson.com/api/bs</code>.</p>
+                  <div class="card-tags">
+                    <span class="tag">JavaScript</span><span class="tag tag-accent">Cloudflare Workers</span><span
+                      class="tag">API</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="bs" class="btn btn-navy btn-sm">Generate some B.S.</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="portfolio-site">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🌐</span>
+                  <span class="proj-text">
+                    <span class="proj-name">This Site</span>
+                    <span class="proj-blurb">Plain HTML and CSS, a Python resume generator, and a dark mode.</span>
+                    <span class="proj-kind">Web</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>This site, built from scratch (kinda, I mean thanks AI) with plain HTML, CSS and a Python-powered
+                    resume generator. Hosted on GitHub Pages with a custom domain. I think it looks pretty neat and
+                    you're here, so it must be alright.</p>
+                  <div class="card-tags">
+                    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Python</span><span
+                      class="tag tag-accent">GitHub Pages</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://github.com/jaceiverson/jaceiversonprofile" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- ===================== Tools & libraries ===================== -->
+          <section class="proj-group" data-cat="tools" aria-labelledby="g-tools">
+            <div class="proj-group-head">
+              <h2 id="g-tools">Tools &amp; libraries</h2>
+              <p>Small utilities that save me time.</p>
+            </div>
+            <div class="proj-grid">
+
+              <article class="proj" id="background-auto-updater" data-img="img/snowbasin-background.gif"
+                data-img-alt="Time lapse of an April 2026 snowstorm, from images captured on 4-26-2026">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🖼️</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Background Auto-Updater</span>
+                    <span class="proj-blurb">My desktop wallpaper is a live view of the ski resort.</span>
+                    <span class="proj-kind">Python</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>Automatically updates your desktop wallpaper on a schedule using Python. It pulls images from a
+                    configured source and applies them without any manual steps. Works great for an "image of the day"
+                    page (like NASA's). I set mine up for my local ski resort's mountain camera.</p>
+                  <p>The time lapse above is three days of captured images from a storm, turned into a GIF with Mac
+                    Shortcuts.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag">Automation</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://github.com/jaceiverson/background-auto-updater" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="aoc-util">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🎄</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Advent of Code Utility</span>
+                    <span class="proj-blurb">Pulls each day's input and sets up the files, so I can just solve.</span>
+                    <span class="proj-kind">Python</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>If you've heard of Advent of Code you know it's great. This utility (mostly for me) automates
+                    pulling each day's input and creating the files, so I can focus on solving the puzzles Eric puts
+                    out. It also keeps a star summary in my README.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag">Automation</span><span class="tag">Web
+                      Scraping</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://github.com/jaceiverson/aoc-util" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="pdcompare">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🐼</span>
+                  <span class="proj-text">
+                    <span class="proj-name">pdcompare</span>
+                    <span class="proj-blurb">Compare two pandas DataFrames and see what changed.</span>
+                    <span class="proj-kind">PyPI</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>A Python package that compares two pandas DataFrames to show how they changed. Published on PyPI,
+                    so it's one <code>pip install pdcompare</code> away.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag tag-accent">pandas</span><span
+                      class="tag">PyPI</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://pypi.org/project/pdcompare/" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-link" />
+                      </svg>View on PyPI</a>
+                    <a href="https://github.com/jaceiverson/pandas-compare" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
         </div>
-        <div class="proj-grid">
 
-          <article class="proj" id="ghin-sights" data-img="img/ghin-golf.png" data-img-alt="GHIN-sights screenshot">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon has-img" aria-hidden="true"><img src="img/projects/ghin-sights.png" alt=""></span>
-              <span class="proj-text">
-                <span class="proj-name">GHIN-sights</span>
-                <span class="proj-blurb">Alternative golf handicap stats, now a Chrome extension.</span>
-                <span class="proj-kind">Chrome extension</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>Alternative handicap metrics and calculations using the GHIN API. Handicap can be hard to explain
-                and isn't always the best way to see how your game is trending, so this adds other tables, streaks
-                and charts. Now a browser extension in the Chrome Web Store!</p>
-              <div class="card-tags">
-                <span class="tag">Python</span><span class="tag tag-accent">GHIN API</span><span class="tag">JavaScript</span><span class="tag">Data Analysis</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://chromewebstore.google.com/detail/ghin-sights/kgcacidkdecamdnhlbmioadbogdajhon" target="_blank" rel="noopener" class="btn btn-navy btn-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="11.5" fill="#fff" stroke="#e0e0e0" />
-                    <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L3.34 5.5A10 10 0 0 1 12 2z" />
-                    <path fill="#4285F4" d="M20.66 7H12a5 5 0 0 1 4.6 3.03l4.34 7.51A10 10 0 0 0 20.66 7z" />
-                    <path fill="#FBBC05" d="M3.34 5.5l4.33 7.5A5 5 0 0 0 12 17a5 5 0 0 0 4.33-2.5l-4.1 7.11a10 10 0 0 1-8.89-16.11z" />
-                    <path fill="#34A853" d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
-                    <circle cx="12" cy="12" r="3.2" fill="#fff" />
-                    <circle cx="12" cy="12" r="2.4" fill="#4285F4" />
-                  </svg>
-                  Get it on Chrome
-                </a>
-                <a href="https://github.com/jaceiverson/ghin_golf" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="chess-stats">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">♟️</span>
-              <span class="proj-text">
-                <span class="proj-name">Chess.com Stats</span>
-                <span class="proj-blurb">Every chess game and puzzle I've played, charted.</span>
-                <span class="proj-kind">On this site</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>A dashboard of every game and puzzle I've played on Chess.com: when I play, how often, ratings over
-                time, and Puzzle Rush scores, broken down by bullet, blitz, rapid and daily.</p>
-              <p>A Python script pulls games from Chess.com's public API, and puzzle history from the same request
-                Chess.com's own stats page makes.</p>
-              <div class="card-tags">
-                <span class="tag">Python</span><span class="tag tag-accent">Chess.com API</span><span class="tag">D3.js</span>
-              </div>
-              <div class="proj-links">
-                <a href="chessdata/dashboard/" class="btn btn-navy btn-sm">Open the dashboard</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="geoguessr" data-img="img/geoguessr-sheet.png" data-img-alt="GeoGuessr scores in a Google Sheet">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">🌍</span>
-              <span class="proj-text">
-                <span class="proj-name">GeoGuessr</span>
-                <span class="proj-blurb">Scores and running stats for challenges with friends.</span>
-                <span class="proj-kind">Python</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>Pulls data from the hidden GeoGuessr API so I can keep track of scores and stats for challenges I
-                send to my friends. Really useful when integrated with my ELO library. The scores go into a Google
-                Sheet that keeps running totals and averages.</p>
-              <div class="card-tags">
-                <span class="tag">Python</span><span class="tag tag-accent">GeoGuessr API</span><span class="tag">Google Sheets</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://github.com/jaceiverson/geoguessr" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="pl-discord-bot" data-img="img/pl-discord-bot.png" data-img-alt="Premier League Discord Bot screenshot">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">⚽</span>
-              <span class="proj-text">
-                <span class="proj-name">Premier League Discord Bot</span>
-                <span class="proj-blurb">Weekly Premier League predictions and season standings.</span>
-                <span class="proj-kind">Discord bot</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>A Discord bot that runs week-to-week Premier League match predictions. It uses the Fotmob, IMGBB,
-                Discord and AWS APIs, with reaction events to track weekly picks and season-long statistics.
-                Involves some spoofing, including Selenium drivers, to get an active cookie so the API works.</p>
-              <div class="card-tags">
-                <span class="tag">Python</span><span class="tag">Discord API</span><span class="tag tag-accent">AWS</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ===================== On this site ===================== -->
-      <section class="proj-group" data-cat="site" aria-labelledby="g-site">
-        <div class="proj-group-head">
-          <h2 id="g-site">On this site</h2>
-          <p>Things you can try right here.</p>
-        </div>
-        <div class="proj-grid">
-
-          <article class="proj" id="games">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">🎲</span>
-              <span class="proj-text">
-                <span class="proj-name">Games</span>
-                <span class="proj-blurb">Card and board games for family game night, playable online.</span>
-                <span class="proj-kind">Web</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>Family favorites, rebuilt for the browser so family and friends can play from anywhere:
-                Rook, Hearts, Camel Up, Cardoku and Super Tic-Tac-Toe. Rook and Hearts have online play with voice
-                chat, and Rook has a scorepad too.</p>
-              <div class="card-tags">
-                <span class="tag">JavaScript</span><span class="tag tag-accent">Online</span><span class="tag">Voice Chat</span>
-              </div>
-              <div class="proj-links">
-                <a href="games/" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>See the games</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="bs-generator" data-img="img/corporate-bs.png" data-img-alt="Corporate B.S. Generator screenshot">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">💼</span>
-              <span class="proj-text">
-                <span class="proj-name">Corporate B.S. Generator</span>
-                <span class="proj-blurb">One click, one fully synergized catch phrase. Now with an API.</span>
-                <span class="proj-kind">Web · API</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>One click, one fully synergized catch phrase for your next meeting. A revival of the classic
-                atrixnet.com generator, now with a real API (a Cloudflare Worker) so your scripts and bots can
-                holistically leverage B.S. too: <code>jaceiverson.com/api/bs</code>.</p>
-              <div class="card-tags">
-                <span class="tag">JavaScript</span><span class="tag tag-accent">Cloudflare Workers</span><span class="tag">API</span>
-              </div>
-              <div class="proj-links">
-                <a href="bs" class="btn btn-navy btn-sm">Generate some B.S.</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="portfolio-site">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">🌐</span>
-              <span class="proj-text">
-                <span class="proj-name">This Site</span>
-                <span class="proj-blurb">Plain HTML and CSS, a Python resume generator, and a dark mode.</span>
-                <span class="proj-kind">Web</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>This site, built from scratch (kinda, I mean thanks AI) with plain HTML, CSS and a Python-powered
-                resume generator. Hosted on GitHub Pages with a custom domain. I think it looks pretty neat and
-                you're here, so it must be alright.</p>
-              <div class="card-tags">
-                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Python</span><span class="tag tag-accent">GitHub Pages</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://github.com/jaceiverson/jaceiversonprofile" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ===================== Tools & libraries ===================== -->
-      <section class="proj-group" data-cat="tools" aria-labelledby="g-tools">
-        <div class="proj-group-head">
-          <h2 id="g-tools">Tools &amp; libraries</h2>
-          <p>Small utilities that save me time.</p>
-        </div>
-        <div class="proj-grid">
-
-          <article class="proj" id="background-auto-updater" data-img="img/snowbasin-background.gif" data-img-alt="Time lapse of an April 2026 snowstorm, from images captured on 4-26-2026">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">🖼️</span>
-              <span class="proj-text">
-                <span class="proj-name">Background Auto-Updater</span>
-                <span class="proj-blurb">My desktop wallpaper is a live view of the ski resort.</span>
-                <span class="proj-kind">Python</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>Automatically updates your desktop wallpaper on a schedule using Python. It pulls images from a
-                configured source and applies them without any manual steps. Works great for an "image of the day"
-                page (like NASA's). I set mine up for my local ski resort's mountain camera.</p>
-              <p>The time lapse above is three days of captured images from a storm, turned into a GIF with Mac
-                Shortcuts.</p>
-              <div class="card-tags">
-                <span class="tag">Python</span><span class="tag">Automation</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://github.com/jaceiverson/background-auto-updater" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="aoc-util">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">🎄</span>
-              <span class="proj-text">
-                <span class="proj-name">Advent of Code Utility</span>
-                <span class="proj-blurb">Pulls each day's input and sets up the files, so I can just solve.</span>
-                <span class="proj-kind">Python</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>If you've heard of Advent of Code you know it's great. This utility (mostly for me) automates
-                pulling each day's input and creating the files, so I can focus on solving the puzzles Eric puts
-                out. It also keeps a star summary in my README.</p>
-              <div class="card-tags">
-                <span class="tag">Python</span><span class="tag">Automation</span><span class="tag">Web Scraping</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://github.com/jaceiverson/aoc-util" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" id="pdcompare">
-            <button type="button" class="proj-tile" aria-haspopup="dialog">
-              <span class="proj-icon" aria-hidden="true">🐼</span>
-              <span class="proj-text">
-                <span class="proj-name">pdcompare</span>
-                <span class="proj-blurb">Compare two pandas DataFrames and see what changed.</span>
-                <span class="proj-kind">PyPI</span>
-              </span>
-            </button>
-            <div class="proj-detail" hidden>
-              <p>A Python package that compares two pandas DataFrames to show how they changed. Published on PyPI,
-                so it's one <code>pip install pdcompare</code> away.</p>
-              <div class="card-tags">
-                <span class="tag">Python</span><span class="tag tag-accent">pandas</span><span class="tag">PyPI</span>
-              </div>
-              <div class="proj-links">
-                <a href="https://pypi.org/project/pdcompare/" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-link"/></svg>View on PyPI</a>
-                <a href="https://github.com/jaceiverson/pandas-compare" target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      </div>
-
-      <!-- Desktop: details of the hovered or selected project. Phones use the dialog instead. -->
-      <aside class="proj-panel" id="projPanel" aria-label="Project details" aria-live="polite"></aside>
+        <!-- Desktop: details of the hovered or selected project. Phones use the dialog instead. -->
+        <aside class="proj-panel" id="projPanel" aria-label="Project details" aria-live="polite"></aside>
       </div>
 
     </div>
@@ -586,6 +672,7 @@
   </dialog>
 
   <script src="js/game-dialogs.js?v=1"></script>
+  <script src="js/mini-apps.js?v=3"></script>
   <script>
     const toggle = document.getElementById('navToggle');
     const menu = document.getElementById('navMenu');
@@ -595,444 +682,505 @@
     });
   </script>
   <script>
-  {
-    const projects = [...document.querySelectorAll('.proj')];
-    const apps = projects.filter((p) => p.closest('.apps-section'));
-    const others = projects.filter((p) => !apps.includes(p));
-    const dialog = document.getElementById('projDialog');
-    const dialogBody = dialog.querySelector('.proj-dialog-body');
-    const panel = document.getElementById('projPanel');
-    const main = document.querySelector('.proj-main');
-    const wide = window.matchMedia('(min-width: 900px)');
-    GameDialogs.bind(dialog);
+    {
+      const projects = [...document.querySelectorAll('.proj')];
+      const apps = projects.filter((p) => p.closest('.apps-section'));
+      const others = projects.filter((p) => !apps.includes(p));
+      const dialog = document.getElementById('projDialog');
+      const dialogBody = dialog.querySelector('.proj-dialog-body');
+      const panel = document.getElementById('projPanel');
+      const main = document.querySelector('.proj-main');
+      const wide = window.matchMedia('(min-width: 900px)');
+      GameDialogs.bind(dialog);
 
-    // ---------- Building a project's details ----------
-    const catOf = (proj) => proj.closest('.proj-group').dataset.cat;
-    // Screenshot if the project has one, otherwise a gradient with its icon.
-    const makeCover = (proj, allowGif) => {
-      const cover = document.createElement('div');
-      cover.className = 'proj-cover';
-      cover.dataset.cat = catOf(proj);
-      const src = proj.dataset.img;
-      if (src && (allowGif || !/\.gif$/i.test(src))) {
-        cover.classList.add('has-shot');
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = proj.dataset.imgAlt || '';
-        const full = document.createElement('a');
-        full.className = 'pd-shot-link';
-        full.href = src;
-        full.target = '_blank';
-        full.rel = 'noopener';
-        full.textContent = 'View full size';
-        cover.append(img, full);
-      } else {
-        // The project's app icon, large, or its emoji when it has no icon.
-        const icon = proj.querySelector('.proj-icon');
-        const e = document.createElement('span');
-        e.setAttribute('aria-hidden', 'true');
-        if (icon.querySelector('img')) {
-          e.className = 'proj-cover-icon';
-          e.append(...[...icon.querySelectorAll('img')].map((n) => n.cloneNode(true)));
+      // ---------- Building a project's details ----------
+      const catOf = (proj) => proj.closest('.proj-group').dataset.cat;
+      // Screenshot if the project has one, otherwise a gradient with its icon.
+      const makeCover = (proj, allowGif) => {
+        const cover = document.createElement('div');
+        cover.className = 'proj-cover';
+        cover.dataset.cat = catOf(proj);
+        const src = proj.dataset.img;
+        if (src && (allowGif || !/\.gif$/i.test(src))) {
+          cover.classList.add('has-shot');
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = proj.dataset.imgAlt || '';
+          const full = document.createElement('a');
+          full.className = 'pd-shot-link';
+          full.href = src;
+          full.target = '_blank';
+          full.rel = 'noopener';
+          full.textContent = 'View full size';
+          cover.append(img, full);
         } else {
-          e.className = 'proj-cover-emoji';
-          e.textContent = icon.textContent;
+          // The project's app icon, large, or its emoji when it has no icon.
+          const icon = proj.querySelector('.proj-icon');
+          const e = document.createElement('span');
+          e.setAttribute('aria-hidden', 'true');
+          if (icon.querySelector('img')) {
+            e.className = 'proj-cover-icon';
+            e.append(...[...icon.querySelectorAll('img')].map((n) => n.cloneNode(true)));
+          } else {
+            e.className = 'proj-cover-emoji';
+            e.textContent = icon.textContent;
+          }
+          cover.append(e);
         }
-        cover.append(e);
-      }
-      return cover;
-    };
+        return cover;
+      };
 
-    // Returns [scrolling part, action row]. allowGif: the storm GIF is huge, so it only
-    // loads when a project is clicked, never on hover.
-    const buildDetails = (proj, {allowGif = true, titleId = null} = {}) => {
-      const tile = proj.querySelector('.proj-tile');
-      const detail = proj.querySelector('.proj-detail');
-      const content = document.createElement('div');
-      content.className = 'pd-content';
-      const eyebrow = document.createElement('div');
-      eyebrow.className = 'pd-eyebrow';
-      eyebrow.append(tile.querySelector('.proj-kind').cloneNode(true));
-      const h2 = document.createElement('h2');
-      if (titleId) h2.id = titleId;
-      h2.textContent = tile.querySelector('.proj-name').textContent;
-      content.append(eyebrow, h2,
-        ...[...detail.children].filter((n) => !n.classList.contains('proj-links')).map((n) => n.cloneNode(true)));
-      const scroll = document.createElement('div');
-      scroll.className = 'pd-scroll';
-      scroll.append(makeCover(proj, allowGif), content);
-      const actions = document.createElement('div');
-      actions.className = 'pd-actions';
-      const links = detail.querySelector('.proj-links');
-      if (links) actions.append(...[...links.children].map((n) => n.cloneNode(true)));
-      return [scroll, actions];
-    };
+      // Returns [scrolling part, action row]. allowGif: the storm GIF is huge, so it only
+      // loads when a project is clicked, never on hover.
+      const buildDetails = (proj, { allowGif = true, titleId = null } = {}) => {
+        const tile = proj.querySelector('.proj-tile');
+        const detail = proj.querySelector('.proj-detail');
+        const content = document.createElement('div');
+        content.className = 'pd-content';
+        const eyebrow = document.createElement('div');
+        eyebrow.className = 'pd-eyebrow';
+        eyebrow.append(tile.querySelector('.proj-kind').cloneNode(true));
+        const h2 = document.createElement('h2');
+        if (titleId) h2.id = titleId;
+        h2.textContent = tile.querySelector('.proj-name').textContent;
+        content.append(eyebrow, h2,
+          ...[...detail.children].filter((n) => !n.classList.contains('proj-links')).map((n) => n.cloneNode(true)));
+        const scroll = document.createElement('div');
+        scroll.className = 'pd-scroll';
+        scroll.append(makeCover(proj, allowGif), content);
+        const actions = document.createElement('div');
+        actions.className = 'pd-actions';
+        const links = detail.querySelector('.proj-links');
+        if (links) actions.append(...[...links.children].map((n) => n.cloneNode(true)));
+        return [scroll, actions];
+      };
 
-    // ---------- Desktop: the right-hand panel ----------
-    let pinned = null;   // the clicked project; the panel returns to it when the mouse leaves the tiles
-    let shown = null;
-    const showInPanel = (proj, {full = false} = {}) => {
-      if (!proj || (proj === shown && !full)) return;
-      shown = proj;
-      panel.replaceChildren(...buildDetails(proj, {allowGif: full}));
-      panel.classList.remove('swap');
-      void panel.offsetWidth; // restart the fade
-      panel.classList.add('swap');
-    };
-    const pin = (proj, {updateHash = true} = {}) => {
-      pinned = proj;
-      others.forEach((p) => p.querySelector('.proj-tile').setAttribute('aria-current', String(p === proj)));
-      shown = null;
-      showInPanel(proj, {full: true});
-      if (updateHash) history.replaceState(null, '', '#' + proj.id);
-    };
+      // ---------- Desktop: the right-hand panel ----------
+      let pinned = null;   // the clicked project; the panel returns to it when the mouse leaves the tiles
+      let shown = null;
+      const showInPanel = (proj, { full = false } = {}) => {
+        if (!proj || (proj === shown && !full)) return;
+        shown = proj;
+        panel.replaceChildren(...buildDetails(proj, { allowGif: full }));
+        panel.classList.remove('swap');
+        void panel.offsetWidth; // restart the fade
+        panel.classList.add('swap');
+      };
+      const pin = (proj, { updateHash = true } = {}) => {
+        pinned = proj;
+        others.forEach((p) => p.querySelector('.proj-tile').setAttribute('aria-current', String(p === proj)));
+        shown = null;
+        showInPanel(proj, { full: true });
+        if (updateHash) history.replaceState(null, '', '#' + proj.id);
+      };
 
-    // ---------- Phones: the dialog ----------
-    let opener = null;
-    const openDialog = (proj, fromTile) => {
-      opener = fromTile ? proj.querySelector('.proj-tile') : null;
-      dialogBody.replaceChildren(...buildDetails(proj, {titleId: 'projDialogTitle'}));
-      if (!dialog.open) dialog.showModal();
-      dialogBody.querySelector('.pd-scroll').scrollTop = 0;
-      history.replaceState(null, '', '#' + proj.id);
-    };
-    dialog.addEventListener('close', () => {
-      history.replaceState(null, '', location.pathname + location.search);
-      if (opener) opener.focus();
-    });
-
-    // ---------- Tiles ----------
-    let hoverTimer = null;
-    others.forEach((proj) => {
-      const tile = proj.querySelector('.proj-tile');
-      tile.addEventListener('click', () => { if (wide.matches) pin(proj); else openDialog(proj, true); });
-      tile.addEventListener('mouseenter', () => {
-        if (!wide.matches) return;
-        clearTimeout(hoverTimer);
-        hoverTimer = setTimeout(() => showInPanel(proj), 70);
+      // ---------- Phones: the dialog ----------
+      let opener = null;
+      const openDialog = (proj, fromTile) => {
+        opener = fromTile ? proj.querySelector('.proj-tile') : null;
+        dialogBody.replaceChildren(...buildDetails(proj, { titleId: 'projDialogTitle' }));
+        if (!dialog.open) dialog.showModal();
+        dialogBody.querySelector('.pd-scroll').scrollTop = 0;
+        history.replaceState(null, '', '#' + proj.id);
+      };
+      dialog.addEventListener('close', () => {
+        history.replaceState(null, '', location.pathname + location.search);
+        if (opener) opener.focus();
       });
-      tile.addEventListener('focus', () => { if (wide.matches) showInPanel(proj); });
-    });
-    main.addEventListener('mouseleave', () => { clearTimeout(hoverTimer); if (wide.matches) showInPanel(pinned); });
 
-    // ---------- Filters ----------
-    const groups = [...document.querySelectorAll('.proj-group')];
-    const chips = [...document.querySelectorAll('.proj-chip')];
-    const visible = () => others.filter((p) => !p.closest('.proj-group').hidden);
-    chips.forEach((chip) => {
-      const f = chip.dataset.filter;
-      chip.querySelector('.proj-chip-n').textContent =
-        f === 'all' ? projects.length : document.querySelectorAll(`.proj-group[data-cat="${f}"] .proj`).length;
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        groups.forEach((g) => { g.hidden = f !== 'all' && g.dataset.cat !== f; });
-        // The lower section (tiles + details panel) has nothing to show when only apps are picked.
-        document.querySelector('.proj-layout').hidden = f === 'apps';
-        if (pinned && pinned.closest('.proj-group').hidden && visible().length) pin(visible()[0], {updateHash: false});
+      // ---------- Tiles ----------
+      let hoverTimer = null;
+      others.forEach((proj) => {
+        const tile = proj.querySelector('.proj-tile');
+        tile.addEventListener('click', () => { if (wide.matches) pin(proj); else openDialog(proj, true); });
+        tile.addEventListener('mouseenter', () => {
+          if (!wide.matches) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => showInPanel(proj), 70);
+        });
+        tile.addEventListener('focus', () => { if (wide.matches) showInPanel(proj); });
       });
-    });
+      main.addEventListener('mouseleave', () => { clearTimeout(hoverTimer); if (wide.matches) showInPanel(pinned); });
 
-    // ---------- iPhone apps: the phone ----------
-    const phone = document.getElementById('phone');
-    const phoneHome = document.getElementById('phoneHome');
-    const phoneApp = document.getElementById('phoneApp');
-    const phoneBar = document.getElementById('phoneBar');
-    let openApp = null;
-
-    // The name only (the pill's name also holds a "Coming soon" badge).
-    const appName = (proj) => proj.querySelector('.proj-name').firstChild.textContent.trim();
-    const appIcon = (proj) => {
-      const wrap = document.createElement('span');
-      wrap.className = 'phone-icon';
-      const imgs = proj.querySelectorAll('.proj-icon img');
-      if (imgs.length) wrap.append(...[...imgs].map((n) => n.cloneNode(true)));
-      else wrap.textContent = proj.querySelector('.proj-icon').textContent;
-      return wrap;
-    };
-
-    // Home screen: one icon per app
-    phoneHome.append(...apps.map((proj) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'phone-app';
-      b.dataset.app = proj.id;
-      b.setAttribute('aria-label', 'Open ' + appName(proj));
-      const label = document.createElement('span');
-      label.className = 'phone-app-label';
-      label.textContent = appName(proj);
-      b.append(appIcon(proj), label);
-      b.addEventListener('click', () => launch(proj));
-      return b;
-    }));
-
-    // With a screenshot on the phone, the description moves under it.
-    const phoneDesc = document.getElementById('phoneDesc');
-    const setDesc = (proj) => {
-      if (!proj || !proj.dataset.screen) { phoneDesc.hidden = true; phoneDesc.replaceChildren(); return; }
-      phoneDesc.replaceChildren(...[...proj.querySelector('.proj-detail').children]
-        .filter((n) => n.tagName === 'P' && !n.classList.contains('proj-note')).map((n) => n.cloneNode(true)));
-      phoneDesc.hidden = false;
-    };
-
-    const markCurrent = (proj) => apps.forEach((p) => p.querySelector('.proj-tile').setAttribute('aria-current', String(p === proj)));
-
-    // What the app looks like: a screenshot (img/projects/screens/<id>.png via data-screen),
-    // or a launch screen in the app's colors with its description.
-    // The app's links, plus "Join the beta", as buttons inside the phone.
-    const buildActions = (proj) => {
-      const box = document.createElement('div');
-      box.className = 'phone-app-actions';
-      const links = proj.querySelectorAll('.proj-detail .proj-links a');
-      links.forEach((a, i) => {
-        const b = a.cloneNode(true);
-        b.className = 'phone-btn' + (i === 0 ? ' primary' : '');
-        box.append(b);
+      // ---------- Filters ----------
+      const groups = [...document.querySelectorAll('.proj-group')];
+      const chips = [...document.querySelectorAll('.proj-chip')];
+      const visible = () => others.filter((p) => !p.closest('.proj-group').hidden);
+      chips.forEach((chip) => {
+        const f = chip.dataset.filter;
+        chip.querySelector('.proj-chip-n').textContent =
+          f === 'all' ? projects.length : document.querySelectorAll(`.proj-group[data-cat="${f}"] .proj`).length;
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+          groups.forEach((g) => { g.hidden = f !== 'all' && g.dataset.cat !== f; });
+          // The lower section (tiles + details panel) has nothing to show when only apps are picked.
+          document.querySelector('.proj-layout').hidden = f === 'apps';
+          if (pinned && pinned.closest('.proj-group').hidden && visible().length) pin(visible()[0], { updateHash: false });
+        });
       });
-      if (proj.dataset.status) {
-        const beta = document.createElement('button');
-        beta.type = 'button';
-        beta.className = 'phone-btn' + (links.length ? '' : ' primary');
-        beta.textContent = 'Join the beta';
-        beta.addEventListener('click', () => goToBeta(proj));
-        box.append(beta);
-      }
-      return box.childElementCount ? box : null;
-    };
 
-    const buildApp = (proj) => {
-      const view = document.createElement('div');
-      view.className = 'phone-appview';
-      view.setAttribute('role', 'region');
-      view.setAttribute('aria-label', appName(proj) + ' app');
-      view.style.setProperty('--app-bg', proj.dataset.appBg || '#143642');
-      view.style.setProperty('--app-ink', proj.dataset.appInk || '#ffffff');
-      const back = document.createElement('button');
-      back.type = 'button';
-      back.className = 'phone-back';
-      back.textContent = '‹ Apps';
-      back.addEventListener('click', () => goHome());
-      if (proj.dataset.screen) {
-        // A screenshot (.png/.jpg/.gif) or a screen recording (.mp4/.webm) fills the screen.
-        view.classList.add('has-screen');
-        let media;
-        if (/\.(mp4|webm|mov)$/i.test(proj.dataset.screen)) {
-          media = document.createElement('video');
-          Object.assign(media, {autoplay: true, muted: true, loop: true, playsInline: true});
-          media.setAttribute('aria-label', appName(proj) + ' screen recording');
-        } else {
-          media = document.createElement('img');
-          media.alt = appName(proj) + ' screenshot';
+      // ---------- iPhone apps: the phone ----------
+      const phone = document.getElementById('phone');
+      const phoneHome = document.getElementById('phoneHome');
+      const phoneApp = document.getElementById('phoneApp');
+      const phoneBar = document.getElementById('phoneBar');
+
+      // The status bar shows the visitor's own time, like a real iPhone (h:mm, no AM/PM).
+      const phoneClock = document.getElementById('phoneClock');
+      const showTime = () => {
+        const now = new Date();
+        phoneClock.textContent = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
+        setTimeout(showTime, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()));   // on the next minute
+      };
+      showTime();
+      let openApp = null;
+
+      // The name only (the pill's name also holds a "Coming soon" badge).
+      const appName = (proj) => proj.querySelector('.proj-name').firstChild.textContent.trim();
+      const appIcon = (proj) => {
+        const wrap = document.createElement('span');
+        wrap.className = 'phone-icon';
+        const imgs = proj.querySelectorAll('.proj-icon img');
+        if (imgs.length) wrap.append(...[...imgs].map((n) => n.cloneNode(true)));
+        else wrap.textContent = proj.querySelector('.proj-icon').textContent;
+        return wrap;
+      };
+
+      // Home screen: one icon per app
+      phoneHome.append(...apps.map((proj) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'phone-app';
+        b.dataset.app = proj.id;
+        b.setAttribute('aria-label', 'Open ' + appName(proj));
+        const label = document.createElement('span');
+        label.className = 'phone-app-label';
+        label.textContent = appName(proj);
+        b.append(appIcon(proj), label);
+        b.addEventListener('click', () => launch(proj));
+        return b;
+      }));
+
+      // The open app's details: platform, status, name, blurb, description, tags and links.
+      const appsInfo = document.getElementById('appsInfo');
+      const setInfo = (proj) => {
+        if (!proj) {
+          const empty = document.createElement('p');
+          empty.className = 'apps-info-empty';
+          empty.textContent = 'Pick an app to see what it does.';
+          appsInfo.replaceChildren(empty);
+          return;
         }
-        media.className = 'phone-screen-img';
-        media.src = proj.dataset.screen;
-        view.append(media, back);
-        const actions = buildActions(proj);
-        if (actions) { actions.classList.add('overlay'); view.append(actions); }
+        const hint = document.createElement('p');
+        hint.className = 'apps-info-hint';
+        hint.textContent = '↓ About this app';
+        const eyebrow = document.createElement('div');
+        eyebrow.className = 'apps-info-eyebrow';
+        const kind = document.createElement('span');
+        kind.className = 'apps-info-pill';
+        kind.textContent = proj.querySelector('.proj-kind').textContent;
+        eyebrow.append(kind);
+        if (proj.dataset.status) {
+          const soon = document.createElement('span');
+          soon.className = 'apps-info-pill apps-info-soon';
+          soon.textContent = proj.dataset.status;
+          eyebrow.append(soon);
+        }
+        // An optional tip, like "Best on iPad" (data-best on the app's article)
+        if (proj.dataset.best) {
+          const best = document.createElement('span');
+          best.className = 'apps-info-pill apps-info-best';
+          best.textContent = proj.dataset.best;
+          eyebrow.append(best);
+        }
+        const name = document.createElement('h3');
+        name.textContent = appName(proj);
+        const tagline = document.createElement('p');
+        tagline.className = 'apps-info-tagline';
+        tagline.textContent = proj.querySelector('.proj-blurb').textContent;
+        const detail = proj.querySelector('.proj-detail');
+        const body = [...detail.children]
+          .filter((n) => !n.classList.contains('proj-links') && !n.classList.contains('proj-note'))
+          .map((n) => n.cloneNode(true));
+        const actions = document.createElement('div');
+        actions.className = 'apps-info-actions';
+        actions.append(...[...detail.querySelectorAll('.proj-links a')].map((a) => a.cloneNode(true)));
+        if (proj.dataset.status) {
+          const beta = document.createElement('button');
+          beta.type = 'button';
+          beta.className = 'btn btn-outline btn-sm';
+          beta.textContent = 'Join the beta';
+          beta.addEventListener('click', () => goToBeta(proj));
+          actions.append(beta);
+        }
+        appsInfo.replaceChildren(hint, eyebrow, name, tagline, ...body);
+        if (actions.childElementCount) appsInfo.append(actions);
+      };
+
+      const markCurrent = (proj) => apps.forEach((p) => p.querySelector('.proj-tile').setAttribute('aria-current', String(p === proj)));
+
+      const buildApp = (proj) => {
+        const view = document.createElement('div');
+        view.className = 'phone-appview';
+        view.setAttribute('role', 'region');
+        view.setAttribute('aria-label', appName(proj) + ' app');
+        view.style.setProperty('--app-bg', proj.dataset.appBg || '#143642');
+        view.style.setProperty('--app-ink', proj.dataset.appInk || '#ffffff');
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'phone-back';
+        back.textContent = '‹ Apps';
+        back.addEventListener('click', () => goHome());
+        // A tiny playable version of the app (js/mini-apps.js); it starts once it's on the page.
+        const mini = window.MiniApps && MiniApps[proj.id];
+        if (mini) {
+          view.classList.add('has-mini');
+          const root = document.createElement('div');
+          root.className = 'mini-root';
+          view.append(root, back);
+          view.startMini = () => { view.stopMini = mini(root) || null; };
+          return view;
+        }
+        if (proj.dataset.screen) {
+          // A screenshot (.png/.jpg/.gif) or a screen recording (.mp4/.webm) fills the screen.
+          view.classList.add('has-screen');
+          let media;
+          if (/\.(mp4|webm|mov)$/i.test(proj.dataset.screen)) {
+            media = document.createElement('video');
+            Object.assign(media, { autoplay: true, muted: true, loop: true, playsInline: true });
+            media.setAttribute('aria-label', appName(proj) + ' screen recording');
+          } else {
+            media = document.createElement('img');
+            media.alt = appName(proj) + ' screenshot';
+          }
+          media.className = 'phone-screen-img';
+          media.src = proj.dataset.screen;
+          view.append(media, back);
+          return view;
+        }
+        const scroll = document.createElement('div');
+        scroll.className = 'phone-app-scroll';
+        const hero = document.createElement('div');
+        hero.className = 'phone-app-hero';
+        const name = document.createElement('h3');
+        name.textContent = appName(proj);
+        hero.append(appIcon(proj), name);
+        // The phone shows a launch screen; the description lives in the details next to it.
+        const tagline = document.createElement('p');
+        tagline.className = 'phone-app-tagline';
+        tagline.textContent = proj.querySelector('.proj-blurb').textContent;
+        scroll.append(hero, tagline);
+        view.append(back, scroll);
         return view;
-      }
-      const scroll = document.createElement('div');
-      scroll.className = 'phone-app-scroll';
-      const hero = document.createElement('div');
-      hero.className = 'phone-app-hero';
-      const name = document.createElement('h3');
-      name.textContent = appName(proj);
-      const kind = document.createElement('span');
-      kind.className = 'phone-app-kind';
-      kind.textContent = proj.querySelector('.proj-kind').textContent;
-      const badges = document.createElement('div');
-      badges.className = 'phone-app-badges';
-      badges.append(kind);
-      if (proj.dataset.status) {
-        const soon = document.createElement('span');
-        soon.className = 'phone-app-kind phone-app-soon';
-        soon.textContent = proj.dataset.status;
-        badges.append(soon);
-      }
-      hero.append(appIcon(proj), name, badges);
-      const detail = proj.querySelector('.proj-detail');
-      const body = document.createElement('div');
-      body.className = 'phone-app-body';
-      body.append(...[...detail.children]
-        .filter((n) => !n.classList.contains('proj-links') && !n.classList.contains('proj-note'))
-        .map((n) => n.cloneNode(true)));
-      scroll.append(hero, body);
-      const actions = buildActions(proj);
-      if (actions) scroll.append(actions);
-      view.append(back, scroll);
-      return view;
-    };
+      };
 
-    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const CLOSE_MS = 260;
-    let pending = null;   // a launch waiting for the previous app to finish closing
+      const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const CLOSE_MS = 260;
+      let pending = null;   // a launch waiting for the previous app to finish closing
 
-    // iOS-style launch: the app window starts as the icon (same spot, size and corners) and grows to
-    // fill the screen. These variables tell the CSS where that icon is inside the screen.
-    const placeOnIcon = (view, icon) => {
-      const s = phone.querySelector('.phone-screen').getBoundingClientRect();
-      const r = icon.getBoundingClientRect();
-      view.style.setProperty('--t', (r.top - s.top) + 'px');
-      view.style.setProperty('--l', (r.left - s.left) + 'px');
-      view.style.setProperty('--r', (s.right - r.right) + 'px');
-      view.style.setProperty('--b', (s.bottom - r.bottom) + 'px');
-      view.style.setProperty('--ox', (r.left + r.width / 2 - s.left) + 'px');
-      view.style.setProperty('--oy', (r.top + r.height / 2 - s.top) + 'px');
-      view.style.setProperty('--s0', String(r.width / s.width));
-    };
+      // iOS-style launch: the app window starts as the icon (same spot, size and corners) and grows to
+      // fill the screen. These variables tell the CSS where that icon is inside the screen.
+      const placeOnIcon = (view, icon) => {
+        const s = phone.querySelector('.phone-screen').getBoundingClientRect();
+        const r = icon.getBoundingClientRect();
+        view.style.setProperty('--t', (r.top - s.top) + 'px');
+        view.style.setProperty('--l', (r.left - s.left) + 'px');
+        view.style.setProperty('--r', (s.right - r.right) + 'px');
+        view.style.setProperty('--b', (s.bottom - r.bottom) + 'px');
+        view.style.setProperty('--ox', (r.left + r.width / 2 - s.left) + 'px');
+        view.style.setProperty('--oy', (r.top + r.height / 2 - s.top) + 'px');
+        view.style.setProperty('--s0', String(r.width / s.width));
+      };
 
-    function launch(proj, {animate = true, updateHash = true} = {}) {
-      clearTimeout(pending);
-      if (openApp === proj) return;
-      // Another app is open: close it back into its icon first, then open this one.
-      if (openApp && animate && !reduceMotion()) {
-        goHome({focus: false, clearHash: false});
-        pending = setTimeout(() => launch(proj, {animate, updateHash}), CLOSE_MS);
-        return;
-      }
-      const view = buildApp(proj);
-      // The app's content grows inside the window; the icon image sits on top and fades out.
-      const inner = document.createElement('div');
-      inner.className = 'phone-appview-inner';
-      inner.append(...view.childNodes);
-      const launchIcon = appIcon(proj);
-      launchIcon.className = 'phone-launch-icon';
-      launchIcon.setAttribute('aria-hidden', 'true');
-      view.append(inner, launchIcon);
-      const icon = phoneHome.querySelector(`[data-app="${proj.id}"] .phone-icon`);
-      if (icon && animate && !reduceMotion()) {
-        placeOnIcon(view, icon);
-        view.classList.add('opening');
-      }
-      phoneApp.replaceChildren(view);
-      phone.classList.add('in-app');
-      phone.style.setProperty('--status-ink', proj.dataset.appInk || '#ffffff');
-      openApp = proj;
-      markCurrent(proj);
-      setDesc(proj);
-      if (updateHash) history.replaceState(null, '', '#' + proj.id);
-    }
-
-    function goHome({focus = true, clearHash = true} = {}) {
-      clearTimeout(pending);
-      if (!openApp) return;
-      const view = phoneApp.firstElementChild;
-      const was = openApp;
-      openApp = null;
-      markCurrent(null);
-      setDesc(null);
-      phone.classList.remove('in-app');
-      phone.style.removeProperty('--status-ink');
-      if (clearHash) history.replaceState(null, '', location.pathname + location.search);
-      const icon = phoneHome.querySelector(`[data-app="${was.id}"] .phone-icon`);
-      if (view && icon && !reduceMotion()) {
-        placeOnIcon(view, icon);
-        view.classList.remove('opening');
-        void view.offsetWidth; // restart: play the launch backwards, back into the icon
-        view.classList.add('closing');
-        view.addEventListener('animationend', () => view.remove(), {once: true});
-        if (focus) icon.closest('button').focus({preventScroll: true});
-      } else if (view) {
-        view.remove();
-      }
-    }
-
-    phoneBar.addEventListener('click', () => goHome());
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dialog.open) goHome(); });
-    apps.forEach((proj) => {
-      proj.querySelector('.proj-tile').addEventListener('click', () => {
-        launch(proj);
-        // On phones the list sits above the phone: bring the phone into view.
-        if (!wide.matches) {
-          const r = phone.getBoundingClientRect();
-          if (r.top < 64 || r.bottom > window.innerHeight) phone.scrollIntoView({behavior: 'smooth', block: 'center'});
+      function launch(proj, { animate = true, updateHash = true } = {}) {
+        clearTimeout(pending);
+        if (openApp === proj) return;
+        // Another app is open: close it back into its icon first, then open this one.
+        if (openApp && animate && !reduceMotion()) {
+          goHome({ focus: false, clearHash: false });
+          pending = setTimeout(() => launch(proj, { animate, updateHash }), CLOSE_MS);
+          return;
         }
+        const view = buildApp(proj);
+        // The app's content grows inside the window; the icon image sits on top and fades out.
+        const inner = document.createElement('div');
+        inner.className = 'phone-appview-inner';
+        inner.append(...view.childNodes);
+        const launchIcon = appIcon(proj);
+        launchIcon.className = 'phone-launch-icon';
+        launchIcon.setAttribute('aria-hidden', 'true');
+        view.append(inner, launchIcon);
+        const icon = phoneHome.querySelector(`[data-app="${proj.id}"] .phone-icon`);
+        if (icon && animate && !reduceMotion()) {
+          placeOnIcon(view, icon);
+          view.classList.add('opening');
+        }
+        phoneApp.replaceChildren(view);
+        if (view.startMini) view.startMini();
+        phone.classList.add('in-app');
+        phone.style.setProperty('--status-ink', proj.dataset.appInk || '#ffffff');
+        openApp = proj;
+        markCurrent(proj);
+        setInfo(proj);
+        if (updateHash) history.replaceState(null, '', '#' + proj.id);
+      }
+
+      function goHome({ focus = true, clearHash = true } = {}) {
+        clearTimeout(pending);
+        if (!openApp) return;
+        const view = phoneApp.firstElementChild;
+        if (view && view.stopMini) view.stopMini();
+        const was = openApp;
+        openApp = null;
+        markCurrent(null);
+        setInfo(null);
+        phone.classList.remove('in-app');
+        phone.style.removeProperty('--status-ink');
+        if (clearHash) history.replaceState(null, '', location.pathname + location.search);
+        const icon = phoneHome.querySelector(`[data-app="${was.id}"] .phone-icon`);
+        if (view && icon && !reduceMotion()) {
+          placeOnIcon(view, icon);
+          view.classList.remove('opening');
+          void view.offsetWidth; // restart: play the launch backwards, back into the icon
+          view.classList.add('closing');
+          view.addEventListener('animationend', () => view.remove(), { once: true });
+          if (focus) icon.closest('button').focus({ preventScroll: true });
+        } else if (view) {
+          view.remove();
+        }
+      }
+
+      phoneBar.addEventListener('click', () => goHome());
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dialog.open) goHome(); });
+      apps.forEach((proj) => {
+        proj.querySelector('.proj-tile').addEventListener('click', () => {
+          launch(proj);
+          // On phones the list sits above the phone: bring the phone into view.
+          if (!wide.matches) {
+            const r = phone.getBoundingClientRect();
+            if (r.top < 64 || r.bottom > window.innerHeight) phone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
       });
-    });
 
-    // Status badge ("Coming soon") on each app's pill
-    apps.forEach((proj) => {
-      if (!proj.dataset.status) return;
-      const b = document.createElement('span');
-      b.className = 'proj-soon';
-      b.textContent = proj.dataset.status;
-      proj.querySelector('.proj-name').append(' ', b);
-    });
+      // Status badge ("Coming soon") on each app's pill
+      apps.forEach((proj) => {
+        if (!proj.dataset.status) return;
+        const b = document.createElement('span');
+        b.className = 'proj-soon';
+        b.textContent = proj.dataset.status;
+        proj.querySelector('.proj-name').append(' ', b);
+      });
 
-    // ---------- Join the beta ----------
-    const betaForm = document.getElementById('betaForm');
-    const betaApps = document.getElementById('betaApps');
-    const betaError = document.getElementById('betaError');
-    const BETA_EMAIL = 'iverson.jace@gmail.com';
-    betaApps.append(...apps.filter((p) => p.dataset.status).map((proj) => {
-      const label = document.createElement('label');
-      label.className = 'beta-app';
-      const box = document.createElement('input');
-      box.type = 'checkbox';
-      box.name = 'apps';
-      box.value = appName(proj);
-      box.dataset.app = proj.id;
-      const icon = appIcon(proj);
-      icon.className = 'beta-app-icon';
-      const text = document.createElement('span');
-      text.textContent = box.value;
-      label.append(box, icon, text);
-      return label;
-    }));
-    function goToBeta(proj) {
-      if (proj) {
-        const box = betaApps.querySelector(`input[data-app="${proj.id}"]`);
-        if (box) box.checked = true;
+      // ---------- Join the beta ----------
+      const betaForm = document.getElementById('betaForm');
+      const betaApps = document.getElementById('betaApps');
+      const betaError = document.getElementById('betaError');
+      const BETA_EMAIL = 'iverson.jace@gmail.com';
+      betaApps.append(...apps.filter((p) => p.dataset.status).map((proj) => {
+        const label = document.createElement('label');
+        label.className = 'beta-app';
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.name = 'apps';
+        box.value = appName(proj);
+        box.dataset.app = proj.id;
+        const icon = appIcon(proj);
+        icon.className = 'beta-app-icon';
+        const text = document.createElement('span');
+        text.textContent = box.value;
+        label.append(box, icon, text);
+        return label;
+      }));
+      function goToBeta(proj) {
+        if (proj) {
+          const box = betaApps.querySelector(`input[data-app="${proj.id}"]`);
+          if (box) box.checked = true;
+        }
+        document.getElementById('beta').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => document.getElementById('betaName').focus({ preventScroll: true }), reduceMotion() ? 0 : 450);
       }
-      document.getElementById('beta').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center'});
-      setTimeout(() => document.getElementById('betaName').focus({preventScroll: true}), reduceMotion() ? 0 : 450);
+      betaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = betaForm.elements.name.value.trim();
+        const email = betaForm.elements.email.value.trim();
+        const picked = [...betaApps.querySelectorAll('input:checked')].map((b) => b.value);
+        const why = betaForm.elements.why.value.trim();
+        const problems = [];
+        if (!name) problems.push('your name');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid email');
+        if (!picked.length) problems.push('at least one app');
+        if (!why) problems.push('why you want to join');
+        if (problems.length) {
+          const list = problems.length > 1 ? problems.slice(0, -1).join(', ') + ' and ' + problems.at(-1) : problems[0];
+          betaError.textContent = 'Please add ' + list + '.';
+          return;
+        }
+        betaError.textContent = '';
+        sendBeta({ name, email, apps: picked, why, website: betaForm.elements.website.value }, () => {
+          const subject = 'Beta request: ' + picked.join(', ');
+          const body = [
+            'Hi Jace,', '',
+            "I'd like to join the beta for: " + picked.join(', '), '',
+            'Name: ' + name,
+            'Apple ID email (for TestFlight): ' + email, '',
+            'Why I want to join:',
+            why,
+          ].join('\n');
+          window.location.href = 'mailto:' + BETA_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        });
+      });
+
+      // Sends the request to Telegram through workers/beta-api. If that can't be reached,
+      // falls back to the visitor's email app (emailFallback).
+      const betaSend = document.getElementById('betaSend');
+      const betaNote = document.getElementById('betaNote');
+      async function sendBeta(data, emailFallback) {
+        betaSend.disabled = true;
+        betaSend.textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/beta', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          const out = await res.json().catch(() => ({}));
+          if (res.ok && out.ok) {
+            betaForm.reset();
+            betaSend.textContent = 'Sent!';
+            betaNote.textContent = "Thanks! I'll send a TestFlight invite to your email soon.";
+            return;
+          }
+          if (res.status === 400 || res.status === 429) { betaError.textContent = out.error; return; }
+          throw new Error(out.error || res.status);
+        } catch {
+          betaError.textContent = "Couldn't send it from here, so your email app will open with your request filled in.";
+          emailFallback();
+        } finally {
+          if (betaSend.textContent !== 'Sent!') { betaSend.disabled = false; betaSend.textContent = 'Send my request'; }
+        }
+      }
+
+      setInfo(null);
+
+      // ---------- Start: a link like /projects#cardoku opens that project ----------
+      const fromHash = () => {
+        const proj = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!proj || !proj.classList.contains('proj')) return false;
+        if (apps.includes(proj)) {
+          launch(proj, { animate: false, updateHash: false });
+          document.querySelector('.apps-section').scrollIntoView({ block: 'start' });
+          return false;   // the panel still starts on its first project
+        }
+        if (wide.matches) { pin(proj, { updateHash: false }); proj.scrollIntoView({ block: 'nearest' }); }
+        else openDialog(proj, false);
+        return true;
+      };
+      window.addEventListener('hashchange', fromHash);
+      if (!fromHash()) pin(others[0], { updateHash: false });
+      // Crossing the breakpoint: close the dialog on desktop, so the panel takes over.
+      wide.addEventListener('change', () => { if (wide.matches && dialog.open) dialog.close(); });
     }
-    betaForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = betaForm.elements.name.value.trim();
-      const email = betaForm.elements.email.value.trim();
-      const picked = [...betaApps.querySelectorAll('input:checked')].map((b) => b.value);
-      const why = betaForm.elements.why.value.trim();
-      const problems = [];
-      if (!name) problems.push('your name');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid email');
-      if (!picked.length) problems.push('at least one app');
-      if (!why) problems.push('why you want to join');
-      if (problems.length) {
-        const list = problems.length > 1 ? problems.slice(0, -1).join(', ') + ' and ' + problems.at(-1) : problems[0];
-        betaError.textContent = 'Please add ' + list + '.';
-        return;
-      }
-      betaError.textContent = '';
-      const subject = 'Beta request: ' + picked.join(', ');
-      const body = [
-        'Hi Jace,', '',
-        "I'd like to join the beta for: " + picked.join(', '), '',
-        'Name: ' + name,
-        'Apple ID email (for TestFlight): ' + email, '',
-        'Why I want to join:',
-        why,
-      ].join('\n');
-      window.location.href = 'mailto:' + BETA_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-
-    // ---------- Start: a link like /projects#cardoku opens that project ----------
-    const fromHash = () => {
-      const proj = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (!proj || !proj.classList.contains('proj')) return false;
-      if (apps.includes(proj)) {
-        launch(proj, {animate: false, updateHash: false});
-        document.querySelector('.apps-section').scrollIntoView({block: 'start'});
-        return false;   // the panel still starts on its first project
-      }
-      if (wide.matches) { pin(proj, {updateHash: false}); proj.scrollIntoView({block: 'nearest'}); }
-      else openDialog(proj, false);
-      return true;
-    };
-    window.addEventListener('hashchange', fromHash);
-    if (!fromHash()) pin(others[0], {updateHash: false});
-    // Crossing the breakpoint: close the dialog on desktop, so the panel takes over.
-    wide.addEventListener('change', () => { if (wide.matches && dialog.open) dialog.close(); });
-  }
   </script>
 </body>
 
