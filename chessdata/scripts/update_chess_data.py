@@ -39,6 +39,16 @@ PUZ = DATA / "puzzles"
 UA = "chess-stats-refresh/1.0 (personal dashboard script)"
 DRAW_RESULTS = {"agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"}
 PUZZLE_URL = "https://www.chess.com/service/stats/chesscom.stats.v1.StatsService/GetPuzzlesStats"
+# The puzzle request is the one Chess.com's stats page makes, so send it the way a browser on that
+# page would. Without these, Chess.com answers 403 to requests from cloud servers (GitHub Actions).
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.chess.com/stats/puzzles",
+    "Origin": "https://www.chess.com",
+}
 
 
 def _ssl_context():
@@ -118,8 +128,8 @@ def refresh_games(user, full):
 def refresh_puzzles(player_uuid):
     d = get_json(PUZZLE_URL,
                  body={"playerId": player_uuid, "timeWindow": "TIME_WINDOW_ALL_TIME"},
-                 headers={"Content-Type": "application/json", "Connect-Protocol-Version": "1",
-                          "Origin": "https://www.chess.com", "X-Client-Version": "Web1_0"})
+                 headers={**BROWSER_HEADERS, "Content-Type": "application/json",
+                          "Connect-Protocol-Version": "1", "X-Client-Version": "Web1_0"})
     PUZ.mkdir(parents=True, exist_ok=True)
     (PUZ / "puzzle_stats_raw.json").write_text(json.dumps(d, indent=1))
     ps = d.get("puzzlesStats", {})
