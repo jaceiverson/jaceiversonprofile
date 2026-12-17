@@ -34,6 +34,22 @@ The script uses only the Python standard library and needs no login.
 - Games come from the public API at `api.chess.com/pub`.
 - Puzzle stats come from the same request Chess.com's stats page makes. That request is not a documented API, so it may change.
 
+### Automatic daily refresh
+
+A launchd job on Jace's Mac runs the refresh every day at 8:00 am, or at the next wake if the Mac was asleep, and pushes any new data to `master`. GitHub Pages then redeploys.
+- **Job:** `~/Library/LaunchAgents/com.jaceiverson.chessdata.plist`
+- **Script:** `~/.chessdata-updater/run.sh`
+- **Log:** `~/.chessdata-updater/log.txt`
+
+The job works in its own clone at `~/.chessdata-updater/repo`, so it never touches your working copy. To test it without pushing, run `~/.chessdata-updater/run.sh --dry-run`.
+
+To turn it off:
+```sh
+launchctl bootout gui/$(id -u)/com.jaceiverson.chessdata
+```
+
+It runs on the Mac instead of GitHub Actions because Chess.com answers 403 to the puzzle stats request from GitHub's servers. A GitHub workflow could only ever refresh games.
+
 ## View the dashboard
 
 Every run also writes `data/data.js`, which holds every CSV in one script. With it the page works anywhere: on the site, on a local server, or opened by double-clicking `dashboard/index.html`. If `data.js` is missing, the page fetches the CSVs instead, which needs a server.
