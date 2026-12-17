@@ -206,13 +206,15 @@
 .rt-dir { font-size: 18px; font-weight: 700; letter-spacing: 1.1px; }
 .rt-pace { margin-left: auto; font-size: 11px; font-weight: 500; opacity: 0.8; }
 .rt-rows { display: flex; flex-direction: column; gap: 6px; }
-.rt-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; animation: rt-in 0.3s ease; }
+.rt-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; max-height: 60px; }
+.rt-row.rt-leave { opacity: 0; max-height: 0; margin-bottom: -6px; transform: translateY(-6px); transition: opacity 0.35s, max-height 0.4s, margin 0.4s, transform 0.35s; overflow: hidden; }
+.rt-row.rt-enter { animation: rt-in 0.4s ease; }
 .rt-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .rt-city { display: flex; align-items: center; gap: 5px; font-size: 20px; font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rt-city svg { width: 15px; height: 15px; flex: none; }
 .rt-eta { font-size: 10.5px; font-weight: 500; opacity: 0.8; white-space: pre; font-variant-numeric: tabular-nums; }
 .rt-mi { font-size: 23px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.rt-dest { margin-top: 2px; padding-top: 6px; border-top: 1.5px solid rgba(255, 255, 255, 0.8); animation: none; }
+.rt-dest { margin-top: 2px; padding-top: 6px; border-top: 1.5px solid rgba(255, 255, 255, 0.8); }
 @keyframes rt-in { from { opacity: 0; transform: translateY(5px); } }
 .rt-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 .rt-pill {

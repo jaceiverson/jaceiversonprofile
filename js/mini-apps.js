@@ -417,14 +417,18 @@ window.MiniApps = (() => {
   };
 
   // ---------------------------------------------------------------- Road Trip
-  // Matches the app (roadtrip/Shared/GreenSignView.swift): the app's demo drive, Sacramento to
-  // Salt Lake City on I-80, sped up. The next four cities plus the destination are on the sign.
+  // Matches the app (roadtrip/Shared/GreenSignView.swift): a drive from San Francisco to Salt Lake
+  // City on I-80. The sign holds still and moves on one city every 5 seconds: the city just passed
+  // slides off, and the miles and arrival times update to the next ones.
   apps['road-trip'] = (root) => {
+    // [city, miles from San Francisco] along I-80 east (approximate)
     const ROUTE = [
-      ['Auburn', 18], ['Colfax', 34], ['Truckee', 82], ['Reno', 113], ['Fernley', 146], ['Lovelock', 205],
-      ['Winnemucca', 279], ['Battle Mountain', 332], ['Elko', 403], ['Wells', 453], ['West Wendover', 512],
+      ['Oakland', 9], ['Vallejo', 30], ['Fairfield', 47], ['Vacaville', 57], ['Davis', 74], ['Sacramento', 88],
+      ['Auburn', 121], ['Colfax', 137], ['Truckee', 185], ['Reno', 217], ['Fernley', 250], ['Lovelock', 309],
+      ['Winnemucca', 383], ['Battle Mountain', 436], ['Elko', 507], ['Wells', 557], ['West Wendover', 616],
     ];
-    const DEST = ['Salt Lake City', 632];
+    const DEST = ['Salt Lake City', 735];
+    const STEP_MS = 5000;
     const MPH = 68;
     const ICON = {
       gps: '<svg viewBox="0 0 16 16"><path d="M14.5 1.5 1.8 7.1l5.6 1.5 1.5 5.6z" fill="currentColor"/></svg>',
@@ -461,7 +465,8 @@ window.MiniApps = (() => {
     buttons.append(go, maps);
     root.append(title, sign, pills, buttons);
 
-    let traveled = 0, driving = true, timer = null;
+    let passed = 0, driving = true, timer = null;   // passed: how many cities are behind us
+    const traveled = () => (passed ? ROUTE[passed - 1][1] : 0);
     const dur = (mi) => {
       const m = Math.round((mi / MPH) * 60);
       const hrs = Math.floor(m / 60), mins = m % 60;
@@ -473,7 +478,7 @@ window.MiniApps = (() => {
       return `${hr}:${String(d.getMinutes()).padStart(2, '0')}${d.getHours() < 12 ? 'a' : 'p'}`;
     };
     const row = ([name, at], last) => {
-      const left = at - traveled;
+      const left = at - traveled();
       const r = h('div', 'rt-row' + (last ? ' rt-dest' : ''));
       const text = h('div', 'rt-text');
       const nameEl = h('span', 'rt-city');
@@ -484,8 +489,7 @@ window.MiniApps = (() => {
       return r;
     };
     const draw = () => {
-      if (traveled >= DEST[1]) traveled = 0;   // made it: start the trip over
-      const next = ROUTE.filter(([, at]) => at - traveled > 0).slice(0, 4);
+      const next = ROUTE.slice(passed, passed + 4);
       rows.replaceChildren(...next.map((c) => row(c, false)), row(DEST, true));
       pills.replaceChildren(
         pill('gps', driving ? 'Simulating' : 'GPS off', driving),
@@ -495,8 +499,19 @@ window.MiniApps = (() => {
       go.textContent = driving ? '■ Stop Trip' : '▶ Start Trip';
       go.classList.toggle('stop', driving);
     };
-    // Sped up: a mile every half second.
-    const drive = () => { clearInterval(timer); if (driving) timer = setInterval(() => { traveled += 1; draw(); }, 500); };
+    // Pass the next city: its row slides off, then the sign redraws for the new spot on the road.
+    const advance = () => {
+      const first = rows.firstElementChild;
+      if (passed >= ROUTE.length || !first || first.classList.contains('rt-dest')) { passed = 0; draw(); return; }   // arrived: start over
+      first.classList.add('rt-leave');
+      setTimeout(() => {
+        passed += 1;
+        draw();
+        const fresh = rows.children[Math.min(3, ROUTE.length - passed - 1)];
+        if (fresh && !fresh.classList.contains('rt-dest') && passed + 4 <= ROUTE.length) fresh.classList.add('rt-enter');
+      }, 400);
+    };
+    const drive = () => { clearInterval(timer); if (driving) timer = setInterval(advance, STEP_MS); };
     go.addEventListener('click', () => { driving = !driving; draw(); drive(); });
     draw();
     drive();
