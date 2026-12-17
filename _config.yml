@@ -6,6 +6,10 @@ exclude:
   - requirements.txt  # local Python dependencies
   - venv/  # local Python environment
   - README.md  # repository notes
+  - chessdata/README.md  # notes; Jekyll was publishing it as the /chessdata/ page
+  - chessdata/scripts/  # the data refresh script (runs on the Mac, not on the site)
+  - chessdata/data/raw_games/  # the script's cache of Chess.com archives; the dashboard doesn't use it
+  - chessdata/data/puzzles/puzzle_stats_raw.json  # the script's raw download; the dashboard uses the CSVs
   - tools/   # local helpers, not part of the site: Cardoku's Apps Script and the Rook and Hearts test benches
   - games/rook-practice.local.html  # private practice launcher; keep in GitHub, not the published site
   - games/rook-report-preview.html  # local review page; keep in GitHub, not the published site
