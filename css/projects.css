@@ -3,7 +3,9 @@
    Uses the palette variables in style.css, so dark mode follows automatically.
    =========================== */
 
-.proj-page { padding-top: 2rem; }
+.proj-page {
+  padding-top: 2rem;
+}
 
 /* Filter chips */
 .proj-filters {
@@ -30,9 +32,21 @@
   transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
-.proj-chip:hover { border-color: var(--navy-100); color: var(--navy); }
-.proj-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
-.proj-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.proj-chip:hover {
+  border-color: var(--navy-100);
+  color: var(--navy);
+}
+
+.proj-chip[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.proj-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 .proj-chip-n {
   font-size: 0.75rem;
@@ -44,12 +58,21 @@
 /* Groups */
 /* Every group heading looks the same: title, the site's green divider, then one line under it. */
 /* Space between groups that are showing: a hidden group (filtered out) doesn't count. */
-.proj-group:not([hidden]) ~ .proj-group:not([hidden]) { margin-top: 3rem; }
-.proj-group[hidden] { display: none; }
+.proj-group:not([hidden])~.proj-group:not([hidden]) {
+  margin-top: 3rem;
+}
 
-.proj-group-head { margin-bottom: 1.25rem; }
+.proj-group[hidden] {
+  display: none;
+}
 
-.proj-group-head h2 { font-size: 1.5rem; }
+.proj-group-head {
+  margin-bottom: 1.25rem;
+}
+
+.proj-group-head h2 {
+  font-size: 1.5rem;
+}
 
 .proj-group-head h2::after {
   content: '';
@@ -76,7 +99,9 @@
 }
 
 @media (min-width: 560px) {
-  .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Tile */
@@ -103,7 +128,10 @@
   transform: translateY(-2px);
 }
 
-.proj-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.proj-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 .proj-icon {
   flex: none;
@@ -118,15 +146,38 @@
 }
 
 /* Real app icons: rounded like on a home screen */
-.proj-icon.has-img { background: none; overflow: hidden; border-radius: 22.5%; }
-.proj-icon.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proj-icon.has-img {
+  background: none;
+  overflow: hidden;
+  border-radius: 22.5%;
+}
+
+.proj-icon.has-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
 /* Gyro Playground has a dark-mode icon */
-.icon-dark { display: none !important; }
-html.theme-dark .icon-light { display: none !important; }
-html.theme-dark .icon-dark { display: block !important; }
+.icon-dark {
+  display: none !important;
+}
 
-.proj-text { min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+html.theme-dark .icon-light {
+  display: none !important;
+}
+
+html.theme-dark .icon-dark {
+  display: block !important;
+}
+
+.proj-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
 
 .proj-name {
   font-weight: 600;
@@ -157,7 +208,9 @@ html.theme-dark .icon-dark { display: block !important; }
   white-space: nowrap;
 }
 
-.proj-detail[hidden] { display: none; }
+.proj-detail[hidden] {
+  display: none;
+}
 
 /* ---------- Covers: a screenshot, or a gradient with the project's icon ---------- */
 .proj-cover {
@@ -176,9 +229,17 @@ html.theme-dark .icon-dark { display: block !important; }
   pointer-events: none;
 }
 
-.proj-cover[data-cat="apis"]  { background: linear-gradient(135deg, #10343d 0%, #13574a 60%, #139a43 130%); }
-.proj-cover[data-cat="site"]  { background: linear-gradient(135deg, #3d3520 0%, #8a7330 60%, #c4a84a 120%); }
-.proj-cover[data-cat="tools"] { background: linear-gradient(135deg, #22272f 0%, #3a4150 60%, #555c6d 120%); }
+.proj-cover[data-cat="apis"] {
+  background: linear-gradient(135deg, #10343d 0%, #13574a 60%, #139a43 130%);
+}
+
+.proj-cover[data-cat="site"] {
+  background: linear-gradient(135deg, #3d3520 0%, #8a7330 60%, #c4a84a 120%);
+}
+
+.proj-cover[data-cat="tools"] {
+  background: linear-gradient(135deg, #22272f 0%, #3a4150 60%, #555c6d 120%);
+}
 
 .proj-cover-emoji {
   position: relative;
@@ -196,10 +257,20 @@ html.theme-dark .icon-dark { display: block !important; }
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-.proj-cover-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proj-cover-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-.proj-cover.has-shot { background: var(--grey-100); }
-.proj-cover.has-shot::before { display: none; }
+.proj-cover.has-shot {
+  background: var(--grey-100);
+}
+
+.proj-cover.has-shot::before {
+  display: none;
+}
 
 .proj-cover img {
   position: absolute;
@@ -211,7 +282,9 @@ html.theme-dark .icon-dark { display: block !important; }
 }
 
 /* ---------- Layout: tiles on the left, details panel on the right (desktop) ---------- */
-.proj-panel { display: none; }
+.proj-panel {
+  display: none;
+}
 
 @media (min-width: 900px) {
   .proj-layout {
@@ -234,10 +307,16 @@ html.theme-dark .icon-dark { display: block !important; }
     overflow: hidden;
   }
 
-  .proj-panel.swap .pd-scroll { animation: proj-swap 0.18s ease; }
+  .proj-panel.swap .pd-scroll {
+    animation: proj-swap 0.18s ease;
+  }
 }
 
-@keyframes proj-swap { from { opacity: 0.35; } }
+@keyframes proj-swap {
+  from {
+    opacity: 0.35;
+  }
+}
 
 /* The selected tile (desktop) */
 .proj-tile[aria-current="true"] {
@@ -247,7 +326,8 @@ html.theme-dark .icon-dark { display: block !important; }
 
 /* ---------- Detail dialog ---------- */
 .proj-dialog {
-  margin: auto;   /* style.css zeroes all margins, which un-centers <dialog> */
+  margin: auto;
+  /* style.css zeroes all margins, which un-centers <dialog> */
   width: min(620px, calc(100% - 2rem));
   max-height: min(90vh, 880px);
   padding: 0;
@@ -272,8 +352,18 @@ html.theme-dark .icon-dark { display: block !important; }
   animation: proj-fade 0.22s ease;
 }
 
-@keyframes proj-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
-@keyframes proj-fade { from { opacity: 0; } }
+@keyframes proj-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes proj-fade {
+  from {
+    opacity: 0;
+  }
+}
 
 .proj-dialog-body {
   display: flex;
@@ -282,7 +372,11 @@ html.theme-dark .icon-dark { display: block !important; }
   flex: 1;
 }
 
-.pd-scroll { overflow-y: auto; min-height: 0; flex: 1; }
+.pd-scroll {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+}
 
 .proj-dialog .game-dialog-close {
   top: 14px;
@@ -297,11 +391,22 @@ html.theme-dark .icon-dark { display: block !important; }
   backdrop-filter: blur(6px);
 }
 
-.proj-dialog .game-dialog-close:hover { background: #fff; }
+.proj-dialog .game-dialog-close:hover {
+  background: #fff;
+}
 
-:is(.proj-dialog, .proj-panel) .proj-cover { height: 220px; flex: none; }
-:is(.proj-dialog, .proj-panel) .proj-cover-emoji { font-size: 4.5rem; }
-.proj-panel .proj-cover { height: 190px; }
+:is(.proj-dialog, .proj-panel) .proj-cover {
+  height: 220px;
+  flex: none;
+}
+
+:is(.proj-dialog, .proj-panel) .proj-cover-emoji {
+  font-size: 4.5rem;
+}
+
+.proj-panel .proj-cover {
+  height: 190px;
+}
 
 .pd-shot-link {
   position: absolute;
@@ -316,9 +421,14 @@ html.theme-dark .icon-dark { display: block !important; }
   backdrop-filter: blur(6px);
 }
 
-.pd-shot-link:hover { color: #fff; background: rgba(8, 24, 32, 0.85); }
+.pd-shot-link:hover {
+  color: #fff;
+  background: rgba(8, 24, 32, 0.85);
+}
 
-.pd-content { padding: 1.5rem 1.75rem 1.25rem; }
+.pd-content {
+  padding: 1.5rem 1.75rem 1.25rem;
+}
 
 .pd-eyebrow {
   display: flex;
@@ -330,7 +440,9 @@ html.theme-dark .icon-dark { display: block !important; }
   color: var(--grey-500);
 }
 
-.pd-eyebrow .proj-kind { margin: 0; }
+.pd-eyebrow .proj-kind {
+  margin: 0;
+}
 
 :is(.proj-dialog, .proj-panel) h2 {
   font-size: 1.6rem;
@@ -339,10 +451,26 @@ html.theme-dark .icon-dark { display: block !important; }
   letter-spacing: -0.01em;
 }
 
-:is(.proj-dialog, .proj-panel) p { font-size: 0.97rem; line-height: 1.7; }
-:is(.proj-dialog, .proj-panel) p + p { margin-top: 0.8rem; }
-:is(.proj-dialog, .proj-panel) code { font-size: 0.85em; background: var(--grey-100); padding: 0.05rem 0.35rem; border-radius: var(--radius-sm); overflow-wrap: anywhere; }
-:is(.proj-dialog, .proj-panel) .card-tags { margin: 1.25rem 0 0; }
+:is(.proj-dialog, .proj-panel) p {
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+:is(.proj-dialog, .proj-panel) p+p {
+  margin-top: 0.8rem;
+}
+
+:is(.proj-dialog, .proj-panel) code {
+  font-size: 0.85em;
+  background: var(--grey-100);
+  padding: 0.05rem 0.35rem;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+:is(.proj-dialog, .proj-panel) .card-tags {
+  margin: 1.25rem 0 0;
+}
 
 :is(.proj-dialog, .proj-panel) .proj-note {
   margin-top: 1.1rem;
@@ -361,16 +489,38 @@ html.theme-dark .icon-dark { display: block !important; }
   background: var(--white);
 }
 
-.pd-actions:empty { display: none; }
-.pd-actions .btn { margin: 0; }
-.pd-actions .btn svg { flex: none; }
-.pd-actions .btn:first-child:not(:only-child) { flex: 1 1 auto; justify-content: center; }
+.pd-actions:empty {
+  display: none;
+}
 
-.proj-links { display: none; }   /* moved into the action row of the panel or dialog */
-.proj-note { font-size: 0.85rem; color: var(--grey-500); }
+.pd-actions .btn {
+  margin: 0;
+}
+
+.pd-actions .btn svg {
+  flex: none;
+}
+
+.pd-actions .btn:first-child:not(:only-child) {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.proj-links {
+  display: none;
+}
+
+/* moved into the action row of the panel or dialog */
+.proj-note {
+  font-size: 0.85rem;
+  color: var(--grey-500);
+}
 
 @media (max-width: 600px) {
-  .proj-page { padding-top: 1.5rem; }
+  .proj-page {
+    padding-top: 1.5rem;
+  }
+
   .proj-filters {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -378,9 +528,19 @@ html.theme-dark .icon-dark { display: block !important; }
     padding: 0 1.75rem 0.25rem;
     scrollbar-width: none;
   }
-  .proj-filters::-webkit-scrollbar { display: none; }
-  .proj-chip { flex: none; }
-  .proj-tile { padding: 0.75rem 0.85rem; }
+
+  .proj-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .proj-chip {
+    flex: none;
+  }
+
+  .proj-tile {
+    padding: 0.75rem 0.85rem;
+  }
+
   .proj-dialog {
     width: 100%;
     max-width: 100%;
@@ -388,33 +548,69 @@ html.theme-dark .icon-dark { display: block !important; }
     margin: auto 0 0;
     border-radius: 20px 20px 0 0;
   }
-  .proj-dialog[open] { animation: proj-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .proj-dialog .proj-cover { height: 180px; }
-  .pd-content { padding: 1.25rem 1.25rem 1rem; }
-  .pd-actions { padding: 0.85rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
-  .pd-actions .btn { flex: 1 1 100%; justify-content: center; }
-  .proj-dialog h2 { font-size: 1.4rem; }
+
+  .proj-dialog[open] {
+    animation: proj-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .proj-dialog .proj-cover {
+    height: 180px;
+  }
+
+  .pd-content {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .pd-actions {
+    padding: 0.85rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .pd-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .proj-dialog h2 {
+    font-size: 1.4rem;
+  }
 }
 
-@keyframes proj-up { from { transform: translateY(100%); } }
+@keyframes proj-up {
+  from {
+    transform: translateY(100%);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .proj-tile { transition: none; }
-  .proj-dialog[open], .proj-dialog::backdrop, .proj-panel.swap .pd-scroll { animation: none; }
-  .proj-tile:hover { transform: none; }
+  .proj-tile {
+    transition: none;
+  }
+
+  .proj-dialog[open],
+  .proj-dialog::backdrop,
+  .proj-panel.swap .pd-scroll {
+    animation: none;
+  }
+
+  .proj-tile:hover {
+    transform: none;
+  }
 }
 
 /* =====================================================================
    iPhone apps: app pills on the left, a phone on the right.
    Pick an app (pill or home-screen icon) to open it on the phone.
    ===================================================================== */
-.apps-section { margin-bottom: 3rem; }
+.apps-section {
+  margin-bottom: 3rem;
+}
 
 /* Three columns: app list, phone, the open app's details */
 .apps-stage {
   display: grid;
   grid-template-columns: 240px 300px minmax(0, 420px);
-  justify-content: center;   /* the three columns sit as a group in the middle of the page */
+  justify-content: center;
+  /* the three columns sit as a group in the middle of the page */
   gap: 3rem;
   align-items: center;
 }
@@ -429,33 +625,72 @@ html.theme-dark .icon-dark { display: block !important; }
 /* Pills stay put: no lift, and the selected look changes colour only */
 .apps-list .proj-tile,
 .apps-list .proj-tile:hover,
-.apps-list .proj-tile[aria-current="true"] { transform: none; box-shadow: none; transition: background var(--transition), border-color var(--transition), color var(--transition); }
+.apps-list .proj-tile[aria-current="true"] {
+  transform: none;
+  box-shadow: none;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
 /* Hover is only a highlight: the open app changes on click */
-.apps-list .proj-tile:hover { border-color: var(--navy-100); background: var(--navy-50); }
-.apps-list .proj-tile[aria-current="true"]:hover { background: var(--navy); border-color: var(--navy); }
+.apps-list .proj-tile:hover {
+  border-color: var(--navy-100);
+  background: var(--navy-50);
+}
+
+.apps-list .proj-tile[aria-current="true"]:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+/* A soft shadow lifts the app icons, so white icons don't fade into white pills */
+.apps-list .proj-icon {
+  box-shadow: 0 1px 2px rgba(20, 54, 66, 0.22), 0 3px 8px rgba(20, 54, 66, 0.20);
+}
 
 .apps-list .proj-tile {
   align-items: center;
   gap: 0.75rem;
-  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  padding: 0.45rem 0.9rem 0.45rem 1.5rem;
+  /* icon and name sit in from the left edge */
   border-radius: 999px;
 }
 
-.apps-list .proj-tile:hover { transform: none; }
-.apps-list .proj-icon { width: 44px; height: 44px; }
-.apps-list .proj-text { gap: 0.05rem; }
+.apps-list .proj-tile:hover {
+  transform: none;
+}
+
+.apps-list .proj-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.apps-list .proj-text {
+  gap: 0.05rem;
+}
+
 /* Slim list: icon and name only; the details column has the rest */
 .apps-list .proj-blurb,
-.apps-list .proj-soon { display: none; }
-.apps-list .proj-kind { display: none; }
+.apps-list .proj-soon {
+  display: none;
+}
+
+.apps-list .proj-kind {
+  display: none;
+}
 
 .apps-list .proj-tile[aria-current="true"] {
   background: var(--navy);
   border-color: var(--navy);
 }
 
-.apps-list .proj-tile[aria-current="true"] .proj-name { color: var(--white); }
-.apps-list .proj-tile[aria-current="true"] .proj-blurb { color: var(--white); opacity: 0.75; }
+.apps-list .proj-tile[aria-current="true"] .proj-name {
+  color: var(--white);
+}
+
+.apps-list .proj-tile[aria-current="true"] .proj-blurb {
+  color: var(--white);
+  opacity: 0.75;
+}
 
 /* ---------- Phone ---------- */
 .apps-device {
@@ -521,7 +756,11 @@ html.theme-dark .icon-dark { display: block !important; }
   pointer-events: none;
 }
 
-.phone-status-icons { display: inline-flex; align-items: center; gap: 5px; }
+.phone-status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
 
 /* Home screen */
 .phone-home {
@@ -535,7 +774,9 @@ html.theme-dark .icon-dark { display: block !important; }
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.phone.in-app .phone-home { opacity: 0.4; }
+.phone.in-app .phone-home {
+  opacity: 0.4;
+}
 
 .phone-app {
   display: flex;
@@ -550,8 +791,14 @@ html.theme-dark .icon-dark { display: block !important; }
   cursor: pointer;
 }
 
-.phone-app:focus-visible { outline: none; }
-.phone-app:focus-visible .phone-icon { outline: 2px solid #fff; outline-offset: 3px; }
+.phone-app:focus-visible {
+  outline: none;
+}
+
+.phone-app:focus-visible .phone-icon {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 
 .phone-icon {
   position: relative;
@@ -567,9 +814,20 @@ html.theme-dark .icon-dark { display: block !important; }
   transition: filter 0.15s ease;
 }
 
-.phone-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.phone-app:hover .phone-icon { filter: brightness(1.08); }
-.phone-app:active .phone-icon { filter: brightness(0.85); }
+.phone-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.phone-app:hover .phone-icon {
+  filter: brightness(1.08);
+}
+
+.phone-app:active .phone-icon {
+  filter: brightness(0.85);
+}
 
 .phone-app-label {
   max-width: 100%;
@@ -595,7 +853,9 @@ html.theme-dark .icon-dark { display: block !important; }
   transition: opacity 0.2s ease;
 }
 
-.phone.in-app .phone-hint { opacity: 0; }
+.phone.in-app .phone-hint {
+  opacity: 0;
+}
 
 /* Home indicator: tap to go home */
 .phone-bar {
@@ -625,12 +885,27 @@ html.theme-dark .icon-dark { display: block !important; }
   transition: background 0.2s ease;
 }
 
-.phone:not(.in-app) .phone-bar { cursor: default; }
-.phone-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 13px; }
+.phone:not(.in-app) .phone-bar {
+  cursor: default;
+}
+
+.phone-bar:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: 13px;
+}
 
 /* An open app */
-.phone-app-slot { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.phone-app-slot > * { pointer-events: auto; }
+.phone-app-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.phone-app-slot>* {
+  pointer-events: auto;
+}
 
 .phone-appview {
   position: absolute;
@@ -665,46 +940,87 @@ html.theme-dark .icon-dark { display: block !important; }
 .phone-launch-icon img {
   width: 100%;
   height: 100%;
-  object-fit: contain;   /* stays square and centered as the window grows, never stretched */
+  object-fit: contain;
+  /* stays square and centered as the window grows, never stretched */
   display: block;
 }
 
 /* Open: the window grows from the icon's rectangle to the full screen */
-.phone-appview.opening                     { animation: app-window 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
-.phone-appview.opening .phone-appview-inner { animation: app-content 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
-.phone-appview.opening .phone-launch-icon   {
+.phone-appview.opening {
+  animation: app-window 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.phone-appview.opening .phone-appview-inner {
+  animation: app-content 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.phone-appview.opening .phone-launch-icon {
   animation:
     app-icon-place 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both,
-    app-icon-fade 0.12s ease-out both;          /* gone almost at once, like iOS */
+    app-icon-fade 0.12s ease-out both;
+  /* gone almost at once, like iOS */
 }
 
 /* Close: the same motion backwards, ending as the icon */
-.phone-appview.closing                     { animation: app-window 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) reverse both; }
-.phone-appview.closing .phone-appview-inner { animation: app-content 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) reverse both; }
-.phone-appview.closing .phone-launch-icon   {
+.phone-appview.closing {
+  animation: app-window 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) reverse both;
+}
+
+.phone-appview.closing .phone-appview-inner {
+  animation: app-content 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) reverse both;
+}
+
+.phone-appview.closing .phone-launch-icon {
   animation:
     app-icon-place 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) reverse both,
-    app-icon-fade 0.1s ease-in 0.2s reverse both;  /* comes back only in the last moment */
+    app-icon-fade 0.1s ease-in 0.2s reverse both;
+  /* comes back only in the last moment */
 }
 
 @keyframes app-window {
-  from { clip-path: inset(var(--t) var(--r) var(--b) var(--l) round 12px); }
-  to   { clip-path: inset(0 round 41px); }
+  from {
+    clip-path: inset(var(--t) var(--r) var(--b) var(--l) round 12px);
+  }
+
+  to {
+    clip-path: inset(0 round 41px);
+  }
 }
 
 @keyframes app-content {
-  from { transform: scale(var(--s0, 0.2)); }
-  to   { transform: none; }
+  from {
+    transform: scale(var(--s0, 0.2));
+  }
+
+  to {
+    transform: none;
+  }
 }
 
 @keyframes app-icon-place {
-  from { top: var(--t); right: var(--r); bottom: var(--b); left: var(--l); }
-  to   { top: 0; right: 0; bottom: 0; left: 0; }
+  from {
+    top: var(--t);
+    right: var(--r);
+    bottom: var(--b);
+    left: var(--l);
+  }
+
+  to {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
 }
 
 @keyframes app-icon-fade {
-  from { opacity: 1; }
-  to   { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
 .phone-back {
@@ -723,8 +1039,14 @@ html.theme-dark .icon-dark { display: block !important; }
   cursor: pointer;
 }
 
-.phone-back:hover { background: color-mix(in srgb, var(--app-ink) 20%, transparent); }
-.phone-back:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.phone-back:hover {
+  background: color-mix(in srgb, var(--app-ink) 20%, transparent);
+}
+
+.phone-back:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 
 /* No scrolling inside the phone: a long description shrinks (--fit, set by the page script) to fit. */
 .phone-app-scroll {
@@ -752,7 +1074,12 @@ html.theme-dark .icon-dark { display: block !important; }
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
 }
 
-.phone-app-hero h3 { font-size: 21px; line-height: 1.2; color: inherit; margin: 0; }
+.phone-app-hero h3 {
+  font-size: 21px;
+  line-height: 1.2;
+  color: inherit;
+  margin: 0;
+}
 
 .phone-app-body p {
   font-size: calc(13px * var(--fit));
@@ -761,10 +1088,18 @@ html.theme-dark .icon-dark { display: block !important; }
   opacity: 0.88;
 }
 
-.phone-app-body p + p { margin-top: calc(9px * var(--fit)); }
-.phone-app-body code { font-size: 0.9em; }
+.phone-app-body p+p {
+  margin-top: calc(9px * var(--fit));
+}
 
-.phone-app-body .card-tags { margin: calc(14px * var(--fit)) 0 0; justify-content: center; }
+.phone-app-body code {
+  font-size: 0.9em;
+}
+
+.phone-app-body .card-tags {
+  margin: calc(14px * var(--fit)) 0 0;
+  justify-content: center;
+}
 
 .phone-app-body .tag,
 .phone-app-body .tag-accent {
@@ -773,8 +1108,17 @@ html.theme-dark .icon-dark { display: block !important; }
   color: inherit;
 }
 
-.phone-appview.has-screen { background: #000; }
-.phone-screen-img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.phone-appview.has-screen {
+  background: #000;
+}
+
+.phone-screen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
 
 /* Links under the phone */
 .phone-links {
@@ -786,8 +1130,13 @@ html.theme-dark .icon-dark { display: block !important; }
   width: 100%;
 }
 
-.phone-links .btn { justify-content: center; }
-.phone-links .btn svg { flex: none; }
+.phone-links .btn {
+  justify-content: center;
+}
+
+.phone-links .btn svg {
+  flex: none;
+}
 
 .phone-links-hint {
   font-size: 0.85rem;
@@ -797,11 +1146,25 @@ html.theme-dark .icon-dark { display: block !important; }
 }
 
 /* ---------- The open app's details ---------- */
-.apps-info { min-width: 0; }
-.apps-info-empty { color: var(--grey-500); font-size: 1rem; }
-.apps-info-hint { display: none; }
+.apps-info {
+  min-width: 0;
+}
 
-.apps-info-eyebrow { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.apps-info-empty {
+  color: var(--grey-500);
+  font-size: 1rem;
+}
+
+.apps-info-hint {
+  display: none;
+}
+
+.apps-info-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
 
 /* "iPhone" and "Coming soon": the same size, different colors */
 .apps-info-pill {
@@ -818,47 +1181,140 @@ html.theme-dark .icon-dark { display: block !important; }
   background: var(--navy-50);
 }
 
-.apps-info-soon { color: var(--warm-darker); background: var(--warm); border-color: var(--warm-dark); }
-.apps-info-best { color: var(--accent-hover); background: var(--accent-100); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.apps-info-soon {
+  color: var(--warm-darker);
+  background: var(--warm);
+  border-color: var(--warm-dark);
+}
 
-.apps-info h3 { font-size: 2.1rem; line-height: 1.1; color: var(--navy); }
-.apps-info-tagline { font-size: 1.2rem; font-weight: 600; color: var(--accent); margin: 0.4rem 0 1.1rem; }
-.apps-info > p:not([class]) { color: var(--grey-700); line-height: 1.7; }
-.apps-info > p:not([class]) + p:not([class]) { margin-top: 0.8rem; }
-.apps-info .card-tags { margin: 1.1rem 0 1.4rem; }
-.apps-info-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.apps-info-best {
+  color: var(--accent-hover);
+  background: var(--accent-100);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.apps-info h3 {
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.apps-info-tagline {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0.4rem 0 1.1rem;
+}
+
+.apps-info>p:not([class]) {
+  color: var(--grey-700);
+  line-height: 1.7;
+}
+
+.apps-info>p:not([class])+p:not([class]) {
+  margin-top: 0.8rem;
+}
+
+.apps-info .card-tags {
+  margin: 1.1rem 0 1.4rem;
+}
+
+.apps-info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
 
 /* Phone launch screen: icon, name, blurb and buttons, centered */
-.phone-app-scroll { display: flex; flex-direction: column; justify-content: center; }
-.phone-app-tagline { text-align: center; font-size: 14px; line-height: 1.45; opacity: 0.8; }
+.phone-app-scroll {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.phone-app-tagline {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
 
 /* ---------- Narrow screens: the phone (its home screen has every app) with the details under it ---------- */
 @media (max-width: 980px) {
-  .apps-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.5rem; }
-  .apps-list { display: none; }
-  .apps-info { width: 100%; max-width: 560px; }
-  .apps-info-empty { text-align: center; }
-  .apps-info-hint { display: block; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--grey-500); margin-bottom: 1rem; }
-  .apps-info h3 { font-size: 1.6rem; }
-  .apps-info-tagline { font-size: 1.05rem; }
+  .apps-stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  .apps-list {
+    display: none;
+  }
+
+  .apps-info {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .apps-info-empty {
+    text-align: center;
+  }
+
+  .apps-info-hint {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--grey-500);
+    margin-bottom: 1rem;
+  }
+
+  .apps-info h3 {
+    font-size: 1.6rem;
+  }
+
+  .apps-info-tagline {
+    font-size: 1.05rem;
+  }
 }
 
 @media (max-width: 560px) {
-  .apps-info-actions .btn { flex: 1 1 100%; justify-content: center; }
+  .apps-info-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 360px) {
-  .apps-device, .phone { width: 270px; }
+
+  .apps-device,
+  .phone {
+    width: 270px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phone-appview.opening, .phone-appview.closing,
-  .phone-appview.opening *, .phone-appview.closing * { animation: none !important; }
-  .phone-home, .phone-icon { transition: none; }
+
+  .phone-appview.opening,
+  .phone-appview.closing,
+  .phone-appview.opening *,
+  .phone-appview.closing * {
+    animation: none !important;
+  }
+
+  .phone-home,
+  .phone-icon {
+    transition: none;
+  }
 }
 
-.proj-layout[hidden] { display: none !important; }
-.apps-section { scroll-margin-top: 84px; }
+.proj-layout[hidden] {
+  display: none !important;
+}
+
+.apps-section {
+  scroll-margin-top: 84px;
+}
 
 
 /* ---------- "Coming soon" badge on app pills ---------- */
@@ -876,33 +1332,110 @@ html.theme-dark .icon-dark { display: block !important; }
   white-space: nowrap;
 }
 
-.apps-list .proj-tile[aria-current="true"] .proj-soon { background: transparent; border-color: currentColor; color: var(--white); opacity: 0.85; }
+.apps-list .proj-tile[aria-current="true"] .proj-soon {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--white);
+  opacity: 0.85;
+}
 
 /* ---------- Join the beta ---------- */
+/* A collapsed bar until opened; opening it shows the intro and the form */
 .apps-beta {
-  margin-top: 3rem;
-  padding: 2rem;
+  max-width: 760px;
+  margin: 2.5rem auto 0;
   border: 1px solid var(--warm-dark);
   border-radius: var(--radius-lg);
   background: var(--warm);
   scroll-margin-top: 84px;
 }
 
-/* Intro across the top: title on the left, text beside it */
-.apps-beta-text {
-  display: grid;
-  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-  gap: 0.35rem 2rem;
-  align-items: start;
-  padding-bottom: 1.5rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--warm-dark);
+.apps-beta-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-lg);
 }
 
-.apps-beta h3 { grid-row: span 2; font-size: 1.35rem; margin: 0; }
-.apps-beta-text p { font-size: 0.95rem; line-height: 1.65; color: var(--grey-700); max-width: 68ch; }
-.apps-beta-alt { font-size: 0.88rem !important; color: var(--grey-500) !important; }
-.apps-beta-alt a { font-weight: 600; overflow-wrap: anywhere; }
+.apps-beta-summary::-webkit-details-marker {
+  display: none;
+}
+
+.apps-beta-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.apps-beta-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.apps-beta h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.apps-beta-sub {
+  font-size: 0.88rem;
+  color: var(--grey-500);
+}
+
+.apps-beta-chevron {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.25rem;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform var(--transition);
+}
+
+.apps-beta[open] .apps-beta-chevron {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.apps-beta[open] {
+  padding-bottom: 1.6rem;
+}
+
+.apps-beta[open] .apps-beta-summary {
+  border-bottom: 1px solid var(--warm-dark);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.apps-beta-text {
+  padding: 1.2rem 1.4rem 0;
+  margin-bottom: 1.2rem;
+}
+
+.apps-beta .beta-form {
+  padding: 0 1.4rem;
+}
+
+.apps-beta-text p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--grey-700);
+  max-width: 68ch;
+}
+
+.apps-beta-alt {
+  font-size: 0.88rem !important;
+  color: var(--grey-500) !important;
+}
+
+.apps-beta-alt a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
 
 /* Form: two columns; the app picker, the "why" box and the button span both */
 .beta-form {
@@ -912,18 +1445,41 @@ html.theme-dark .icon-dark { display: block !important; }
   align-items: start;
 }
 
-.beta-wide { grid-column: 1 / -1; }
-.beta-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.beta-wide {
+  grid-column: 1 / -1;
+}
 
-.beta-field { display: flex; flex-direction: column; gap: 0.35rem; }
-.beta-field > span,
-.beta-apps legend { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
-.beta-field small { font-size: 0.78rem; color: var(--grey-500); }
+.beta-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.beta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.beta-field>span,
+.beta-apps legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.beta-field small {
+  font-size: 0.78rem;
+  color: var(--grey-500);
+}
 
 .beta-field input,
 .beta-field textarea {
   font: inherit;
-  font-size: 16px;   /* 16px keeps iPhones from zooming in on focus */
+  font-size: 16px;
+  /* 16px keeps iPhones from zooming in on focus */
   min-height: 44px;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--grey-300);
@@ -932,15 +1488,36 @@ html.theme-dark .icon-dark { display: block !important; }
   color: var(--grey-800);
 }
 
-.beta-field textarea { min-height: 6rem; line-height: 1.5; resize: vertical; }
+.beta-field textarea {
+  min-height: 6rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
 .beta-field input::placeholder,
-.beta-field textarea::placeholder { color: var(--grey-500); opacity: 0.8; }
+.beta-field textarea::placeholder {
+  color: var(--grey-500);
+  opacity: 0.8;
+}
 
 .beta-field input:focus,
-.beta-field textarea:focus { outline: none; border-color: var(--navy-400); box-shadow: 0 0 0 3px var(--navy-50); }
+.beta-field textarea:focus {
+  outline: none;
+  border-color: var(--navy-400);
+  box-shadow: 0 0 0 3px var(--navy-50);
+}
 
-.beta-apps { border: 0; padding: 0; margin: 0; min-width: 0; }
-.beta-apps legend { padding: 0; margin-bottom: 0.45rem; }
+.beta-apps {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.beta-apps legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+}
 
 /* App choices: an even grid of chips */
 .beta-apps-list {
@@ -965,8 +1542,17 @@ html.theme-dark .icon-dark { display: block !important; }
   transition: border-color var(--transition), background var(--transition), color var(--transition);
 }
 
-.beta-app:hover { border-color: var(--navy-100); }
-.beta-app input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.beta-app:hover {
+  border-color: var(--navy-100);
+}
+
+.beta-app input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
 
 .beta-app-icon {
   width: 30px;
@@ -978,12 +1564,30 @@ html.theme-dark .icon-dark { display: block !important; }
   flex: none;
 }
 
-.beta-app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.beta-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
 /* Checked: navy, with a tick at the end */
-.beta-app:has(input:checked) { border-color: var(--navy); background: var(--navy); color: var(--white); }
-.beta-app:has(input:checked)::after { content: '✓'; margin-left: auto; font-weight: 700; }
-.beta-app:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.beta-app:has(input:checked) {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.beta-app:has(input:checked)::after {
+  content: '✓';
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.beta-app:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 .beta-submit {
   display: flex;
@@ -992,16 +1596,49 @@ html.theme-dark .icon-dark { display: block !important; }
   gap: 0.6rem 1rem;
 }
 
-.beta-note { font-size: 0.82rem; color: var(--grey-500); }
+.beta-note {
+  font-size: 0.82rem;
+  color: var(--grey-500);
+}
 
-.beta-error { margin-top: -0.4rem; font-size: 0.88rem; font-weight: 500; color: #c0392b; }
-.beta-error:empty { display: none; }
-html.theme-dark .beta-error { color: #f07a6a; }
+.beta-error {
+  margin-top: -0.4rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #c0392b;
+}
+
+.beta-error:empty {
+  display: none;
+}
+
+html.theme-dark .beta-error {
+  color: #f07a6a;
+}
 
 @media (max-width: 820px) {
-  .apps-beta { padding: 1.4rem 1.15rem; margin-top: 2rem; }
-  .apps-beta-text { grid-template-columns: minmax(0, 1fr); }
-  .apps-beta h3 { grid-row: auto; margin-bottom: 0.25rem; }
-  .beta-form { grid-template-columns: minmax(0, 1fr); }
-  .beta-submit .btn { flex: 1 1 100%; justify-content: center; }
+  .apps-beta {
+    margin-top: 2rem;
+  }
+
+  .apps-beta-summary {
+    padding: 0.9rem 1.15rem;
+  }
+
+  .apps-beta-text {
+    padding: 1rem 1.15rem 0;
+  }
+
+  .apps-beta .beta-form {
+    padding: 0 1.15rem;
+  }
+
+  .beta-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beta-submit .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }

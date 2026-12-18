@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css?v=6">
-  <link rel="stylesheet" href="./css/projects.css?v=15">
+  <link rel="stylesheet" href="./css/projects.css?v=18">
   <link rel="stylesheet" href="./css/mini-apps.css?v=4">
   <script src="js/theme.js"></script>
   <!-- Google Analytics -->
@@ -278,9 +278,15 @@
         </div>
 
         <!-- Join the beta: one form for all the apps. It goes to my Telegram through workers/beta-api, or the visitor's email app as a fallback. -->
-        <div class="apps-beta" id="beta">
+        <details class="apps-beta" id="beta">
+          <summary class="apps-beta-summary">
+            <span class="apps-beta-title">
+              <h3>Join the beta</h3>
+              <span class="apps-beta-sub">Get a TestFlight invite to try these apps early</span>
+            </span>
+            <span class="apps-beta-chevron" aria-hidden="true"></span>
+          </summary>
           <div class="apps-beta-text">
-            <h3>Join the beta</h3>
             <p>None of these apps are in the App Store yet. I test them with family and friends through
               TestFlight. Want in? Send me your info and I'll invite you.</p>
           </div>
@@ -313,7 +319,7 @@
             </div>
             <p class="beta-error beta-wide" id="betaError" role="alert"></p>
           </form>
-        </div>
+        </details>
       </section>
 
       <div class="proj-layout">
@@ -1097,6 +1103,7 @@
           const box = betaApps.querySelector(`input[data-app="${proj.id}"]`);
           if (box) box.checked = true;
         }
+        document.getElementById('beta').open = true;
         document.getElementById('beta').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
         setTimeout(() => document.getElementById('betaName').focus({ preventScroll: true }), reduceMotion() ? 0 : 450);
       }
