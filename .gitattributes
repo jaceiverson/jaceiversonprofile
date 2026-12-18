@@ -1,1 +1,3 @@
 *.gif filter=lfs diff=lfs merge=lfs -text
+# GitHub Pages needs the actual image in the repository.
+/img/snowbasin-background.gif -filter -diff -merge -text
