@@ -136,14 +136,32 @@ async function notify(env, f, note) {
   if (!res.ok) console.error('telegram', res.status, await res.text());
 }
 
-// Telegram alert for each QR scan. Skips link-preview bots so a shared link doesn't ping.
+// Each QR scan: a row in the SCANS database (bots included, flagged), then a Telegram alert
+// for real visitors. Skips link-preview bots so a shared link doesn't ping.
 async function notifyScan(request, env) {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
   const ua = request.headers.get('User-Agent') || '';
-  if (/bot|crawler|spider|preview|facebookexternalhit|slack|whatsapp|telegram|discord/i.test(ua)) return;
+  const isBot = /bot|crawler|spider|preview|facebookexternalhit|slack|whatsapp|telegram|discord/i.test(ua);
   const cf = request.cf || {};
-  const where = [cf.city, cf.region, cf.country].filter(Boolean).join(', ') || 'unknown location';
   const device = /iphone|ipad/i.test(ua) ? 'iPhone/iPad' : /android/i.test(ua) ? 'Android' : 'other device';
+
+  if (env.SCANS) {
+    const ip = request.headers.get('CF-Connecting-IP') || 'local';
+    const ipHash = await sha256(`${env.IP_SALT || 'golf'}:${ip}`);
+    const lat = num(cf.latitude, -90, 90), lon = num(cf.longitude, -180, 180);
+    await env.SCANS.prepare(
+      `INSERT INTO scans (ip_hash, city, region, postal_code, country, timezone, lat, lon, asn, network,
+                          colo, device, user_agent, language, query, is_bot)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(
+      ipHash, cf.city || null, cf.region || null, cf.postalCode || null, cf.country || null, cf.timezone || null,
+      lat, lon, cf.asn ?? null, cf.asOrganization || null, cf.colo || null, device,
+      ua.slice(0, 500) || null, (request.headers.get('Accept-Language') || '').slice(0, 100) || null,
+      new URL(request.url).search.slice(1, 200) || null, isBot ? 1 : 0,
+    ).run().catch(err => console.error('scan insert', err));
+  }
+
+  if (isBot || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+  const where = [cf.city, cf.region, cf.country].filter(Boolean).join(', ') || 'unknown location';
   const text = `📷 Golf ball QR scanned\n${where} · ${device}`;
   const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',

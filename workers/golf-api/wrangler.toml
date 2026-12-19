@@ -16,6 +16,13 @@ binding = "DB"
 database_name = "golf-finds"
 database_id = "3d80e03b-5104-437d-8d3b-1c27ceef0cb5"
 
+# QR scans of jaceiverson.com/B, kept apart from finds (scans-schema.sql).
+# Create once with `wrangler d1 create golf-scans`, then paste the id it prints here.
+[[d1_databases]]
+binding = "SCANS"
+database_name = "golf-scans"
+database_id = "ba15b706-d37a-4dcf-b056-24a90748056a"
+
 # Optional secrets (wrangler secret put NAME):
 #   TURNSTILE_SECRET  turns on the Cloudflare Turnstile check
 #   TELEGRAM_BOT_TOKEN  from @BotFather; with TELEGRAM_CHAT_ID, sends you an alert per find
