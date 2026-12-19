@@ -3,6 +3,7 @@
 //   GET  /api/golf/finds          -> {"finds": [...]}   public list for the map (notes stay private)
 //   POST /api/golf/finds          -> {"ok": true, "find": {...}}   record a found ball
 //   GET  /api/golf/courses?q=...  -> {"courses": [...]} golf course autocomplete
+//   GET  /B                       -> 302 to the form; Telegram ping per QR scan
 //
 // Finds live in the D1 database bound as DB (schema.sql). Course suggestions come from
 // OpenStreetMap through Photon (photon.komoot.io), biased toward the visitor's rough location
@@ -29,6 +30,12 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '');
+
+    // QR short link on the golf balls: ping Telegram, then send the finder to the form.
+    if (path === '/B') {
+      ctx.waitUntil(notifyScan(request, env).catch(err => console.error('scan notify', err)));
+      return Response.redirect(`${url.origin}/golf/found-a-ball/?src=qr`, 302);
+    }
 
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
 
@@ -125,6 +132,23 @@ async function notify(env, f, note) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: lines.join('\n'), disable_web_page_preview: true }),
+  });
+  if (!res.ok) console.error('telegram', res.status, await res.text());
+}
+
+// Telegram alert for each QR scan. Skips link-preview bots so a shared link doesn't ping.
+async function notifyScan(request, env) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+  const ua = request.headers.get('User-Agent') || '';
+  if (/bot|crawler|spider|preview|facebookexternalhit|slack|whatsapp|telegram|discord/i.test(ua)) return;
+  const cf = request.cf || {};
+  const where = [cf.city, cf.region, cf.country].filter(Boolean).join(', ') || 'unknown location';
+  const device = /iphone|ipad/i.test(ua) ? 'iPhone/iPad' : /android/i.test(ua) ? 'Android' : 'other device';
+  const text = `📷 Golf ball QR scanned\n${where} · ${device}`;
+  const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
   });
   if (!res.ok) console.error('telegram', res.status, await res.text());
 }

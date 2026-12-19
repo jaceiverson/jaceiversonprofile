@@ -6,6 +6,8 @@ workers_dev = false
 # Only this path runs the Worker; the rest of jaceiverson.com is still served by GitHub Pages.
 routes = [
   { pattern = "jaceiverson.com/api/golf*", zone_name = "jaceiverson.com" },
+  # QR short link on the golf balls: Telegram ping per scan, then redirect (B.html is the fallback).
+  { pattern = "jaceiverson.com/B", zone_name = "jaceiverson.com" },
 ]
 
 # Create once with `wrangler d1 create golf-finds`, then paste the id it prints here.
