@@ -13,7 +13,11 @@ Usage:
 
 What goes on the one-pager: any experience, project or education entry with a
 `one_pager:` list in resume.yaml, using those (shorter) bullets. Skills come from
-`one_pager_skills`. If a line wraps or it runs past one page, the old PDF is kept and this exits with an error.
+`one_pager_skills`.
+
+Clicking a skill on resume.html shows the work that used it. That comes from each entry's
+`skills: [Python, AWS]` list. Use the names in the `skills:` section at the bottom of
+resume.yaml, without any "(...)" or "/ ..." part. If a line wraps or it runs past one page, the old PDF is kept and this exits with an error.
 """
 
 import argparse
@@ -75,6 +79,26 @@ def sub_html(text: str, image_src: str = "", image_alt: str = "") -> str:
     )
 
 
+def skill_key(text: str) -> str:
+    """Short name of a skill: "AWS (S3 / Lambda)" -> "AWS", "Git / GitHub" -> "Git"."""
+    return re.split(r" [(/]", text.strip())[0]
+
+
+def skills_attr(entry: dict) -> str:
+    """The skills an entry used, for the skill buttons to match on."""
+    return f' data-skills="{esc("|".join(entry["skills"]))}"' if entry.get("skills") else ""
+
+
+def check_skills(data: dict) -> None:
+    """Stop on a tag that no skill button would ever match (usually a typo)."""
+    known = {skill_key(i) for s in data.get("skills", []) for i in s["items"].split(",")}
+    bad = [f"{e.get('title') or e.get('name')}: {k}"
+           for e in data.get("experience", []) + data.get("projects", [])
+           for k in e.get("skills", []) if k not in known]
+    if bad:
+        sys.exit("These skills aren't in the skills section of resume.yaml:\n  - " + "\n  - ".join(bad))
+
+
 # ── section builders ─────────────────────────────────────────────────────────
 
 def build_experience(entries: list) -> str:
@@ -84,7 +108,7 @@ def build_experience(entries: list) -> str:
         if e.get("location"):
             sub += f" — {e['location']}"
         blocks.append(f"""
-      <div class="resume-entry">
+      <div class="resume-entry"{skills_attr(e)}>
         <div class="resume-entry-header">
           <div class="resume-entry-title">{sub_html(e['title'], e.get('image', ''), e.get('company', ''))}</div>
           <div class="resume-entry-date">{esc(e.get('dates', ''))}</div>
@@ -104,7 +128,7 @@ def build_projects(entries: list) -> str:
             blocks.append(f'      <div class="project-year-heading">{esc(p["heading"])}{note}</div>')
             continue
         blocks.append(f"""
-      <div class="resume-entry">
+      <div class="resume-entry"{skills_attr(p)}>
         <div class="resume-entry-header">
           <div class="resume-entry-title">{sub_html(p['name'], p.get('image', ''), p.get('name', ''))}</div>
         </div>
@@ -153,11 +177,19 @@ def build_leadership(entries: list) -> str:
     return "\n".join(blocks)
 
 
-def build_skills(entries: list) -> str:
+def build_skills(entries: list, used: set) -> str:
+    """Skills some entry is tagged with are buttons; the rest are plain pills."""
+    def pill(item):
+        key = skill_key(item)
+        if key not in used:
+            return f'<span class="resume-skill-pill">{esc(item)}</span>'
+        return (f'<button type="button" class="resume-skill-pill" data-skill="{esc(key)}" '
+                f'aria-pressed="false">{esc(item)}</button>')
+
     categories = []
     for s in entries:
         pills = "".join(
-            f'<span class="resume-skill-pill">{esc(item.strip())}</span>'
+            pill(item.strip())
             for item in s["items"].split(",")
             if item.strip()
         )
@@ -204,7 +236,9 @@ def render_html(data: dict) -> str:
     exp        = build_experience(data.get("experience", []))
     proj       = build_projects(data.get("projects", []))
     edu        = build_education(data.get("education", []))
-    skills     = build_skills(data.get("skills", []))
+    skills     = build_skills(
+        data.get("skills", []),
+        {k for e in data.get("experience", []) + data.get("projects", []) for k in e.get("skills", [])})
     leadership = build_leadership(data.get("leadership", []))
 
     return f"""<!DOCTYPE html>
@@ -218,7 +252,7 @@ def render_html(data: dict) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=6">
+  <link rel="stylesheet" href="./css/style.css?v=7">
   <script src="js/theme.js"></script>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
@@ -256,7 +290,7 @@ def render_html(data: dict) -> str:
     <div class="page-header-media" style="background-image: url('img/snowbasin-images/incoming-storm.jpeg');" role="presentation" aria-hidden="true"></div>
     <div class="container">
       <h1>Resume</h1>
-      <p>My experience in long form instead of kept to a single page; although you can download the 1 pager too.</p>
+      <p>My experience in long form instead of kept to a single page, although you can download the one-pager too.</p>
     </div>
   </div>
 
@@ -299,7 +333,7 @@ def render_html(data: dict) -> str:
           </div>
 
           <!-- Experience -->
-          <div class="resume-section">
+          <div class="resume-section" id="experience">
             <div class="resume-section-title">Experience</div>
 {exp}
           </div>
@@ -307,12 +341,14 @@ def render_html(data: dict) -> str:
           <!-- Skills -->
           <div class="resume-section">
             <div class="resume-section-title">Skills</div>
+            <p class="resume-skill-hint">Click a skill to see where I've used it.</p>
 {skills}
           </div>
 
           <!-- Projects -->
-          <div class="resume-section">
+          <div class="resume-section" id="projects">
             <div class="resume-section-title">Projects</div>
+            <div class="resume-skill-status" id="skillStatus" role="status"></div>
 {proj}
           </div>
 
@@ -380,6 +416,55 @@ def render_html(data: dict) -> str:
       toggle.classList.toggle('open');
       menu.classList.toggle('open');
     }});
+
+    // Skills: click one to show only the projects that used it, and highlight the jobs that did.
+    const doc = document.querySelector('.resume-doc');
+    const skillButtons = [...doc.querySelectorAll('[data-skill]')];
+    const skillStatus = document.getElementById('skillStatus');
+    const projectList = [...document.getElementById('projects').querySelectorAll('.resume-entry, .project-year-heading')];
+    const jobs = [...doc.querySelectorAll('.resume-entry')].filter(e => e.closest('.resume-section').id === 'experience');
+    let activeSkill = null;
+
+    function showSkill(skill) {{
+      activeSkill = skill;
+      const uses = e => (e.dataset.skills || '').split('|').includes(skill);
+      const count = (n, word) => `${{n}} ${{word}}${{n === 1 ? '' : 's'}}`;
+      skillButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skill === skill)));
+      jobs.forEach(e => {{
+        e.classList.toggle('skill-match', !!skill && uses(e));
+        e.classList.toggle('skill-dim', !!skill && !uses(e));
+      }});
+      // Bottom up, so a year heading knows whether any project under it is showing.
+      let shown = 0, inYear = 0;
+      [...projectList].reverse().forEach(e => {{
+        const heading = e.classList.contains('project-year-heading');
+        const show = !skill || (heading ? inYear > 0 : uses(e));
+        e.classList.toggle('skill-hide', !show);
+        if (heading) inYear = 0;
+        else if (show) {{ shown++; inYear++; }}
+      }});
+      skillStatus.replaceChildren();
+      if (!skill) return;
+      const jobCount = jobs.filter(uses).length;
+      const text = document.createElement('span');
+      const name = document.createElement('strong');
+      name.textContent = skill;
+      text.append('Showing ', name, `: ${{count(shown, 'project')}}`,
+        jobCount ? ` and ${{count(jobCount, 'job')}} (highlighted above)` : '');
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      clear.className = 'resume-skill-clear';
+      clear.textContent = 'Show all';
+      clear.addEventListener('click', () => {{
+        const button = skillButtons.find(b => b.dataset.skill === activeSkill);
+        showSkill(null);
+        button.focus();
+      }});
+      skillStatus.append(text, clear);
+    }}
+
+    skillButtons.forEach(b => b.addEventListener('click', () =>
+      showSkill(b.dataset.skill === activeSkill ? null : b.dataset.skill)));
 
     // Lightbox
     const lightbox  = document.getElementById('lightbox');
@@ -515,7 +600,7 @@ def write_one_pager(data: dict, pdf_path: Path) -> None:
                 [chrome, "--headless", "--disable-gpu", f"--user-data-dir={tmp}/profile", *flags, src.as_uri()],
                 check=True, capture_output=True, timeout=60).stdout.decode("utf-8")
 
-        wrapped = re.findall(r'<\w+ data-wrapped="">(.*?)</(?:li|p|span)>', run_chrome("--dump-dom"))
+        wrapped = re.findall(r'<\w+[^>]* data-wrapped="">(.*?)</(?:li|p|span)>', run_chrome("--dump-dom"))
         if wrapped:
             sys.exit("These one-pager lines wrap, so the PDF wasn't updated. Shorten them:\n  - " + "\n  - ".join(wrapped))
         run_chrome("--no-pdf-header-footer", f"--print-to-pdf={out}")
@@ -559,6 +644,7 @@ def main():
     with open(yaml_path, "r", encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
+    check_skills(data)
     html = render_html(data)
 
     with open(out_path, "w", encoding="utf-8") as f:

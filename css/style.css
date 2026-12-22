@@ -859,6 +859,65 @@ h3 { font-size: 1.2rem; font-weight: 600; }
   white-space: nowrap;
 }
 
+/* Resume skills that filter the page (the logic is in workflows/generate_resume.py) */
+.resume-skill-hint {
+  font-size: 0.8rem;
+  color: var(--grey-700);
+  margin: -0.35rem 0 0.8rem;
+}
+
+button.resume-skill-pill {
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+button.resume-skill-pill:hover { border-color: var(--navy-400); }
+
+button.resume-skill-pill:focus-visible,
+.resume-skill-clear:focus-visible {
+  outline: 2px solid var(--navy-400);
+  outline-offset: 2px;
+}
+
+@media screen {
+  button.resume-skill-pill[aria-pressed="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  .resume-skill-status:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    font-size: 0.85rem;
+    color: var(--grey-700);
+    background: var(--navy-50);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .resume-entry { transition: opacity var(--transition); }
+  .resume-entry.skill-dim { opacity: 0.4; }
+  .resume-entry.skill-match { box-shadow: -0.75rem 0 0 var(--white), calc(-0.75rem - 3px) 0 0 var(--navy-400); }
+  .skill-hide { display: none; }
+}
+
+.resume-skill-clear {
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy-400);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* ===========================
    Page Header Banner
    =========================== */
@@ -1312,7 +1371,8 @@ h3 { font-size: 1.2rem; font-weight: 600; }
    Print (Resume)
    =========================== */
 @media print {
-  .navbar, .footer, .resume-download-bar, .page-header {
+  .navbar, .footer, .resume-download-bar, .page-header,
+  .resume-skill-hint, .resume-skill-status {
     display: none !important;
   }
   body { background: white; }

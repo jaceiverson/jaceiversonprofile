@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=6">
+  <link rel="stylesheet" href="./css/style.css?v=7">
   <script src="js/theme.js"></script>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
@@ -47,7 +47,7 @@
     <div class="page-header-media" style="background-image: url('img/snowbasin-images/incoming-storm.jpeg');" role="presentation" aria-hidden="true"></div>
     <div class="container">
       <h1>Resume</h1>
-      <p>My experience in long form instead of kept to a single page; although you can download the 1 pager too.</p>
+      <p>My experience in long form instead of kept to a single page, although you can download the one-pager too.</p>
     </div>
   </div>
 
@@ -88,15 +88,15 @@
           <div class="resume-section">
             <div class="resume-section-title">Summary</div>
             <p style="font-size:0.875rem; color:var(--grey-700); line-height:1.7;">
-              Data Engineer with a background in Management Information Systems and 5+ years of experience building distributed ETL/ELT pipelines, cloud infrastructure, and developer tooling. Deep expertise in Python, dbt, Snowflake, AWS, and Prefect. Track record of automating complex workflows, reducing costs, and enabling data-driven decisions at scale.
+              I'm a problem solver. I enjoy finding creative solutions and building automations. I build distributed ETL/ELT pipelines, cloud infrastructure, and developer tooling, mostly with Python, dbt, Snowflake, AWS, and Prefect. My work cuts costs, automates complex workflows, and helps teams make decisions with data.
             </p>
           </div>
 
           <!-- Experience -->
-          <div class="resume-section">
+          <div class="resume-section" id="experience">
             <div class="resume-section-title">Experience</div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Data Pipelines|dbt|AWS|Snowflake|Prefect|Git|Django|GraphQL|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Senior Data Engineer</div>
           <div class="resume-entry-date">Apr 2025 – Present</div>
@@ -111,7 +111,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Data Pipelines|Snowflake|Google Cloud Platform|Git|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Data Engineer</div>
           <div class="resume-entry-date">Sep 2023 – Apr 2025</div>
@@ -126,7 +126,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Data Pipelines|Snowflake|Google API Suite|Tableau">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Senior Business Intelligence Analyst</div>
           <div class="resume-entry-date">Jun 2022 – Aug 2023</div>
@@ -140,7 +140,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Data Pipelines|Google Apps Script|Google API Suite|Tableau">
         <div class="resume-entry-header">
           <div class="resume-entry-title">SEO Analyst</div>
           <div class="resume-entry-date">Sep 2020 – Jun 2022</div>
@@ -148,14 +148,14 @@
         <div class="resume-entry-sub">Terakeet — Syracuse, NY (Remote)</div>
 
       <ul>
-        <li>Built data pipelines using Python and Google App Script to automate reporting workflows.</li>
+        <li>Built data pipelines using Python and Google Apps Script to automate reporting workflows.</li>
         <li>Organized and taught weekly Python courses helping team members implement Python in daily work.</li>
         <li>Automated Google Doc template creation from Google Sheets, saving over 4,000 hours monthly.</li>
         <li>Created data visualizations and dashboards in Tableau to communicate SEO performance to clients.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Tableau">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Solutions Team Analyst</div>
           <div class="resume-entry-date">Jan 2020 – Sep 2020</div>
@@ -165,15 +165,15 @@
       <ul>
         <li>Automated 50+ hours of recurring work processes using Python, MSSQL, Google Sheets, and Tableau.</li>
         <li>Created interactive dashboards to visualize supply chain data and KPIs; managed Tableau Online Site.</li>
-        <li>Saved $100,000/year through contract analysis with a new carrier.</li>
+        <li>Reduced costs through contract analysis with a new carrier.</li>
         <li>Predicted total delivery costs monthly and coordinated with accounting to validate results.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Excel|Tableau">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Junior Data Analyst</div>
-          <div class="resume-entry-date">Sep 2020 – Dec 2020</div>
+          <div class="resume-entry-date">Sep 2019 – Dec 2019</div>
         </div>
         <div class="resume-entry-sub">Mechanical and Aerospace Engineering Department, Utah State University — Logan, UT</div>
 
@@ -183,12 +183,12 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Linux">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Network Operations Center Engineer Intern</div>
           <div class="resume-entry-date">May 2019 – Aug 2019</div>
         </div>
-        <div class="resume-entry-sub">The Church of Jesus Christ of Latter-Day Saints — Information and Communication Services — Salt Lake City, UT</div>
+        <div class="resume-entry-sub">The Church of Jesus Christ of Latter-day Saints — Information and Communication Services — Salt Lake City, UT</div>
 
       <ul>
         <li>Monitored global WAN comprising over 10,000 network devices.</li>
@@ -215,24 +215,26 @@
           <!-- Skills -->
           <div class="resume-section">
             <div class="resume-section-title">Skills</div>
+            <p class="resume-skill-hint">Click a skill to see where I've used it.</p>
       <div class="resume-skills">
         <div class="resume-skill-category">
           <div class="resume-skill-category-label">Advanced</div>
-          <div class="resume-skill-pills"><span class="resume-skill-pill">Python</span><span class="resume-skill-pill">Automation</span><span class="resume-skill-pill">Data Pipelines</span><span class="resume-skill-pill">dbt</span><span class="resume-skill-pill">AWS (S3 / Lambda / API Gateway / ECS)</span><span class="resume-skill-pill">Snowflake</span><span class="resume-skill-pill">Prefect</span><span class="resume-skill-pill">Docker</span><span class="resume-skill-pill">Google Cloud Platform</span><span class="resume-skill-pill">Google App Script</span><span class="resume-skill-pill">Google API Suite</span><span class="resume-skill-pill">Excel</span><span class="resume-skill-pill">PowerBI</span><span class="resume-skill-pill">Tableau</span><span class="resume-skill-pill">Git / GitHub / GitHub Actions / Pre-Commit</span><span class="resume-skill-pill">Slack Development</span><span class="resume-skill-pill">Django</span><span class="resume-skill-pill">GraphQL</span><span class="resume-skill-pill">PostgreSQL</span><span class="resume-skill-pill">FastAPI</span></div>
+          <div class="resume-skill-pills"><button type="button" class="resume-skill-pill" data-skill="Python" aria-pressed="false">Python</button><button type="button" class="resume-skill-pill" data-skill="Automation" aria-pressed="false">Automation</button><button type="button" class="resume-skill-pill" data-skill="Data Pipelines" aria-pressed="false">Data Pipelines</button><button type="button" class="resume-skill-pill" data-skill="dbt" aria-pressed="false">dbt</button><button type="button" class="resume-skill-pill" data-skill="AWS" aria-pressed="false">AWS (S3 / Lambda / API Gateway / ECS)</button><button type="button" class="resume-skill-pill" data-skill="Snowflake" aria-pressed="false">Snowflake</button><button type="button" class="resume-skill-pill" data-skill="Prefect" aria-pressed="false">Prefect</button><button type="button" class="resume-skill-pill" data-skill="Docker" aria-pressed="false">Docker</button><button type="button" class="resume-skill-pill" data-skill="Google Cloud Platform" aria-pressed="false">Google Cloud Platform</button><button type="button" class="resume-skill-pill" data-skill="Google Apps Script" aria-pressed="false">Google Apps Script</button><button type="button" class="resume-skill-pill" data-skill="Google API Suite" aria-pressed="false">Google API Suite</button><button type="button" class="resume-skill-pill" data-skill="Excel" aria-pressed="false">Excel</button><span class="resume-skill-pill">Power BI</span><button type="button" class="resume-skill-pill" data-skill="Tableau" aria-pressed="false">Tableau</button><button type="button" class="resume-skill-pill" data-skill="Git" aria-pressed="false">Git / GitHub / GitHub Actions / Pre-Commit</button><button type="button" class="resume-skill-pill" data-skill="Slack Development" aria-pressed="false">Slack Development</button><button type="button" class="resume-skill-pill" data-skill="Django" aria-pressed="false">Django</button><button type="button" class="resume-skill-pill" data-skill="GraphQL" aria-pressed="false">GraphQL</button><button type="button" class="resume-skill-pill" data-skill="PostgreSQL" aria-pressed="false">PostgreSQL</button><button type="button" class="resume-skill-pill" data-skill="FastAPI" aria-pressed="false">FastAPI</button></div>
         </div>
         <div class="resume-skill-category">
           <div class="resume-skill-category-label">Basic</div>
-          <div class="resume-skill-pills"><span class="resume-skill-pill">Linux</span><span class="resume-skill-pill">C++</span><span class="resume-skill-pill">Swift</span><span class="resume-skill-pill">Cloudflare</span></div>
+          <div class="resume-skill-pills"><button type="button" class="resume-skill-pill" data-skill="Linux" aria-pressed="false">Linux</button><span class="resume-skill-pill">C++</span><button type="button" class="resume-skill-pill" data-skill="Swift" aria-pressed="false">Swift</button><button type="button" class="resume-skill-pill" data-skill="Cloudflare" aria-pressed="false">Cloudflare</button></div>
         </div>
       </div>
           </div>
 
           <!-- Projects -->
-          <div class="resume-section">
+          <div class="resume-section" id="projects">
             <div class="resume-section-title">Projects</div>
+            <div class="resume-skill-status" id="skillStatus" role="status"></div>
       <div class="project-year-heading">2025 – Present</div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Django|GraphQL|PostgreSQL|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Project Monarch</div>
         </div>
@@ -248,7 +250,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">LLM API Integration</div>
         </div>
@@ -261,7 +263,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|FastAPI|Slack Development|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">SERP Vendor News &amp; Status Monitor</div>
         </div>
@@ -274,7 +276,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Git">
         <div class="resume-entry-header">
           <div class="resume-entry-title">GitHub Workflow Overhaul</div>
         </div>
@@ -286,7 +288,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Cloudflare">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Cardoku</div>
         </div>
@@ -302,7 +304,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Swift">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Playlist Roulette</div>
         </div>
@@ -318,7 +320,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Data Pipelines">
         <div class="resume-entry-header">
           <div class="resume-entry-title">GHIN-sights (GHIN Alternate Handicap)</div>
         </div>
@@ -334,7 +336,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Cloudflare">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Find My Golf Ball</div>
         </div>
@@ -349,7 +351,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Automated Trading Challenge</div>
         </div>
@@ -361,7 +363,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Chess.com Dashboard</div>
         </div>
@@ -374,7 +376,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Swift">
         <div class="resume-entry-header">
           <div class="resume-entry-title">SkratchPad</div>
         </div>
@@ -387,7 +389,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Swift">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Gyro Playground</div>
         </div>
@@ -398,7 +400,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Swift">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Road Trip</div>
         </div>
@@ -409,7 +411,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Swift">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Buttons</div>
         </div>
@@ -433,7 +435,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Cloudflare">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Corporate B.S. Generator &amp; API</div>
         </div>
@@ -459,7 +461,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation">
         <div class="resume-entry-header">
           <div class="resume-entry-title">MTG Cost Tracker</div>
         </div>
@@ -472,7 +474,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation|Snowflake">
         <div class="resume-entry-header">
           <div class="resume-entry-title">tk-normalizer (PyPI)</div>
         </div>
@@ -485,7 +487,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Data Pipelines|dbt|AWS|Snowflake|PostgreSQL">
         <div class="resume-entry-header">
           <div class="resume-entry-title">AI Insights Project</div>
         </div>
@@ -499,20 +501,20 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="dbt|Snowflake">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Cost Tracking Dashboard</div>
         </div>
         <div class="resume-entry-sub">Q1 2025 – Q2 2025 | Terakeet</div>
 
       <ul>
-        <li>Built 12 dbt models from 5 sources of Snowflake query history data into a format ready for visualization.</li>
+        <li>Built 13 dbt models from 5 sources of Snowflake query history data into a format ready for visualization.</li>
         <li>Planned and implemented a query tagging strategy across 4 tools to attribute Snowflake compute costs and AI consumption down to the client and query level.</li>
         <li>Designed and built a Sigma dashboard to surface those insights for business stakeholders.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="dbt|Snowflake">
         <div class="resume-entry-header">
           <div class="resume-entry-title">URL Classifier via dbt &amp; Snowflake AI</div>
         </div>
@@ -523,7 +525,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Data Pipelines|dbt|AWS|Snowflake|Prefect|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">AWS Comprehend Pipeline</div>
         </div>
@@ -534,21 +536,21 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Data Pipelines|AWS|Snowflake|Prefect|Git|FastAPI|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">TAM Project</div>
         </div>
         <div class="resume-entry-sub">Q1 2024 – Q3 2024 | Terakeet</div>
 
       <ul>
-        <li>Developed a distributed pipeline using FastAPI and Prefect with Dask, AWS Elasticache, and Snowflake — targeting 150,000 requests processed per hour.</li>
+        <li>Developed a distributed pipeline using FastAPI and Prefect with Dask, AWS ElastiCache, and Snowflake — processing 100,000 requests per hour.</li>
         <li>Primary maintainer of 3 private GitHub repos, each with its own CI/CD strategy.</li>
         <li>Built a robust test suite with mocked Snowflake, Prefect, AWS, and request objects.</li>
         <li>Incorporated retry mechanisms on key API calls; collaborated regularly with Data Science team.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Docker">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Premier League Discord Bot</div>
         </div>
@@ -573,7 +575,21 @@
       </div>
       <div class="project-year-heading">2023</div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|AWS|Snowflake|Prefect|Docker|Git|FastAPI">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Terakeet API</div>
+        </div>
+        <div class="resume-entry-sub">Q3 2023 – Q4 2023 | Terakeet</div>
+
+      <ul>
+        <li>Primary developer of a FastAPI service that replaced separate AWS Lambda functions with one internal API.</li>
+        <li>Proxied requests to SerpApi, OpenAI, and Prefect, with API key authentication and request validation.</li>
+        <li>Cached responses in S3 and sent results to Snowflake through Snowpipe.</li>
+        <li>Containerized with Docker and deployed to AWS Fargate through GitHub Actions, with staging and production workflows.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry" data-skills="Automation|Snowflake|Prefect|Git">
         <div class="resume-entry-header">
           <div class="resume-entry-title">GitHub Action Deployment Automation</div>
         </div>
@@ -585,7 +601,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Data Pipelines">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Keyword Research Pipeline Tool</div>
         </div>
@@ -597,7 +613,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Snowflake|Google API Suite|Tableau">
         <div class="resume-entry-header">
           <div class="resume-entry-title">CTR Analysis to Revamp Internal Tooling</div>
         </div>
@@ -610,20 +626,20 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Snowflake|Google API Suite|Tableau">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Seasonality Metrics Comparative Analysis</div>
         </div>
         <div class="resume-entry-sub">Q1 2023 | Terakeet</div>
 
       <ul>
-        <li>Compiled GSC, MOZ, SEMRush, and Google Trends data in Snowflake using their respective APIs.</li>
+        <li>Compiled GSC, Moz, Semrush, and Google Trends data in Snowflake using their respective APIs.</li>
         <li>Built a comprehensive Tableau dashboard outlining multiple methods of computing seasonality.</li>
         <li>Presented recommendations and deployment plan to internal stakeholders.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Data Pipelines|AWS|Snowflake|Prefect">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Asset Graph Project</div>
         </div>
@@ -636,7 +652,7 @@
       </div>
       <div class="project-year-heading">2022</div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Data Pipelines|Google Cloud Platform">
         <div class="resume-entry-header">
           <div class="resume-entry-title">app.getstat.com API Wrapper</div>
         </div>
@@ -648,19 +664,19 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Automation|Google Apps Script">
         <div class="resume-entry-header">
-          <div class="resume-entry-title">AppsScript Email Automation</div>
+          <div class="resume-entry-title">Apps Script Email Automation</div>
         </div>
         <div class="resume-entry-sub">Q1 2022 | Terakeet</div>
 
       <ul>
-        <li>Automated email notifications from Google Sheets based on cell criteria using AppsScript.</li>
+        <li>Automated email notifications from Google Sheets based on cell criteria using Apps Script.</li>
         <li>Notified project managers when tasks were ready via HTML emails with direct cell links.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Automation">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Content Audit Automation</div>
         </div>
@@ -673,7 +689,7 @@
       </div>
       <div class="project-year-heading">2021</div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Python Course Instructor</div>
         </div>
@@ -685,7 +701,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Advent of Code Automation</div>
         </div>
@@ -697,14 +713,14 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Automation|Google Apps Script">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Project Management System Integration</div>
         </div>
         <div class="resume-entry-sub">Dec 2021 | Terakeet</div>
 
       <ul>
-        <li>Integrated Asana with Google Sheets via AppsScript for real-time task creation and retrieval using the Asana API.</li>
+        <li>Integrated Asana with Google Sheets via Apps Script for real-time task creation and retrieval using the Asana API.</li>
         <li>Reduced confusion and provided a centralized source of truth for project managers.</li>
       </ul>
       </div>
@@ -723,7 +739,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Automation|Google API Suite">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Reporting Automation</div>
         </div>
@@ -735,7 +751,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Google API Suite">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Projections Tool</div>
         </div>
@@ -758,7 +774,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Google Apps Script|Google API Suite">
         <div class="resume-entry-header">
           <div class="resume-entry-title">ELO &amp; Google Sheets</div>
         </div>
@@ -767,11 +783,11 @@
         <a href="https://github.com/jaceiverson/Elo-Project" target="_blank" rel="noopener" class="resume-entry-link">GitHub Repo</a>
       </div>
       <ul>
-        <li>Built an ELO rating system integrated with Google Sheets including custom App Scripts to maintain formatting.</li>
+        <li>Built an ELO rating system integrated with Google Sheets including custom Apps Scripts to maintain formatting.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Automation|Google Apps Script">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Google Doc Template Creation with Apps Script</div>
         </div>
@@ -783,25 +799,29 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Chess.com API Project</div>
         </div>
         <div class="resume-entry-sub">Jun 2021 | Personal</div>
 
-
+      <ul>
+        <li>Built a Python class for the Chess.com API that pulls game results and shows head-to-head stats by opponent.</li>
+      </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Automation">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Deseret Sports Web Scraping Project</div>
         </div>
         <div class="resume-entry-sub">May 2021 | Personal</div>
 
-
+      <ul>
+        <li>Built a Python scraper for Deseret News high school sports that emails recent results and upcoming games.</li>
+      </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Screaming Frog Crawl Comparison</div>
         </div>
@@ -813,16 +833,18 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python">
         <div class="resume-entry-header">
           <div class="resume-entry-title">pandas-compare (PyPI)</div>
         </div>
         <div class="resume-entry-sub">Q2 2021 | Personal</div>
 
-
+      <ul>
+        <li>Published pdcompare, a Python package that compares two pandas DataFrames and reports what was added, removed, or changed.</li>
+      </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Google Trends Custom Extraction</div>
         </div>
@@ -834,7 +856,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Google API Suite">
         <div class="resume-entry-header">
           <div class="resume-entry-title">GSC Projections</div>
         </div>
@@ -846,7 +868,7 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Automation|Data Pipelines|Google Cloud Platform|Google API Suite">
         <div class="resume-entry-header">
           <div class="resume-entry-title">GSC to GBQ Data Pipeline</div>
         </div>
@@ -858,29 +880,31 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Slack Development">
         <div class="resume-entry-header">
           <div class="resume-entry-title">slackbot</div>
         </div>
         <div class="resume-entry-sub">Q1 2021 – Present | Terakeet</div>
 
-
+      <ul>
+        <li>Built a Python Slack bot for the team with slash commands, polls, GIF replies, and automatic emoji reactions.</li>
+      </ul>
       </div>
       <div class="project-year-heading">2020</div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Google Cloud Platform|Google API Suite">
         <div class="resume-entry-header">
           <div class="resume-entry-title">googlewrapper (PyPI)</div>
         </div>
         <div class="resume-entry-sub">Q4 2020 – Present | Personal</div>
 
       <ul>
-        <li>Developed and maintain a custom Python API wrapper for Google products.</li>
-        <li>Products: Google Analytics, Search Console, Sheets, Docs, BigQuery, Pagespeed, and Calendar.</li>
+        <li>Develop and maintain a custom Python API wrapper for Google products.</li>
+        <li>Products: Google Analytics, Search Console, Sheets, Docs, BigQuery, PageSpeed, and Calendar.</li>
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python|Cloudflare">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Personal Portfolio Site</div>
         </div>
@@ -909,13 +933,15 @@
       </ul>
       </div>
 
-      <div class="resume-entry">
+      <div class="resume-entry" data-skills="Python">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Custom Riot Games API &amp; Flask App</div>
         </div>
         <div class="resume-entry-sub">May 2019 | College Project</div>
 
-
+      <ul>
+        <li>Built a Flask app and REST API that serves League of Legends champion data from MongoDB.</li>
+      </ul>
       </div>
 
       <div class="resume-entry">
@@ -940,7 +966,7 @@
 
       <ul>
         <li>Created a specialized Qualtrics survey for BI Group alumni to analyze career relationships and paths.</li>
-        <li>Collaborated on analysis with master-level MHR and MMIS students.</li>
+        <li>Collaborated on analysis with master's-level MHR and MMIS students.</li>
         <li>Organized a presentation for the MIS department head to promote interdisciplinary student groups.</li>
       </ul>
       </div>
@@ -983,7 +1009,7 @@
 
       <ul>
         <li>Member of the exclusive Huntsman Scholar Program, providing international business experience.</li>
-        <li>Member of BI Group and Association of Information Systems; Volunteer Ambassador of BlueCrew.</li>
+        <li>Member of BI Group and Association for Information Systems; Volunteer Ambassador of BlueCrew.</li>
         <li>Dean's List: Spring 2017, Fall 2017, Spring 2018.</li>
         <li>Recipient of the Dean's Scholarship (academic-based 2-year full-tuition scholarship).</li>
       </ul>
@@ -997,7 +1023,7 @@
       <div class="resume-entry">
         <div class="resume-entry-header">
           <div class="resume-entry-title">Huntsman Scholar Peer Mentor</div>
-          <div class="resume-entry-date">Aug 2018 – Present</div>
+          <div class="resume-entry-date">Aug 2018 – Dec 2019</div>
         </div>
         <div class="resume-entry-sub">Jon M. Huntsman School of Business, Utah State University — Logan, UT</div>
 
@@ -1102,6 +1128,55 @@
       toggle.classList.toggle('open');
       menu.classList.toggle('open');
     });
+
+    // Skills: click one to show only the projects that used it, and highlight the jobs that did.
+    const doc = document.querySelector('.resume-doc');
+    const skillButtons = [...doc.querySelectorAll('[data-skill]')];
+    const skillStatus = document.getElementById('skillStatus');
+    const projectList = [...document.getElementById('projects').querySelectorAll('.resume-entry, .project-year-heading')];
+    const jobs = [...doc.querySelectorAll('.resume-entry')].filter(e => e.closest('.resume-section').id === 'experience');
+    let activeSkill = null;
+
+    function showSkill(skill) {
+      activeSkill = skill;
+      const uses = e => (e.dataset.skills || '').split('|').includes(skill);
+      const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+      skillButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skill === skill)));
+      jobs.forEach(e => {
+        e.classList.toggle('skill-match', !!skill && uses(e));
+        e.classList.toggle('skill-dim', !!skill && !uses(e));
+      });
+      // Bottom up, so a year heading knows whether any project under it is showing.
+      let shown = 0, inYear = 0;
+      [...projectList].reverse().forEach(e => {
+        const heading = e.classList.contains('project-year-heading');
+        const show = !skill || (heading ? inYear > 0 : uses(e));
+        e.classList.toggle('skill-hide', !show);
+        if (heading) inYear = 0;
+        else if (show) { shown++; inYear++; }
+      });
+      skillStatus.replaceChildren();
+      if (!skill) return;
+      const jobCount = jobs.filter(uses).length;
+      const text = document.createElement('span');
+      const name = document.createElement('strong');
+      name.textContent = skill;
+      text.append('Showing ', name, `: ${count(shown, 'project')}`,
+        jobCount ? ` and ${count(jobCount, 'job')} (highlighted above)` : '');
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      clear.className = 'resume-skill-clear';
+      clear.textContent = 'Show all';
+      clear.addEventListener('click', () => {
+        const button = skillButtons.find(b => b.dataset.skill === activeSkill);
+        showSkill(null);
+        button.focus();
+      });
+      skillStatus.append(text, clear);
+    }
+
+    skillButtons.forEach(b => b.addEventListener('click', () =>
+      showSkill(b.dataset.skill === activeSkill ? null : b.dataset.skill)));
 
     // Lightbox
     const lightbox  = document.getElementById('lightbox');

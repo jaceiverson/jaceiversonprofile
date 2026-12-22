@@ -18,13 +18,13 @@ contact:
   github_url: https://github.com/jaceiverson
 
 summary: >
-  Data Engineer with a background in Management Information Systems and 5+ years of experience
-  building distributed ETL/ELT pipelines, cloud infrastructure, and developer tooling. Deep expertise
-  in Python, dbt, Snowflake, AWS, and Prefect. Track record of automating complex workflows,
-  reducing costs, and enabling data-driven decisions at scale.
+  I'm a problem solver. I enjoy finding creative solutions and building automations. I build distributed
+  ETL/ELT pipelines, cloud infrastructure, and developer tooling, mostly with Python, dbt, Snowflake, AWS,
+  and Prefect. My work cuts costs, automates complex workflows, and helps teams make decisions with data.
 
 experience:
   - title: Senior Data Engineer
+    skills: [Python, Automation, Data Pipelines, dbt, AWS, Snowflake, Prefect, Git, Django, GraphQL, Docker]
     company: Terakeet
     location: Syracuse, NY (Remote)
     dates: "Apr 2025 – Present"
@@ -43,6 +43,7 @@ experience:
       - "Train and mentor engineers and analysts on Python and project development"
 
   - title: Data Engineer
+    skills: [Python, Automation, Data Pipelines, Snowflake, Google Cloud Platform, Git, Docker]
     company: Terakeet
     location: Syracuse, NY (Remote)
     dates: "Sep 2023 – Apr 2025"
@@ -53,6 +54,7 @@ experience:
       - Collaborate with Data Science team to align pipeline architecture with modeling and AI needs.
 
   - title: Senior Business Intelligence Analyst
+    skills: [Python, Automation, Data Pipelines, Snowflake, Google API Suite, Tableau]
     company: Terakeet
     location: Syracuse, NY (Remote)
     dates: "Jun 2022 – Aug 2023"
@@ -62,37 +64,41 @@ experience:
       - Analyzed 30+ GSC properties for CTR patterns using Snowflake; delivered Tableau dashboards to leadership.
 
   - title: SEO Analyst
+    skills: [Python, Automation, Data Pipelines, Google Apps Script, Google API Suite, Tableau]
     company: Terakeet
     location: Syracuse, NY (Remote)
     dates: "Sep 2020 – Jun 2022"
     bullets:
-      - Built data pipelines using Python and Google App Script to automate reporting workflows.
+      - Built data pipelines using Python and Google Apps Script to automate reporting workflows.
       - Organized and taught weekly Python courses helping team members implement Python in daily work.
       - Automated Google Doc template creation from Google Sheets, saving over 4,000 hours monthly.
       - Created data visualizations and dashboards in Tableau to communicate SEO performance to clients.
 
   - title: Solutions Team Analyst
+    skills: [Python, Automation, Tableau]
     company: "iFit Health and Fitness Inc. (Home Delivery Team)"
     location: Logan, UT
     dates: "Jan 2020 – Sep 2020"
     bullets:
       - Automated 50+ hours of recurring work processes using Python, MSSQL, Google Sheets, and Tableau.
       - Created interactive dashboards to visualize supply chain data and KPIs; managed Tableau Online Site.
-      - Saved $100,000/year through contract analysis with a new carrier.
+      - Reduced costs through contract analysis with a new carrier.
       - Predicted total delivery costs monthly and coordinated with accounting to validate results.
     one_pager:
       - "Automated 50+ hours of monthly work using Python, MSSQL, Google Sheets, and Tableau"
 
   - title: Junior Data Analyst
+    skills: [Excel, Tableau]
     company: Mechanical and Aerospace Engineering Department, Utah State University
     location: Logan, UT
-    dates: "Sep 2020 – Dec 2020"
+    dates: "Sep 2019 – Dec 2019"
     bullets:
       - Visualized 5 years of departmental data for ABET accreditation using Tableau and Excel.
       - Provided weekly summaries to ABET supervisor in preparation for department meetings.
 
   - title: Network Operations Center Engineer Intern
-    company: "The Church of Jesus Christ of Latter-Day Saints — Information and Communication Services"
+    skills: [Linux]
+    company: "The Church of Jesus Christ of Latter-day Saints — Information and Communication Services"
     location: Salt Lake City, UT
     dates: "May 2019 – Aug 2019"
     bullets:
@@ -112,6 +118,7 @@ experience:
 projects:
   - heading: "2025 – Present"
   - name: "Project Monarch"
+    skills: [Python, Django, GraphQL, PostgreSQL, Docker]
     subtitle: "Q1 2026 – Present | Terakeet"
     bullets:
       - "Merged 130 pull requests across the Django/GraphQL API and the Nuxt/Vue web app of an internal search analytics platform."
@@ -126,6 +133,7 @@ projects:
       - "Cut the per-request cost of a search data vendor in half and added multi-country support end to end"
 
   - name: "LLM API Integration"
+    skills: [Python, Docker]
     subtitle: "Q3 2026 | Terakeet"
     bullets:
       - "Added direct LLM API calls to an internal data collection platform for engines that were failing to scrape."
@@ -136,6 +144,7 @@ projects:
       - "Standardized usage, cost, and citation reporting across providers"
 
   - name: "SERP Vendor News & Status Monitor"
+    skills: [Python, Automation, FastAPI, Slack Development, Docker]
     subtitle: "Q4 2026 | Terakeet"
     bullets:
       - "Built a FastAPI service that collects release notes, changelogs, and incidents from search data vendors."
@@ -143,12 +152,14 @@ projects:
       - "Created a Slack app with a Home tab and slash command for current status and recent changes."
 
   - name: "GitHub Workflow Overhaul"
+    skills: [Python, Automation, Git]
     subtitle: "Q2 2026 – Q3 2026 | Terakeet"
     bullets:
       - "Ran API tests in parallel, cutting pytest time by about 30%."
       - "Added pull request coverage reports, AI code review with project-specific rules, and automated weekly branch resets."
 
   - name: "Cardoku"
+    skills: [Python, Automation, Cloudflare]
     subtitle: "May 2025 – Present | Personal"
     links:
       - label: Play it
@@ -162,6 +173,7 @@ projects:
       - "Sudoku-flavored solitaire for iPhone and web (Godot), with daily puzzles and a Cloudflare Workers/D1 backend"
 
   - name: "Playlist Roulette"
+    skills: [Swift]
     subtitle: "Nov 2026 – Present | Personal"
     links:
       - label: Website
@@ -175,6 +187,7 @@ projects:
       - "iPhone music party game (Swift, MusicKit) with local multiplayer and 165+ automated tests; in TestFlight beta"
 
   - name: "GHIN-sights (GHIN Alternate Handicap)"
+    skills: [Python, Data Pipelines]
     subtitle: "Q1 2025 – Present | Personal"
     links:
       - label: Chrome Web Store
@@ -190,6 +203,7 @@ projects:
       - "Published Chrome extension that turns GHIN golf data into alternative handicaps, streaks, and charts"
 
   - name: "Find My Golf Ball"
+    skills: [Cloudflare]
     subtitle: "Dec 2026 | Personal"
     links:
       - label: See the map
@@ -200,12 +214,14 @@ projects:
       - "Shows every find on a public map."
 
   - name: "Automated Trading Challenge"
+    skills: [Python, Automation]
     subtitle: "Dec 2026 – Present | Personal"
     bullets:
       - "Built a $100 trading experiment where Claude researches a daily pick and places orders through Robinhood's MCP server."
       - "Wrote a guard that limits every order by account, size, time of day, and order type, with a kill switch."
 
   - name: "Chess.com Dashboard"
+    skills: [Python]
     subtitle: "Dec 2026 | Personal"
     links:
       - label: Dashboard
@@ -214,6 +230,7 @@ projects:
       - "Built a Python script to pull my full game and puzzle history, displayed in an interactive D3.js dashboard."
 
   - name: "SkratchPad"
+    skills: [Swift]
     subtitle: "Nov 2026 – Present | Personal"
     links:
       - label: Website
@@ -222,16 +239,19 @@ projects:
       - "Built a free drawing app for kids in Swift/SwiftUI with custom colors, templates, word tracing, and parent controls; in TestFlight beta."
 
   - name: "Gyro Playground"
+    skills: [Swift]
     subtitle: "Nov 2026 – Present | Personal"
     bullets:
       - "Built an iPhone and iPad app that charts live motion sensor data, with recording and step counting experiments."
 
   - name: "Road Trip"
+    skills: [Swift]
     subtitle: "Personal"
     bullets:
       - "Built an iPhone app showing the next cities on a route as a freeway sign, using MapKit, Live Activities, and WidgetKit."
 
   - name: "Buttons"
+    skills: [Swift]
     subtitle: "Dec 2026 | Personal"
     bullets:
       - "Built a simple SwiftUI fidget app for kids with buttons, sliders, and toggles."
@@ -245,6 +265,7 @@ projects:
       - "Built browser versions of Rook, Hearts, Camel Up, Cardoku, and Super Tic-Tac-Toe; Rook and Hearts support online play with voice chat."
 
   - name: "Corporate B.S. Generator & API"
+    skills: [Cloudflare]
     subtitle: "Nov 2026 | Personal"
     links:
       - label: Try it
@@ -261,6 +282,7 @@ projects:
       - "Built a responsive, accessible website for a children's speech and educational services practice."
 
   - name: "MTG Cost Tracker"
+    skills: [Python, Automation]
     subtitle: "Aug 2025 – Present | Personal"
     links:
       - label: GitHub Repo
@@ -269,6 +291,7 @@ projects:
       - "Tracks daily Magic: The Gathering prices from TCGplayer and sends price charts through an interactive Telegram bot."
 
   - name: "tk-normalizer (PyPI)"
+    skills: [Python, Automation, Snowflake]
     subtitle: "Q3 2025 – Q4 2025 | Terakeet"
     links:
       - label: PyPI
@@ -277,6 +300,7 @@ projects:
       - "Co-maintained an open source Python package that normalizes URLs, and automated publishing to PyPI and Snowflake."
 
   - name: "AI Insights Project"
+    skills: [Data Pipelines, dbt, AWS, Snowflake, PostgreSQL]
     subtitle: "Q1 2025 – Q2 2026 | Terakeet"
     bullets:
       - "Primary engineer on a dbt project turning raw JSON from over 15 sources into 57 models for BI."
@@ -289,37 +313,42 @@ projects:
       - "Added AI topic generation and scoring, plus KPI models tracking processing time and missing data"
 
   - name: Cost Tracking Dashboard
+    skills: [dbt, Snowflake]
     subtitle: "Q1 2025 – Q2 2025 | Terakeet"
     bullets:
-      - Built 12 dbt models from 5 sources of Snowflake query history data into a format ready for visualization.
+      - Built 13 dbt models from 5 sources of Snowflake query history data into a format ready for visualization.
       - Planned and implemented a query tagging strategy across 4 tools to attribute Snowflake compute costs and AI consumption down to the client and query level.
       - Designed and built a Sigma dashboard to surface those insights for business stakeholders.
     one_pager:
-      - "Built query tagging, 12 dbt models, and a Sigma dashboard to attribute Snowflake and AI costs to clients"
+      - "Built query tagging, 13 dbt models, and a Sigma dashboard to attribute Snowflake and AI costs to clients"
 
   - name: URL Classifier via dbt & Snowflake AI
+    skills: [dbt, Snowflake]
     subtitle: "Q3 2025 | Terakeet"
     bullets:
       - Developed a dbt model using custom Snowflake AI functions to classify unique URLs sourced from upstream model outputs.
 
   - name: AWS Comprehend Pipeline
+    skills: [Python, Data Pipelines, dbt, AWS, Snowflake, Prefect, Docker]
     subtitle: "Q3 2025 – Q1 2026 | Terakeet"
     bullets:
       - Developed a pipeline using Prefect, Snowpark, and dbt to extract targeted sentiment analysis from AWS Comprehend.
 
   - name: TAM Project
+    skills: [Python, Data Pipelines, AWS, Snowflake, Prefect, Git, FastAPI, Docker]
     subtitle: "Q1 2024 – Q3 2024 | Terakeet"
     bullets:
-      - Developed a distributed pipeline using FastAPI and Prefect with Dask, AWS Elasticache, and Snowflake — targeting 150,000 requests processed per hour.
+      - Developed a distributed pipeline using FastAPI and Prefect with Dask, AWS ElastiCache, and Snowflake — processing 100,000 requests per hour.
       - Primary maintainer of 3 private GitHub repos, each with its own CI/CD strategy.
       - Built a robust test suite with mocked Snowflake, Prefect, AWS, and request objects.
       - Incorporated retry mechanisms on key API calls; collaborated regularly with Data Science team.
     one_pager_name: "TAM Pipeline"
     one_pager:
-      - "Built a distributed pipeline (FastAPI, Prefect, Dask, ElastiCache, Snowflake) to process 150,000 requests an hour"
+      - "Built a distributed pipeline (FastAPI, Prefect, Dask, ElastiCache, Snowflake) processing 100,000 requests an hour"
       - "Primary maintainer of 3 repos, each with its own CI/CD and a test suite mocking Snowflake, Prefect, and AWS"
 
   - name: Premier League Discord Bot
+    skills: [Python, Docker]
     subtitle: "Q2 2024 – Present | Personal"
     bullets:
       - Built a bot using the football-data, IMGBB, and Discord APIs to facilitate weekly game predictions.
@@ -334,19 +363,31 @@ projects:
       - Consolidated available tee times by querying APIs from multiple tee-time booking websites.
 
   - heading: "2023"
+  - name: Terakeet API
+    skills: [Python, AWS, Snowflake, Prefect, Docker, Git, FastAPI]
+    subtitle: "Q3 2023 – Q4 2023 | Terakeet"
+    bullets:
+      - "Primary developer of a FastAPI service that replaced separate AWS Lambda functions with one internal API."
+      - "Proxied requests to SerpApi, OpenAI, and Prefect, with API key authentication and request validation."
+      - "Cached responses in S3 and sent results to Snowflake through Snowpipe."
+      - "Containerized with Docker and deployed to AWS Fargate through GitHub Actions, with staging and production workflows."
+
   - name: GitHub Action Deployment Automation
+    skills: [Automation, Snowflake, Prefect, Git]
     subtitle: "Q3 2023 | Terakeet"
     bullets:
       - Created deployment pipelines for Prefect and Snowflake stored procedures inside GitHub Actions.
       - Built and tested conditional deploys based on branch and commit status; significantly reduced manual deployment time.
 
   - name: Keyword Research Pipeline Tool
+    skills: [Data Pipelines]
     subtitle: "Q3 2023 | Terakeet"
     bullets:
       - Built a system that takes user input, makes API calls to 6 different endpoints, conditionally transforms data, and displays final output.
       - Wrote documentation covering API costs, input types, and usage tips; implemented logging and error handling.
 
   - name: CTR Analysis to Revamp Internal Tooling
+    skills: [Snowflake, Google API Suite, Tableau]
     subtitle: "Q1 2023 | Terakeet"
     bullets:
       - Analyzed 30+ GSC properties and separated data into 3 CTR buckets for use in internal tooling.
@@ -354,13 +395,15 @@ projects:
       - Delivered interactive Tableau visualizations to upper management.
 
   - name: Seasonality Metrics Comparative Analysis
+    skills: [Snowflake, Google API Suite, Tableau]
     subtitle: "Q1 2023 | Terakeet"
     bullets:
-      - Compiled GSC, MOZ, SEMRush, and Google Trends data in Snowflake using their respective APIs.
+      - Compiled GSC, Moz, Semrush, and Google Trends data in Snowflake using their respective APIs.
       - Built a comprehensive Tableau dashboard outlining multiple methods of computing seasonality.
       - Presented recommendations and deployment plan to internal stakeholders.
 
   - name: Asset Graph Project
+    skills: [Data Pipelines, AWS, Snowflake, Prefect]
     subtitle: "Q1 2023 – Q4 2023 | Terakeet"
     bullets:
       - Built a data lake comprising 5 external API sources called via AWS Lambda.
@@ -371,18 +414,21 @@ projects:
 
   - heading: "2022"
   - name: app.getstat.com API Wrapper
+    skills: [Python, Data Pipelines, Google Cloud Platform]
     subtitle: "Q2 2022 | Terakeet"
     bullets:
       - Developed a custom API wrapper for a keyword tracking platform to facilitate monthly reports.
       - Built an ETL pipeline to clean and store data long-term in Google BigQuery.
 
-  - name: AppsScript Email Automation
+  - name: Apps Script Email Automation
+    skills: [Automation, Google Apps Script]
     subtitle: "Q1 2022 | Terakeet"
     bullets:
-      - Automated email notifications from Google Sheets based on cell criteria using AppsScript.
+      - Automated email notifications from Google Sheets based on cell criteria using Apps Script.
       - Notified project managers when tasks were ready via HTML emails with direct cell links.
 
   - name: Content Audit Automation
+    skills: [Automation]
     subtitle: "Jan 2022 – Present | Terakeet"
     bullets:
       - Scrapes published pages from a Sheet, compares the live site to recommended changes, and produces an implementation scorecard.
@@ -390,21 +436,24 @@ projects:
 
   - heading: "2021"
   - name: Python Course Instructor
+    skills: [Python]
     subtitle: "Q4 2021 – Q1 2023 | Terakeet"
     bullets:
       - Organized and taught weekly Python courses for team members, from fundamentals through advanced topics.
       - Prepared Colab notebooks with examples and assignments covering database connections, web scraping, and APIs.
 
   - name: Advent of Code Automation
+    skills: [Python, Automation]
     subtitle: "Dec 2021 | Personal"
     bullets:
       - Created a tool to automate web scraping, file creation, and project structure setup for Advent of Code.
       - Provided detailed documentation for replication; uses engaging challenges to drive continued Python learning.
 
   - name: Project Management System Integration
+    skills: [Automation, Google Apps Script]
     subtitle: "Dec 2021 | Terakeet"
     bullets:
-      - Integrated Asana with Google Sheets via AppsScript for real-time task creation and retrieval using the Asana API.
+      - Integrated Asana with Google Sheets via Apps Script for real-time task creation and retrieval using the Asana API.
       - Reduced confusion and provided a centralized source of truth for project managers.
 
   - name: FHS Golf Analysis & Visualization
@@ -417,12 +466,14 @@ projects:
       - Displayed data in a Google Data Studio visualization for easy interpretation by coaches and players.
 
   - name: Reporting Automation
+    skills: [Automation, Google API Suite]
     subtitle: "Sep 2021 | Terakeet"
     bullets:
       - Developed automated weekly and monthly reporting from GA and GSC data.
       - Files saved to Google Drive; email confirmations with performance comparisons sent to key stakeholders.
 
   - name: Projections Tool
+    skills: [Python, Google API Suite]
     subtitle: "Q3 2021 – Q4 2021 | Terakeet"
     bullets:
       - Created a quick way to do seasonal time series projections using GSC or GA data.
@@ -434,67 +485,83 @@ projects:
       - Developed a tool to analyze the first 4-5 PAA questions from a SERP result.
 
   - name: "ELO & Google Sheets"
+    skills: [Python, Google Apps Script, Google API Suite]
     subtitle: "Q2 2021 – Present | Personal"
     links:
       - label: GitHub Repo
         url: https://github.com/jaceiverson/Elo-Project
     bullets:
-      - Built an ELO rating system integrated with Google Sheets including custom App Scripts to maintain formatting.
+      - Built an ELO rating system integrated with Google Sheets including custom Apps Scripts to maintain formatting.
 
   - name: Google Doc Template Creation with Apps Script
+    skills: [Automation, Google Apps Script]
     subtitle: "Jun 2021 | Terakeet"
     bullets:
       - Created an interactive menu for document creation from Google Sheets data fields.
       - Saved over 4,000 hours monthly; reduced hiring need from 8 employees down to 2.
 
   - name: Chess.com API Project
+    skills: [Python]
     subtitle: "Jun 2021 | Personal"
-    bullets: []
+    bullets:
+      - "Built a Python class for the Chess.com API that pulls game results and shows head-to-head stats by opponent."
 
   - name: Deseret Sports Web Scraping Project
+    skills: [Python, Automation]
     subtitle: "May 2021 | Personal"
-    bullets: []
+    bullets:
+      - "Built a Python scraper for Deseret News high school sports that emails recent results and upcoming games."
 
   - name: Screaming Frog Crawl Comparison
+    skills: [Python]
     subtitle: "Q2 2021 | Terakeet"
     bullets:
       - Built a comparison tool providing a detailed diff between two Screaming Frog crawls.
       - Outputs added/removed URLs and each changed element per URL, plus a summary page.
 
   - name: pandas-compare (PyPI)
+    skills: [Python]
     subtitle: "Q2 2021 | Personal"
-    bullets: []
+    bullets:
+      - "Published pdcompare, a Python package that compares two pandas DataFrames and reports what was added, removed, or changed."
 
   - name: Google Trends Custom Extraction
+    skills: [Python]
     subtitle: "Q2 2021 | Terakeet"
     bullets:
       - Built a Colab notebook that extracts queries from a Sheet and outputs Google Trends data.
       - Displayed results in an interactive Google Data Studio dashboard grouped by query category.
 
   - name: GSC Projections
+    skills: [Python, Google API Suite]
     subtitle: "Q1 2021 | Terakeet"
     bullets:
       - Forecasted a two-year expected plan for organic site traffic using GSC data.
       - Built a reusable Colab process for anyone with time series CSV data to generate predictions.
 
   - name: GSC to GBQ Data Pipeline
+    skills: [Automation, Data Pipelines, Google Cloud Platform, Google API Suite]
     subtitle: "Q1 2021 | Terakeet"
     bullets:
       - Connected Google Search Console API to Google BigQuery and automated the full ETL process.
       - Built tests, logs, and automated morning email reports; added a fail-safe to auto-recover from errant API pulls.
 
   - name: slackbot
+    skills: [Python, Slack Development]
     subtitle: "Q1 2021 – Present | Terakeet"
-    bullets: []
+    bullets:
+      - "Built a Python Slack bot for the team with slash commands, polls, GIF replies, and automatic emoji reactions."
 
   - heading: "2020"
   - name: googlewrapper (PyPI)
+    skills: [Python, Google Cloud Platform, Google API Suite]
     subtitle: "Q4 2020 – Present | Personal"
     bullets:
-      - Developed and maintain a custom Python API wrapper for Google products.
-      - "Products: Google Analytics, Search Console, Sheets, Docs, BigQuery, Pagespeed, and Calendar."
+      - Develop and maintain a custom Python API wrapper for Google products.
+      - "Products: Google Analytics, Search Console, Sheets, Docs, BigQuery, PageSpeed, and Calendar."
 
   - name: Personal Portfolio Site
+    skills: [Python, Cloudflare]
     subtitle: "Jan 2020 – Present | Personal"
     links:
       - label: Website
@@ -517,8 +584,10 @@ projects:
       - Built using Laravel (PHP) and MySQL; utilized UML techniques for documentation and system architecture.
 
   - name: Custom Riot Games API & Flask App
+    skills: [Python]
     subtitle: "May 2019 | College Project"
-    bullets: []
+    bullets:
+      - "Built a Flask app and REST API that serves League of Legends champion data from MongoDB."
 
   - name: Management System Change
     subtitle: "Aug 2018 – Aug 2019 | The Insurance Center"
@@ -532,7 +601,7 @@ projects:
     subtitle: "Sep 2018 – Dec 2018 | BI Group"
     bullets:
       - Created a specialized Qualtrics survey for BI Group alumni to analyze career relationships and paths.
-      - Collaborated on analysis with master-level MHR and MMIS students.
+      - Collaborated on analysis with master's-level MHR and MMIS students.
       - Organized a presentation for the MIS department head to promote interdisciplinary student groups.
 
   - name: Claim Analysis
@@ -554,7 +623,7 @@ education:
     date: December 2019
     bullets:
       - Member of the exclusive Huntsman Scholar Program, providing international business experience.
-      - Member of BI Group and Association of Information Systems; Volunteer Ambassador of BlueCrew.
+      - Member of BI Group and Association for Information Systems; Volunteer Ambassador of BlueCrew.
       - "Dean's List: Spring 2017, Fall 2017, Spring 2018."
       - Recipient of the Dean's Scholarship (academic-based 2-year full-tuition scholarship).
     one_pager: []
@@ -563,7 +632,7 @@ leadership:
   - title: Huntsman Scholar Peer Mentor
     organization: Jon M. Huntsman School of Business, Utah State University
     location: Logan, UT
-    dates: "Aug 2018 – Present"
+    dates: "Aug 2018 – Dec 2019"
     bullets:
       - Mentored 5 fellow scholars through their college experience at Utah State.
       - Set and followed up on semester goals; assisted peers in finding academic and professional resources.
@@ -600,7 +669,7 @@ leadership:
 
 skills:
   - category: Advanced
-    items: "Python, Automation, Data Pipelines, dbt, AWS (S3 / Lambda / API Gateway / ECS), Snowflake, Prefect, Docker, Google Cloud Platform, Google App Script, Google API Suite, Excel, PowerBI, Tableau, Git / GitHub / GitHub Actions / Pre-Commit, Slack Development, Django, GraphQL, PostgreSQL, FastAPI"
+    items: "Python, Automation, Data Pipelines, dbt, AWS (S3 / Lambda / API Gateway / ECS), Snowflake, Prefect, Docker, Google Cloud Platform, Google Apps Script, Google API Suite, Excel, Power BI, Tableau, Git / GitHub / GitHub Actions / Pre-Commit, Slack Development, Django, GraphQL, PostgreSQL, FastAPI"
   - category: Basic
     items: "Linux, C++, Swift, Cloudflare"
 

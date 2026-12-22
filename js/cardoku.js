@@ -1798,7 +1798,7 @@
     const record = finishedRecord();
     if (!record) return;
     // The image carries the score, start, board, and achievements
-    openShare('Share game', gameShareImage(record), `cardoku-${fmt(record.score)}.png`, 'Check the game of Cardoku I just played.');
+    openShare('Share game', gameShareImage(record), `cardoku-${fmt(record.score)}.png`, 'Check out the game of Cardoku I just played.');
   }
 
   // Report card image and message for the achievement picked in the share dialog (if any)
