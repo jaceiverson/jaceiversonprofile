@@ -2,18 +2,26 @@
 """
 generate_resume.py
 ==================
-Reads resume.yaml and writes resume.html.
+Reads resume.yaml and writes:
+  - resume.html                    everything
+  - docs/jace-iverson-resume.pdf   the one-pager behind the download button
 
 Usage:
-    python generate_resume.py
+    pip install pyyaml
+    python generate_resume.py            # both (the PDF is printed with Google Chrome)
+    python generate_resume.py --no-pdf   # just resume.html
 
-Optional — also export a PDF (requires weasyprint):
-    pip install weasyprint
-    python generate_resume.py --pdf
+What goes on the one-pager: any experience, project or education entry with a
+`one_pager:` list in resume.yaml, using those (shorter) bullets. Skills come from
+`one_pager_skills`. If a line wraps or it runs past one page, the old PDF is kept and this exits with an error.
 """
 
 import argparse
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 try:
@@ -210,7 +218,8 @@ def render_html(data: dict) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/style.css?v=6">
+  <script src="js/theme.js"></script>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
   <script>
@@ -226,27 +235,28 @@ def render_html(data: dict) -> str:
   <nav class="navbar">
     <div class="container">
       <div class="navbar-inner">
-        <a href="index.html" class="navbar-brand">{name}</a>
+        <a href="/" class="navbar-brand">{name}</a>
         <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
           <span></span><span></span><span></span>
         </button>
         <ul class="navbar-nav" id="navMenu">
-          <li><a href="index.html" class="navbar-link">Home</a></li>
-          <li><a href="projects.html" class="navbar-link">Projects</a></li>
+          <li><a href="/" class="navbar-link">Home</a></li>
+          <li><a href="projects" class="navbar-link">Projects</a></li>
           <li><a href="games/" class="navbar-link">Games</a></li>
-          <li><a href="resume.html" class="navbar-link active">Resume</a></li>
-          <li><a href="links.html" class="navbar-link">Links</a></li>
+          <li><a href="resume" class="navbar-link active">Resume</a></li>
+          <li><a href="links" class="navbar-link">Links</a></li>
           <li><a href="mailto:{esc(data.get('contact', {}).get('email', ''))}" class="navbar-link navbar-cta">Email Me</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Page Header -->
+  <!-- Page header photo: inline background-image so url() is resolved from this HTML file (not css/style.css). -->
   <div class="page-header">
+    <div class="page-header-media" style="background-image: url('img/snowbasin-images/incoming-storm.jpeg');" role="presentation" aria-hidden="true"></div>
     <div class="container">
       <h1>Resume</h1>
-      <p>Experience, education, and skills — all in one place.</p>
+      <p>My experience in long form instead of kept to a single page; although you can download the 1 pager too.</p>
     </div>
   </div>
 
@@ -257,8 +267,8 @@ def render_html(data: dict) -> str:
 
         <!-- Download bar -->
         <div class="resume-download-bar">
-          <p>Prefer a PDF? Download a copy of my resume below.</p>
-          <a href="./docs/jan-2026.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <p>Short on time? Download the one-page version.</p>
+          <a href="docs/jace-iverson-resume.pdf" download class="btn btn-primary btn-sm">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
@@ -404,6 +414,119 @@ def render_html(data: dict) -> str:
 """
 
 
+# ── one-pager PDF ────────────────────────────────────────────────────────────
+
+CHROME = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "google-chrome", "chromium", "chrome",
+]
+
+ONE_PAGER_CSS = """
+@page { size: Letter; margin: 0.45in 0.6in; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 7.3in; font: 9.4pt/1.27 "Helvetica Neue", Arial, sans-serif; color: #000; }
+h1 { margin: 0; padding-bottom: 2pt; border-bottom: 1pt solid #000; text-align: center;
+     font-size: 18pt; font-weight: 400; line-height: 1.2; color: #2f5496; }
+.contact { margin: 3pt 0 0; text-align: center; }
+a { color: #15c; }
+h2 { margin: 6pt 0 1pt; font-size: 10.5pt; line-height: 1.25; color: #2f5496; text-transform: uppercase; }
+.row { display: flex; justify-content: space-between; gap: 12pt; }
+.row > :last-child { white-space: nowrap; }
+.t { margin-top: 2.5pt; }
+.t > :first-child { font-weight: 700; }
+.t > :last-child, .prev { font-style: italic; }
+ul { margin: 0; padding-left: 20pt; }
+p { margin: 0; }
+"""
+
+
+# Marks every line of text that wraps, so write_one_pager can refuse to save it.
+WRAP_CHECK = """<script>
+document.querySelectorAll('li, p, .row > span').forEach(e => {
+  const r = document.createRange(); r.selectNodeContents(e);
+  const tops = [...r.getClientRects()].map(b => b.top);
+  if (Math.max(...tops) - Math.min(...tops) > 6) e.setAttribute('data-wrapped', '');
+});
+</script>"""
+
+
+def build_one_pager(data: dict) -> str:
+    c = data.get("contact", {})
+
+    def row(left, right, cls=""):
+        return f'<div class="row {cls}"><span>{left}</span><span>{esc(right)}</span></div>'
+
+    def ul(items):
+        return "<ul>" + "".join(f"<li>{esc(b)}</li>" for b in items) + "</ul>"
+
+    def picked(section):
+        return [e for e in data.get(section, []) if "one_pager" in e]
+
+    def project(p):
+        # subtitle is "dates | Terakeet" or "dates | Personal"
+        dates = p.get("subtitle", "").split("|")[0].strip()
+        name = esc(p.get("one_pager_name", p["name"]))
+        if p.get("links"):
+            name = f'<a href="{esc(p["links"][0]["url"])}">{name}</a>'
+        return row(name, dates, "t") + ul(p["one_pager"])
+
+    contact = " | ".join(
+        f'<a href="{esc(url)}">{esc(text)}</a>' for url, text in (
+            (f"mailto:{c['email']}", c["email"]), (c["website_url"], c["website"]),
+            (c["linkedin_url"], c["linkedin"]), (c["github_url"], c["github"]))
+    )
+    jobs = "".join(
+        row(esc(e["title"]), e.get("dates", ""), "t")
+        + row(esc(e.get("company", "")), e.get("location", ""))
+        + (row(esc(e["one_pager_previous"]["roles"]), e["one_pager_previous"]["dates"], "prev")
+           if e.get("one_pager_previous") else "")
+        + ul(e["one_pager"]) for e in picked("experience"))
+    projects = picked("projects")
+    personal = [p for p in projects if p.get("subtitle", "").endswith("Personal")]
+    work = [p for p in projects if p not in personal]
+    edu = "".join(
+        row(esc(e["degree"]), e.get("date", ""), "t") + row(esc(e["school"]), e.get("location", ""))
+        + (ul(e["one_pager"]) if e["one_pager"] else "") for e in picked("education"))
+    skills = "".join(f"<p><b>{esc(s['label'])}:</b> {esc(s['items'])}</p>" for s in data.get("one_pager_skills", []))
+
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>{esc(data["name"])} - Resume</title>
+<style>{ONE_PAGER_CSS}</style></head><body>
+<h1>{esc(data["name"])}</h1>
+<p class="contact">{contact}</p>
+<h2>Technical Skills</h2>{skills}
+<h2>Professional Experience</h2>{jobs}
+<h2>Terakeet Projects</h2>{"".join(map(project, work))}
+<h2>Personal Projects</h2>{"".join(map(project, personal))}
+<h2>Education</h2>{edu}
+{WRAP_CHECK}</body></html>"""
+
+
+def write_one_pager(data: dict, pdf_path: Path) -> None:
+    chrome = next((found for found in map(shutil.which, CHROME) if found), None)
+    if not chrome:
+        sys.exit("Google Chrome not found, so the PDF wasn't updated. Use --no-pdf to skip it.")
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = Path(tmp) / "one-pager.html", Path(tmp) / "one-pager.pdf"
+        src.write_text(build_one_pager(data), encoding="utf-8")
+
+        def run_chrome(*flags):
+            return subprocess.run(
+                [chrome, "--headless", "--disable-gpu", f"--user-data-dir={tmp}/profile", *flags, src.as_uri()],
+                check=True, capture_output=True, timeout=60).stdout.decode("utf-8")
+
+        wrapped = re.findall(r'<\w+ data-wrapped="">(.*?)</(?:li|p|span)>', run_chrome("--dump-dom"))
+        if wrapped:
+            sys.exit("These one-pager lines wrap, so the PDF wasn't updated. Shorten them:\n  - " + "\n  - ".join(wrapped))
+        run_chrome("--no-pdf-header-footer", f"--print-to-pdf={out}")
+        pages = len(re.findall(rb"/Type\s*/Page\b", out.read_bytes()))
+        if pages != 1:
+            sys.exit(f"One-pager is {pages} pages, so the PDF wasn't updated. Trim some one_pager bullets.")
+        pdf_path.parent.mkdir(exist_ok=True)
+        shutil.copyfile(out, pdf_path)
+    print(f"✓ PDF written: {pdf_path}")
+
+
 # ── main ─────────────────────────────────────────────────────────────────────
 
 # Paths are anchored to the script's location so the script works correctly
@@ -422,8 +545,8 @@ def main():
         help="Output HTML file path (default: project root resume.html)"
     )
     parser.add_argument(
-        "--pdf", action="store_true",
-        help="Also generate a PDF via weasyprint (pip install weasyprint)"
+        "--no-pdf", action="store_true",
+        help="Only write resume.html; leave the one-pager PDF alone"
     )
     args = parser.parse_args()
 
@@ -443,16 +566,8 @@ def main():
 
     print(f"✓ Written: {out_path}")
 
-    if args.pdf:
-        pdf_path = out_path.with_suffix(".pdf")
-        try:
-            from weasyprint import HTML as WP_HTML
-            WP_HTML(filename=str(out_path)).write_pdf(str(pdf_path))
-            print(f"✓ PDF written: {pdf_path}")
-        except ImportError:
-            print("  weasyprint not installed — skipping PDF. Run: pip install weasyprint")
-        except Exception as e:
-            print(f"  PDF generation failed: {e}")
+    if not args.no_pdf:
+        write_one_pager(data, _PROJECT_DIR / "docs" / "jace-iverson-resume.pdf")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,12 @@
 # ============================================================
 #  Resume data source — edit this file, then run:
 #    python3 workflows/generate_resume.py
-#  to regenerate resume.html.
+#  to regenerate resume.html and the one-page PDF.
+#  Entries with a one_pager: list also go on the PDF, using those bullets.
 # ============================================================
 
 name: Jace Iverson
-title: Data Engineer
+title: Senior Data Engineer
 
 contact:
   email: iverson.jace@gmail.com
@@ -27,6 +28,19 @@ experience:
     company: Terakeet
     location: Syracuse, NY (Remote)
     dates: "Apr 2025 – Present"
+    bullets:
+      - Build and ship features across the Django/GraphQL API and Nuxt/Vue web app of an internal search analytics platform.
+      - Built dbt, Prefect, and AWS pipelines that turn raw AI chatbot responses into client-facing insights.
+      - Set up CI/CD for AWS Fargate, Prefect, Snowflake, and PyPI, along with test coverage reports and AI code review.
+      - Train and mentor engineers and analysts on Python and project development.
+    one_pager_previous:
+      roles: "Previous roles: Data Engineer | Senior BI Analyst | SEO Analyst"
+      dates: "Sep 2020 – Apr 2025"
+    one_pager:
+      - "Built CI/CD with GitHub Actions for AWS Fargate, Prefect, Snowflake UDFs and stored procedures, and PyPI packages"
+      - "Cut API test time about 30% with parallel runs, and added coverage reports and AI code review to pull requests"
+      - "Automated document creation with Google Apps Script, saving over 4,000 hours monthly"
+      - "Train and mentor engineers and analysts on Python and project development"
 
   - title: Data Engineer
     company: Terakeet
@@ -66,6 +80,8 @@ experience:
       - Created interactive dashboards to visualize supply chain data and KPIs; managed Tableau Online Site.
       - Saved $100,000/year through contract analysis with a new carrier.
       - Predicted total delivery costs monthly and coordinated with accounting to validate results.
+    one_pager:
+      - "Automated 50+ hours of monthly work using Python, MSSQL, Google Sheets, and Tableau"
 
   - title: Junior Data Analyst
     company: Mechanical and Aerospace Engineering Department, Utah State University
@@ -95,52 +111,222 @@ experience:
 
 projects:
   - heading: "2025 – Present"
+  - name: "Project Monarch"
+    subtitle: "Q1 2026 – Present | Terakeet"
+    bullets:
+      - "Merged 130 pull requests across the Django/GraphQL API and the Nuxt/Vue web app of an internal search analytics platform."
+      - "Architected 15 new models for a major feature, then replaced 6 legacy models with a single asset model with full change history."
+      - "Added country support to search reporting end to end, from vendor requests to storage, API, and UI."
+      - "Moved URL classification onto a durable Postgres-backed queue with retries and automatic reconciliation."
+      - "Built a CSV upload that lets the sales team supply a report day, with validation and a before/after review."
+      - "Cut the per-request cost of a search data vendor in half by changing the default queue."
+    one_pager:
+      - "Build data models, APIs, and UI for an internal search analytics platform (Django, GraphQL, PostgreSQL, Vue)"
+      - "Moved URL classification onto a durable Postgres-backed queue with retries and automatic reconciliation"
+      - "Cut the per-request cost of a search data vendor in half and added multi-country support end to end"
+
+  - name: "LLM API Integration"
+    subtitle: "Q3 2026 | Terakeet"
+    bullets:
+      - "Added direct LLM API calls to an internal data collection platform for engines that were failing to scrape."
+      - "Enabled Claude, Gemini, Grok, and Perplexity as engines, controlled by feature switches."
+      - "Standardized usage, cost, and citation reporting across providers."
+    one_pager:
+      - "Replaced failing scrapers with direct Claude, Gemini, Grok, and Perplexity APIs"
+      - "Standardized usage, cost, and citation reporting across providers"
+
+  - name: "SERP Vendor News & Status Monitor"
+    subtitle: "Q4 2026 | Terakeet"
+    bullets:
+      - "Built a FastAPI service that collects release notes, changelogs, and incidents from search data vendors."
+      - "Checks live vendor status every 2 minutes and posts threaded incident alerts to Slack."
+      - "Created a Slack app with a Home tab and slash command for current status and recent changes."
+
+  - name: "GitHub Workflow Overhaul"
+    subtitle: "Q2 2026 – Q3 2026 | Terakeet"
+    bullets:
+      - "Ran API tests in parallel, cutting pytest time by about 30%."
+      - "Added pull request coverage reports, AI code review with project-specific rules, and automated weekly branch resets."
+
+  - name: "Cardoku"
+    subtitle: "May 2025 – Present | Personal"
+    links:
+      - label: Play it
+        url: https://cardoku.com
+    bullets:
+      - "Designed a sudoku-flavored solitaire game, starting in Python and rebuilding it in Godot for iPhone, iPad, and web."
+      - "Built daily puzzles, leaderboards, 81 achievements, an interactive tutorial, and in-app purchases."
+      - "Runs on a Cloudflare backend (Workers, D1, R2), including anonymous play stats with validation and rate limiting."
+      - "Scripted web, landing page, and TestFlight deploys into one command."
+    one_pager:
+      - "Sudoku-flavored solitaire for iPhone and web (Godot), with daily puzzles and a Cloudflare Workers/D1 backend"
+
+  - name: "Playlist Roulette"
+    subtitle: "Nov 2026 – Present | Personal"
+    links:
+      - label: Website
+        url: https://playlistroulette.app
+    bullets:
+      - "Built an iPhone party game in Swift/SwiftUI where friends guess whose song is playing."
+      - "Used MusicKit for playback and Multipeer Connectivity for local multiplayer without a game server."
+      - "Wrote fuzzy matching for song, artist, and album guesses, plus solo play against computer players."
+      - "Backed by 165+ automated tests; currently in TestFlight beta."
+    one_pager:
+      - "iPhone music party game (Swift, MusicKit) with local multiplayer and 165+ automated tests; in TestFlight beta"
+
+  - name: "GHIN-sights (GHIN Alternate Handicap)"
+    subtitle: "Q1 2025 – Present | Personal"
+    links:
+      - label: Chrome Web Store
+        url: https://chromewebstore.google.com/detail/ghin-sights/kgcacidkdecamdnhlbmioadbogdajhon
+      - label: GitHub Repo
+        url: https://github.com/jaceiverson/ghin_golf
+    bullets:
+      - "Built a pipeline to calculate alternative golf handicap values using internal GHIN APIs."
+      - "Turned it into GHIN-sights, a Chrome extension published in the Chrome Web Store."
+      - "Added scoring streaks, a consistency score, and charts, all processed locally in the browser."
+    one_pager_name: "GHIN-sights"
+    one_pager:
+      - "Published Chrome extension that turns GHIN golf data into alternative handicaps, streaks, and charts"
+
+  - name: "Find My Golf Ball"
+    subtitle: "Dec 2026 | Personal"
+    links:
+      - label: See the map
+        url: https://jaceiverson.com/golf/found-a-ball/
+    bullets:
+      - "Put QR codes on my golf balls that send me a Telegram message when scanned, then ask the finder where it was."
+      - "Built the API on a Cloudflare Worker with a D1 database, golf course search, rate limiting, and spam protection."
+      - "Shows every find on a public map."
+
+  - name: "Automated Trading Challenge"
+    subtitle: "Dec 2026 – Present | Personal"
+    bullets:
+      - "Built a $100 trading experiment where Claude researches a daily pick and places orders through Robinhood's MCP server."
+      - "Wrote a guard that limits every order by account, size, time of day, and order type, with a kill switch."
+
+  - name: "Chess.com Dashboard"
+    subtitle: "Dec 2026 | Personal"
+    links:
+      - label: Dashboard
+        url: https://jaceiverson.com/chessdata/dashboard/
+    bullets:
+      - "Built a Python script to pull my full game and puzzle history, displayed in an interactive D3.js dashboard."
+
+  - name: "SkratchPad"
+    subtitle: "Nov 2026 – Present | Personal"
+    links:
+      - label: Website
+        url: https://skratchpad.art
+    bullets:
+      - "Built a free drawing app for kids in Swift/SwiftUI with custom colors, templates, word tracing, and parent controls; in TestFlight beta."
+
+  - name: "Gyro Playground"
+    subtitle: "Nov 2026 – Present | Personal"
+    bullets:
+      - "Built an iPhone and iPad app that charts live motion sensor data, with recording and step counting experiments."
+
+  - name: "Road Trip"
+    subtitle: "Personal"
+    bullets:
+      - "Built an iPhone app showing the next cities on a route as a freeway sign, using MapKit, Live Activities, and WidgetKit."
+
+  - name: "Buttons"
+    subtitle: "Dec 2026 | Personal"
+    bullets:
+      - "Built a simple SwiftUI fidget app for kids with buttons, sliders, and toggles."
+
+  - name: "Online Family Games"
+    subtitle: "Oct 2026 – Present | Personal"
+    links:
+      - label: Play
+        url: https://jaceiverson.com/games/
+    bullets:
+      - "Built browser versions of Rook, Hearts, Camel Up, Cardoku, and Super Tic-Tac-Toe; Rook and Hearts support online play with voice chat."
+
+  - name: "Corporate B.S. Generator & API"
+    subtitle: "Nov 2026 | Personal"
+    links:
+      - label: Try it
+        url: https://jaceiverson.com/bs
+    bullets:
+      - "Built a corporate buzzword phrase generator with a web page and a public API on Cloudflare Workers."
+
+  - name: "Lion Street Learning Website"
+    subtitle: "Mar 2026 | Personal"
+    links:
+      - label: Website
+        url: https://lionstreetlearning.com
+    bullets:
+      - "Built a responsive, accessible website for a children's speech and educational services practice."
+
+  - name: "MTG Cost Tracker"
+    subtitle: "Aug 2025 – Present | Personal"
+    links:
+      - label: GitHub Repo
+        url: https://github.com/jaceiverson/mtg_cost_tracker
+    bullets:
+      - "Tracks daily Magic: The Gathering prices from TCGplayer and sends price charts through an interactive Telegram bot."
+
+  - name: "tk-normalizer (PyPI)"
+    subtitle: "Q3 2025 – Q4 2025 | Terakeet"
+    links:
+      - label: PyPI
+        url: https://pypi.org/project/tk-normalizer/
+    bullets:
+      - "Co-maintained an open source Python package that normalizes URLs, and automated publishing to PyPI and Snowflake."
+
+  - name: "AI Insights Project"
+    subtitle: "Q1 2025 – Q2 2026 | Terakeet"
+    bullets:
+      - "Primary engineer on a dbt project turning raw JSON from over 15 sources into 57 models for BI."
+      - "Incorporated Snowflake AI functions, AWS Comprehend integration, and recursive CTEs for parsing nested JSON with changing schema."
+      - "Added topic generation and scoring, plus KPI models tracking processing time and missing data."
+      - "Coordinated dependencies outside of Snowflake, including a Postgres database synced via PeerDB and external AWS Lambda proxies."
+    one_pager:
+      - "Primary engineer on a dbt pipeline turning raw JSON from over 15 sources into 57 models"
+      - "Used Snowflake AI functions and AWS Comprehend for classification, entity extraction, and sentiment"
+      - "Added AI topic generation and scoring, plus KPI models tracking processing time and missing data"
+
   - name: Cost Tracking Dashboard
     subtitle: "Q1 2025 – Q2 2025 | Terakeet"
     bullets:
       - Built 12 dbt models from 5 sources of Snowflake query history data into a format ready for visualization.
       - Planned and implemented a query tagging strategy across 4 tools to attribute Snowflake compute costs and AI consumption down to the client and query level.
       - Designed and built a Sigma dashboard to surface those insights for business stakeholders.
-
-  - name: AI Insights Project
-    subtitle: "Terakeet"
-    bullets:
-      - Primary engineer on a dbt project comprising 26 models across 14 unique sources.
-      - Incorporated 3 Snowflake AI functions, AWS Comprehend integration, and recursive CTEs for parsing nested JSON with changing schema.
-      - Coordinated dependencies outside of Snowflake, including a Postgres database synced via PeerDB and external AWS Lambda proxies.
+    one_pager:
+      - "Built query tagging, 12 dbt models, and a Sigma dashboard to attribute Snowflake and AI costs to clients"
 
   - name: URL Classifier via dbt & Snowflake AI
-    subtitle: "Terakeet"
+    subtitle: "Q3 2025 | Terakeet"
     bullets:
       - Developed a dbt model using custom Snowflake AI functions to classify unique URLs sourced from upstream model outputs.
 
   - name: AWS Comprehend Pipeline
-    subtitle: "Terakeet"
+    subtitle: "Q3 2025 – Q1 2026 | Terakeet"
     bullets:
       - Developed a pipeline using Prefect, Snowpark, and dbt to extract targeted sentiment analysis from AWS Comprehend.
 
   - name: TAM Project
-    subtitle: "Q1 2024 – Present | Terakeet"
+    subtitle: "Q1 2024 – Q3 2024 | Terakeet"
     bullets:
       - Developed a distributed pipeline using FastAPI and Prefect with Dask, AWS Elasticache, and Snowflake — targeting 150,000 requests processed per hour.
       - Primary maintainer of 3 private GitHub repos, each with its own CI/CD strategy.
       - Built a robust test suite with mocked Snowflake, Prefect, AWS, and request objects.
       - Incorporated retry mechanisms on key API calls; collaborated regularly with Data Science team.
+    one_pager_name: "TAM Pipeline"
+    one_pager:
+      - "Built a distributed pipeline (FastAPI, Prefect, Dask, ElastiCache, Snowflake) to process 150,000 requests an hour"
+      - "Primary maintainer of 3 repos, each with its own CI/CD and a test suite mocking Snowflake, Prefect, and AWS"
 
   - name: Premier League Discord Bot
-    subtitle: "Aug 2024 – Present | Personal"
+    subtitle: "Q2 2024 – Present | Personal"
     bullets:
-      - Built a bot using Fotmob, IMGBB, Discord, and AWS APIs to facilitate weekly game predictions.
+      - Built a bot using the football-data, IMGBB, and Discord APIs to facilitate weekly game predictions.
       - Used reaction events to track weekly predictions and season-long statistics via JSON data structures.
-
-  - name: GHIN Alternate Handicap Calculator
-    subtitle: "Personal"
-    links:
-      - label: GitHub Repo
-        url: https://github.com/jaceiverson/ghin_golf
-    bullets:
-      - Built a pipeline to calculate alternative golf handicap values using internal GHIN APIs.
-      - Increased insight into playing ability through alternative calculations and visualizations.
+      - Migrated from Fotmob to the football-data API in Dec 2026.
+    one_pager:
+      - "Discord bot for weekly Premier League predictions and season standings (Python, Discord and football-data APIs)"
 
   - name: Tee Time Selector
     subtitle: "Personal"
@@ -175,10 +361,13 @@ projects:
       - Presented recommendations and deployment plan to internal stakeholders.
 
   - name: Asset Graph Project
-    subtitle: "Q1 2023 – Present | Terakeet"
+    subtitle: "Q1 2023 – Q4 2023 | Terakeet"
     bullets:
       - Built a data lake comprising 5 external API sources called via AWS Lambda.
       - Automated ingestion into Snowflake using UDFs and stored procedures (ELT); scheduled via Prefect.
+    one_pager:
+      - "Built a data lake from 5 external APIs using AWS Lambda and S3"
+      - "Automated loading into Snowflake with UDFs and stored procedures (ELT), scheduled with Prefect"
 
   - heading: "2022"
   - name: app.getstat.com API Wrapper
@@ -201,7 +390,7 @@ projects:
 
   - heading: "2021"
   - name: Python Course Instructor
-    subtitle: "Oct 2021 – Present | Terakeet"
+    subtitle: "Q4 2021 – Q1 2023 | Terakeet"
     bullets:
       - Organized and taught weekly Python courses for team members, from fundamentals through advanced topics.
       - Prepared Colab notebooks with examples and assignments covering database connections, web scraping, and APIs.
@@ -307,9 +496,18 @@ projects:
 
   - name: Personal Portfolio Site
     subtitle: "Jan 2020 – Present | Personal"
+    links:
+      - label: Website
+        url: https://jaceiverson.com
     bullets:
       - Designed and built a personal portfolio site with plain HTML, CSS, and vanilla JS.
       - Hosted on GitHub Pages with a custom domain via CNAME.
+      - Built three APIs on Cloudflare Workers for the site, covering found golf balls, app beta requests, and a phrase generator.
+      - Wrote a Python generator that builds the resume page and one-page PDF from a single YAML file.
+    one_pager_name: "jaceiverson.com"
+    one_pager:
+      - "Personal site with online games, a chess dashboard, and a Python generator that builds this resume from YAML"
+      - "Runs three serverless APIs on Cloudflare Workers, with D1 storage, rate limiting, and Telegram alerts"
 
   - heading: "2019"
   - name: FBAC Online Order Processing System
@@ -359,6 +557,7 @@ education:
       - Member of BI Group and Association of Information Systems; Volunteer Ambassador of BlueCrew.
       - "Dean's List: Spring 2017, Fall 2017, Spring 2018."
       - Recipient of the Dean's Scholarship (academic-based 2-year full-tuition scholarship).
+    one_pager: []
 
 leadership:
   - title: Huntsman Scholar Peer Mentor
@@ -401,6 +600,12 @@ leadership:
 
 skills:
   - category: Advanced
-    items: "Python, Automation, Data Pipelines, dbt, AWS (S3 / Lambda / API Gateway / ECS), Snowflake, Prefect, Docker, Google Cloud Platform, Google App Script, Google API Suite, Excel, PowerBI, Tableau, Git / GitHub / GitHub Actions / Pre-Commit, Slack Development"
+    items: "Python, Automation, Data Pipelines, dbt, AWS (S3 / Lambda / API Gateway / ECS), Snowflake, Prefect, Docker, Google Cloud Platform, Google App Script, Google API Suite, Excel, PowerBI, Tableau, Git / GitHub / GitHub Actions / Pre-Commit, Slack Development, Django, GraphQL, PostgreSQL, FastAPI"
   - category: Basic
-    items: "Linux, C++"
+    items: "Linux, C++, Swift, Cloudflare"
+
+one_pager_skills:
+  - label: Data
+    items: "Python, SQL, dbt, Snowflake, Prefect, PostgreSQL, AWS (S3, Lambda, ECS), GCP, Tableau"
+  - label: Software
+    items: "Django, GraphQL, FastAPI, Docker, Git/GitHub Actions, Cloudflare Workers, Swift"

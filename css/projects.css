@@ -233,11 +233,7 @@ html.theme-dark .icon-dark {
   background: linear-gradient(135deg, #10343d 0%, #13574a 60%, #139a43 130%);
 }
 
-.proj-cover[data-cat="site"] {
-  background: linear-gradient(135deg, #3d3520 0%, #8a7330 60%, #c4a84a 120%);
-}
-
-.proj-cover[data-cat="tools"] {
+.proj-cover[data-cat="curiosity"] {
   background: linear-gradient(135deg, #22272f 0%, #3a4150 60%, #555c6d 120%);
 }
 

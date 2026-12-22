@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resume — Jace Iverson</title>
-  <meta name="description" content="Resume of Jace Iverson — Data Engineer.">
+  <meta name="description" content="Resume of Jace Iverson — Senior Data Engineer.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +58,8 @@
 
         <!-- Download bar -->
         <div class="resume-download-bar">
-          <p>Prefer a PDF? Download a copy of my resume below.</p>
-          <a href="docs/jan-2026.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <p>Short on time? Download the one-page version.</p>
+          <a href="docs/jace-iverson-resume.pdf" download class="btn btn-primary btn-sm">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
@@ -75,7 +75,7 @@
           <!-- Header -->
           <div class="resume-header">
             <h1>Jace Iverson</h1>
-            <div class="title-line">Data Engineer</div>
+            <div class="title-line">Senior Data Engineer</div>
             <div class="resume-contact">
               <a href="mailto:iverson.jace@gmail.com">iverson.jace@gmail.com</a>
               <a href="https://jaceiverson.com" target="_blank" rel="noopener">jaceiverson.com</a>
@@ -103,7 +103,12 @@
         </div>
         <div class="resume-entry-sub">Terakeet — Syracuse, NY (Remote)</div>
 
-
+      <ul>
+        <li>Build and ship features across the Django/GraphQL API and Nuxt/Vue web app of an internal search analytics platform.</li>
+        <li>Built dbt, Prefect, and AWS pipelines that turn raw AI chatbot responses into client-facing insights.</li>
+        <li>Set up CI/CD for AWS Fargate, Prefect, Snowflake, and PyPI, along with test coverage reports and AI code review.</li>
+        <li>Train and mentor engineers and analysts on Python and project development.</li>
+      </ul>
       </div>
 
       <div class="resume-entry">
@@ -213,11 +218,11 @@
       <div class="resume-skills">
         <div class="resume-skill-category">
           <div class="resume-skill-category-label">Advanced</div>
-          <div class="resume-skill-pills"><span class="resume-skill-pill">Python</span><span class="resume-skill-pill">Automation</span><span class="resume-skill-pill">Data Pipelines</span><span class="resume-skill-pill">dbt</span><span class="resume-skill-pill">AWS (S3 / Lambda / API Gateway / ECS)</span><span class="resume-skill-pill">Snowflake</span><span class="resume-skill-pill">Prefect</span><span class="resume-skill-pill">Docker</span><span class="resume-skill-pill">Google Cloud Platform</span><span class="resume-skill-pill">Google App Script</span><span class="resume-skill-pill">Google API Suite</span><span class="resume-skill-pill">Excel</span><span class="resume-skill-pill">PowerBI</span><span class="resume-skill-pill">Tableau</span><span class="resume-skill-pill">Git / GitHub / GitHub Actions / Pre-Commit</span><span class="resume-skill-pill">Slack Development</span></div>
+          <div class="resume-skill-pills"><span class="resume-skill-pill">Python</span><span class="resume-skill-pill">Automation</span><span class="resume-skill-pill">Data Pipelines</span><span class="resume-skill-pill">dbt</span><span class="resume-skill-pill">AWS (S3 / Lambda / API Gateway / ECS)</span><span class="resume-skill-pill">Snowflake</span><span class="resume-skill-pill">Prefect</span><span class="resume-skill-pill">Docker</span><span class="resume-skill-pill">Google Cloud Platform</span><span class="resume-skill-pill">Google App Script</span><span class="resume-skill-pill">Google API Suite</span><span class="resume-skill-pill">Excel</span><span class="resume-skill-pill">PowerBI</span><span class="resume-skill-pill">Tableau</span><span class="resume-skill-pill">Git / GitHub / GitHub Actions / Pre-Commit</span><span class="resume-skill-pill">Slack Development</span><span class="resume-skill-pill">Django</span><span class="resume-skill-pill">GraphQL</span><span class="resume-skill-pill">PostgreSQL</span><span class="resume-skill-pill">FastAPI</span></div>
         </div>
         <div class="resume-skill-category">
           <div class="resume-skill-category-label">Basic</div>
-          <div class="resume-skill-pills"><span class="resume-skill-pill">Linux</span><span class="resume-skill-pill">C++</span></div>
+          <div class="resume-skill-pills"><span class="resume-skill-pill">Linux</span><span class="resume-skill-pill">C++</span><span class="resume-skill-pill">Swift</span><span class="resume-skill-pill">Cloudflare</span></div>
         </div>
       </div>
           </div>
@@ -226,6 +231,273 @@
           <div class="resume-section">
             <div class="resume-section-title">Projects</div>
       <div class="project-year-heading">2025 – Present</div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Project Monarch</div>
+        </div>
+        <div class="resume-entry-sub">Q1 2026 – Present | Terakeet</div>
+
+      <ul>
+        <li>Merged 130 pull requests across the Django/GraphQL API and the Nuxt/Vue web app of an internal search analytics platform.</li>
+        <li>Architected 15 new models for a major feature, then replaced 6 legacy models with a single asset model with full change history.</li>
+        <li>Added country support to search reporting end to end, from vendor requests to storage, API, and UI.</li>
+        <li>Moved URL classification onto a durable Postgres-backed queue with retries and automatic reconciliation.</li>
+        <li>Built a CSV upload that lets the sales team supply a report day, with validation and a before/after review.</li>
+        <li>Cut the per-request cost of a search data vendor in half by changing the default queue.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">LLM API Integration</div>
+        </div>
+        <div class="resume-entry-sub">Q3 2026 | Terakeet</div>
+
+      <ul>
+        <li>Added direct LLM API calls to an internal data collection platform for engines that were failing to scrape.</li>
+        <li>Enabled Claude, Gemini, Grok, and Perplexity as engines, controlled by feature switches.</li>
+        <li>Standardized usage, cost, and citation reporting across providers.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">SERP Vendor News &amp; Status Monitor</div>
+        </div>
+        <div class="resume-entry-sub">Q4 2026 | Terakeet</div>
+
+      <ul>
+        <li>Built a FastAPI service that collects release notes, changelogs, and incidents from search data vendors.</li>
+        <li>Checks live vendor status every 2 minutes and posts threaded incident alerts to Slack.</li>
+        <li>Created a Slack app with a Home tab and slash command for current status and recent changes.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">GitHub Workflow Overhaul</div>
+        </div>
+        <div class="resume-entry-sub">Q2 2026 – Q3 2026 | Terakeet</div>
+
+      <ul>
+        <li>Ran API tests in parallel, cutting pytest time by about 30%.</li>
+        <li>Added pull request coverage reports, AI code review with project-specific rules, and automated weekly branch resets.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Cardoku</div>
+        </div>
+        <div class="resume-entry-sub">May 2025 – Present | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://cardoku.com" target="_blank" rel="noopener" class="resume-entry-link">Play it</a>
+      </div>
+      <ul>
+        <li>Designed a sudoku-flavored solitaire game, starting in Python and rebuilding it in Godot for iPhone, iPad, and web.</li>
+        <li>Built daily puzzles, leaderboards, 81 achievements, an interactive tutorial, and in-app purchases.</li>
+        <li>Runs on a Cloudflare backend (Workers, D1, R2), including anonymous play stats with validation and rate limiting.</li>
+        <li>Scripted web, landing page, and TestFlight deploys into one command.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Playlist Roulette</div>
+        </div>
+        <div class="resume-entry-sub">Nov 2026 – Present | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://playlistroulette.app" target="_blank" rel="noopener" class="resume-entry-link">Website</a>
+      </div>
+      <ul>
+        <li>Built an iPhone party game in Swift/SwiftUI where friends guess whose song is playing.</li>
+        <li>Used MusicKit for playback and Multipeer Connectivity for local multiplayer without a game server.</li>
+        <li>Wrote fuzzy matching for song, artist, and album guesses, plus solo play against computer players.</li>
+        <li>Backed by 165+ automated tests; currently in TestFlight beta.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">GHIN-sights (GHIN Alternate Handicap)</div>
+        </div>
+        <div class="resume-entry-sub">Q1 2025 – Present | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://chromewebstore.google.com/detail/ghin-sights/kgcacidkdecamdnhlbmioadbogdajhon" target="_blank" rel="noopener" class="resume-entry-link">Chrome Web Store</a>
+        <a href="https://github.com/jaceiverson/ghin_golf" target="_blank" rel="noopener" class="resume-entry-link">GitHub Repo</a>
+      </div>
+      <ul>
+        <li>Built a pipeline to calculate alternative golf handicap values using internal GHIN APIs.</li>
+        <li>Turned it into GHIN-sights, a Chrome extension published in the Chrome Web Store.</li>
+        <li>Added scoring streaks, a consistency score, and charts, all processed locally in the browser.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Find My Golf Ball</div>
+        </div>
+        <div class="resume-entry-sub">Dec 2026 | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://jaceiverson.com/golf/found-a-ball/" target="_blank" rel="noopener" class="resume-entry-link">See the map</a>
+      </div>
+      <ul>
+        <li>Put QR codes on my golf balls that send me a Telegram message when scanned, then ask the finder where it was.</li>
+        <li>Built the API on a Cloudflare Worker with a D1 database, golf course search, rate limiting, and spam protection.</li>
+        <li>Shows every find on a public map.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Automated Trading Challenge</div>
+        </div>
+        <div class="resume-entry-sub">Dec 2026 – Present | Personal</div>
+
+      <ul>
+        <li>Built a $100 trading experiment where Claude researches a daily pick and places orders through Robinhood's MCP server.</li>
+        <li>Wrote a guard that limits every order by account, size, time of day, and order type, with a kill switch.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Chess.com Dashboard</div>
+        </div>
+        <div class="resume-entry-sub">Dec 2026 | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://jaceiverson.com/chessdata/dashboard/" target="_blank" rel="noopener" class="resume-entry-link">Dashboard</a>
+      </div>
+      <ul>
+        <li>Built a Python script to pull my full game and puzzle history, displayed in an interactive D3.js dashboard.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">SkratchPad</div>
+        </div>
+        <div class="resume-entry-sub">Nov 2026 – Present | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://skratchpad.art" target="_blank" rel="noopener" class="resume-entry-link">Website</a>
+      </div>
+      <ul>
+        <li>Built a free drawing app for kids in Swift/SwiftUI with custom colors, templates, word tracing, and parent controls; in TestFlight beta.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Gyro Playground</div>
+        </div>
+        <div class="resume-entry-sub">Nov 2026 – Present | Personal</div>
+
+      <ul>
+        <li>Built an iPhone and iPad app that charts live motion sensor data, with recording and step counting experiments.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Road Trip</div>
+        </div>
+        <div class="resume-entry-sub">Personal</div>
+
+      <ul>
+        <li>Built an iPhone app showing the next cities on a route as a freeway sign, using MapKit, Live Activities, and WidgetKit.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Buttons</div>
+        </div>
+        <div class="resume-entry-sub">Dec 2026 | Personal</div>
+
+      <ul>
+        <li>Built a simple SwiftUI fidget app for kids with buttons, sliders, and toggles.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Online Family Games</div>
+        </div>
+        <div class="resume-entry-sub">Oct 2026 – Present | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://jaceiverson.com/games/" target="_blank" rel="noopener" class="resume-entry-link">Play</a>
+      </div>
+      <ul>
+        <li>Built browser versions of Rook, Hearts, Camel Up, Cardoku, and Super Tic-Tac-Toe; Rook and Hearts support online play with voice chat.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Corporate B.S. Generator &amp; API</div>
+        </div>
+        <div class="resume-entry-sub">Nov 2026 | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://jaceiverson.com/bs" target="_blank" rel="noopener" class="resume-entry-link">Try it</a>
+      </div>
+      <ul>
+        <li>Built a corporate buzzword phrase generator with a web page and a public API on Cloudflare Workers.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">Lion Street Learning Website</div>
+        </div>
+        <div class="resume-entry-sub">Mar 2026 | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://lionstreetlearning.com" target="_blank" rel="noopener" class="resume-entry-link">Website</a>
+      </div>
+      <ul>
+        <li>Built a responsive, accessible website for a children's speech and educational services practice.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">MTG Cost Tracker</div>
+        </div>
+        <div class="resume-entry-sub">Aug 2025 – Present | Personal</div>
+      <div class="resume-entry-links">
+        <a href="https://github.com/jaceiverson/mtg_cost_tracker" target="_blank" rel="noopener" class="resume-entry-link">GitHub Repo</a>
+      </div>
+      <ul>
+        <li>Tracks daily Magic: The Gathering prices from TCGplayer and sends price charts through an interactive Telegram bot.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">tk-normalizer (PyPI)</div>
+        </div>
+        <div class="resume-entry-sub">Q3 2025 – Q4 2025 | Terakeet</div>
+      <div class="resume-entry-links">
+        <a href="https://pypi.org/project/tk-normalizer/" target="_blank" rel="noopener" class="resume-entry-link">PyPI</a>
+      </div>
+      <ul>
+        <li>Co-maintained an open source Python package that normalizes URLs, and automated publishing to PyPI and Snowflake.</li>
+      </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div class="resume-entry-title">AI Insights Project</div>
+        </div>
+        <div class="resume-entry-sub">Q1 2025 – Q2 2026 | Terakeet</div>
+
+      <ul>
+        <li>Primary engineer on a dbt project turning raw JSON from over 15 sources into 57 models for BI.</li>
+        <li>Incorporated Snowflake AI functions, AWS Comprehend integration, and recursive CTEs for parsing nested JSON with changing schema.</li>
+        <li>Added topic generation and scoring, plus KPI models tracking processing time and missing data.</li>
+        <li>Coordinated dependencies outside of Snowflake, including a Postgres database synced via PeerDB and external AWS Lambda proxies.</li>
+      </ul>
+      </div>
 
       <div class="resume-entry">
         <div class="resume-entry-header">
@@ -242,22 +514,9 @@
 
       <div class="resume-entry">
         <div class="resume-entry-header">
-          <div class="resume-entry-title">AI Insights Project</div>
-        </div>
-        <div class="resume-entry-sub">Terakeet</div>
-
-      <ul>
-        <li>Primary engineer on a dbt project comprising 26 models across 14 unique sources.</li>
-        <li>Incorporated 3 Snowflake AI functions, AWS Comprehend integration, and recursive CTEs for parsing nested JSON with changing schema.</li>
-        <li>Coordinated dependencies outside of Snowflake, including a Postgres database synced via PeerDB and external AWS Lambda proxies.</li>
-      </ul>
-      </div>
-
-      <div class="resume-entry">
-        <div class="resume-entry-header">
           <div class="resume-entry-title">URL Classifier via dbt &amp; Snowflake AI</div>
         </div>
-        <div class="resume-entry-sub">Terakeet</div>
+        <div class="resume-entry-sub">Q3 2025 | Terakeet</div>
 
       <ul>
         <li>Developed a dbt model using custom Snowflake AI functions to classify unique URLs sourced from upstream model outputs.</li>
@@ -268,7 +527,7 @@
         <div class="resume-entry-header">
           <div class="resume-entry-title">AWS Comprehend Pipeline</div>
         </div>
-        <div class="resume-entry-sub">Terakeet</div>
+        <div class="resume-entry-sub">Q3 2025 – Q1 2026 | Terakeet</div>
 
       <ul>
         <li>Developed a pipeline using Prefect, Snowpark, and dbt to extract targeted sentiment analysis from AWS Comprehend.</li>
@@ -279,7 +538,7 @@
         <div class="resume-entry-header">
           <div class="resume-entry-title">TAM Project</div>
         </div>
-        <div class="resume-entry-sub">Q1 2024 – Present | Terakeet</div>
+        <div class="resume-entry-sub">Q1 2024 – Q3 2024 | Terakeet</div>
 
       <ul>
         <li>Developed a distributed pipeline using FastAPI and Prefect with Dask, AWS Elasticache, and Snowflake — targeting 150,000 requests processed per hour.</li>
@@ -293,25 +552,12 @@
         <div class="resume-entry-header">
           <div class="resume-entry-title">Premier League Discord Bot</div>
         </div>
-        <div class="resume-entry-sub">Aug 2024 – Present | Personal</div>
+        <div class="resume-entry-sub">Q2 2024 – Present | Personal</div>
 
       <ul>
-        <li>Built a bot using Fotmob, IMGBB, Discord, and AWS APIs to facilitate weekly game predictions.</li>
+        <li>Built a bot using the football-data, IMGBB, and Discord APIs to facilitate weekly game predictions.</li>
         <li>Used reaction events to track weekly predictions and season-long statistics via JSON data structures.</li>
-      </ul>
-      </div>
-
-      <div class="resume-entry">
-        <div class="resume-entry-header">
-          <div class="resume-entry-title">GHIN Alternate Handicap Calculator</div>
-        </div>
-        <div class="resume-entry-sub">Personal</div>
-      <div class="resume-entry-links">
-        <a href="https://github.com/jaceiverson/ghin_golf" target="_blank" rel="noopener" class="resume-entry-link">GitHub Repo</a>
-      </div>
-      <ul>
-        <li>Built a pipeline to calculate alternative golf handicap values using internal GHIN APIs.</li>
-        <li>Increased insight into playing ability through alternative calculations and visualizations.</li>
+        <li>Migrated from Fotmob to the football-data API in Dec 2026.</li>
       </ul>
       </div>
 
@@ -381,7 +627,7 @@
         <div class="resume-entry-header">
           <div class="resume-entry-title">Asset Graph Project</div>
         </div>
-        <div class="resume-entry-sub">Q1 2023 – Present | Terakeet</div>
+        <div class="resume-entry-sub">Q1 2023 – Q4 2023 | Terakeet</div>
 
       <ul>
         <li>Built a data lake comprising 5 external API sources called via AWS Lambda.</li>
@@ -431,7 +677,7 @@
         <div class="resume-entry-header">
           <div class="resume-entry-title">Python Course Instructor</div>
         </div>
-        <div class="resume-entry-sub">Oct 2021 – Present | Terakeet</div>
+        <div class="resume-entry-sub">Q4 2021 – Q1 2023 | Terakeet</div>
 
       <ul>
         <li>Organized and taught weekly Python courses for team members, from fundamentals through advanced topics.</li>
@@ -639,10 +885,14 @@
           <div class="resume-entry-title">Personal Portfolio Site</div>
         </div>
         <div class="resume-entry-sub">Jan 2020 – Present | Personal</div>
-
+      <div class="resume-entry-links">
+        <a href="https://jaceiverson.com" target="_blank" rel="noopener" class="resume-entry-link">Website</a>
+      </div>
       <ul>
         <li>Designed and built a personal portfolio site with plain HTML, CSS, and vanilla JS.</li>
         <li>Hosted on GitHub Pages with a custom domain via CNAME.</li>
+        <li>Built three APIs on Cloudflare Workers for the site, covering found golf balls, app beta requests, and a phrase generator.</li>
+        <li>Wrote a Python generator that builds the resume page and one-page PDF from a single YAML file.</li>
       </ul>
       </div>
       <div class="project-year-heading">2019</div>

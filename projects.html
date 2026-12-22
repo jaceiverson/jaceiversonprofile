@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css?v=6">
-  <link rel="stylesheet" href="./css/projects.css?v=18">
+  <link rel="stylesheet" href="./css/projects.css?v=19">
   <link rel="stylesheet" href="./css/mini-apps.css?v=4">
   <script src="js/theme.js"></script>
   <!-- Google Analytics -->
@@ -81,11 +81,9 @@
             class="proj-chip-n"></span></button>
         <button type="button" class="proj-chip" data-filter="apps" aria-pressed="false">iPhone apps <span
             class="proj-chip-n"></span></button>
-        <button type="button" class="proj-chip" data-filter="apis" aria-pressed="false">Hidden APIs <span
+        <button type="button" class="proj-chip" data-filter="apis" aria-pressed="false">API projects <span
             class="proj-chip-n"></span></button>
-        <button type="button" class="proj-chip" data-filter="site" aria-pressed="false">On this site <span
-            class="proj-chip-n"></span></button>
-        <button type="button" class="proj-chip" data-filter="tools" aria-pressed="false">Tools &amp; libraries <span
+        <button type="button" class="proj-chip" data-filter="curiosity" aria-pressed="false">Curiosity projects <span
             class="proj-chip-n"></span></button>
       </div>
 
@@ -327,10 +325,10 @@
 
 
 
-          <!-- ===================== Hidden APIs ===================== -->
+          <!-- ===================== API projects ===================== -->
           <section class="proj-group" data-cat="apis" aria-labelledby="g-apis">
             <div class="proj-group-head">
-              <h2 id="g-apis">Hidden APIs</h2>
+              <h2 id="g-apis">API projects</h2>
               <p>Some APIs are public and some you have to go searching for. Thanks, network tools.</p>
             </div>
             <div class="proj-grid">
@@ -370,6 +368,111 @@
                       Get it on Chrome
                     </a>
                     <a href="https://github.com/jaceiverson/ghin_golf" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="pl-discord-bot" data-img="img/pl-discord-bot.png"
+                data-img-alt="Premier League Discord Bot screenshot">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">⚽</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Premier League Discord Bot</span>
+                    <span class="proj-blurb">Weekly Premier League predictions and season standings.</span>
+                    <span class="proj-kind">Discord bot</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>A Discord bot that runs week-to-week Premier League match predictions. Fixtures
+                    and scores come from the football-data API, picks are tracked with Discord reactions, and results
+                    tables are posted as images through IMGBB. It keeps season-long standings too.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag">Discord API</span><span
+                      class="tag tag-accent">football-data API</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="background-auto-updater" data-img="img/snowbasin-background.gif"
+                data-img-alt="Time lapse of an April 2026 snowstorm, from images captured on 4-26-2026">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🖼️</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Background Auto-Updater</span>
+                    <span class="proj-blurb">My desktop wallpaper is a live view of the ski resort.</span>
+                    <span class="proj-kind">Python</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>Automatically updates your desktop wallpaper on a schedule using Python. It pulls images from a
+                    configured source and applies them without any manual steps. Works great for an "image of the day"
+                    page (like NASA's). I set mine up for my local ski resort's mountain camera.</p>
+                  <p>The time lapse above is three days of captured images from a storm, turned into a GIF with Mac
+                    Shortcuts.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag">Automation</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://github.com/jaceiverson/background-auto-updater" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="magic-price-bot">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🃏</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Magic Price Checker Bot</span>
+                    <span class="proj-blurb">Daily Magic: The Gathering card prices, sent to my phone.</span>
+                    <span class="proj-kind">Python · Telegram</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>Tracks Magic: The Gathering cards and products on TCGplayer. Every day it sends me one picture with
+                    a chart for each product, showing the price history and whether it went up or down.</p>
+                  <p>I can manage it all from the chat. Paste a TCGplayer link to start tracking something,
+                    <code>/list</code> to see what's tracked, <code>/remove</code> to drop one, or <code>/check</code>
+                    to get fresh prices right now.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag tag-accent">Telegram Bot API</span>
+                    <span class="tag">TCGplayer API</span>
+                    <span class="tag">Matplotlib</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://github.com/jaceiverson/mtg_cost_tracker" target="_blank" rel="noopener"
+                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View on GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj" id="aoc-util">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">🎄</span>
+                  <span class="proj-text">
+                    <span class="proj-name">Advent of Code Utility</span>
+                    <span class="proj-blurb">Pulls each day's input and sets up the files, so I can just solve.</span>
+                    <span class="proj-kind">Python</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>If you've heard of Advent of Code you know it's great. This utility (mostly for me) automates
+                    pulling each day's input and creating the files, so I can focus on solving the puzzles Eric puts
+                    out. It also keeps a star summary in my README.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span><span class="tag">Automation</span><span class="tag">Web
+                      Scraping</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="https://github.com/jaceiverson/aoc-util" target="_blank" rel="noopener"
                       class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
                         <use href="#i-github" />
                       </svg>View on GitHub</a>
@@ -428,37 +531,81 @@
                 </div>
               </article>
 
-              <article class="proj" id="pl-discord-bot" data-img="img/pl-discord-bot.png"
-                data-img-alt="Premier League Discord Bot screenshot">
+            </div>
+          </section>
+
+          <!-- ===================== Curiosity projects ===================== -->
+          <section class="proj-group" data-cat="curiosity" aria-labelledby="g-curiosity">
+            <div class="proj-group-head">
+              <h2 id="g-curiosity">Curiosity projects</h2>
+              <p>The great thing about AI, is it allows me to take ideas I am curious about, and build them in ways I
+                never could before.</p>
+            </div>
+            <div class="proj-grid">
+
+              <article class="proj" id="find-my-golf-ball">
                 <button type="button" class="proj-tile" aria-haspopup="dialog">
-                  <span class="proj-icon" aria-hidden="true">⚽</span>
+                  <span class="proj-icon" aria-hidden="true">⛳</span>
                   <span class="proj-text">
-                    <span class="proj-name">Premier League Discord Bot</span>
-                    <span class="proj-blurb">Weekly Premier League predictions and season standings.</span>
-                    <span class="proj-kind">Discord bot</span>
+                    <span class="proj-name">Find My Golf Ball</span>
+                    <span class="proj-blurb">I lose a lot of golf balls. Now they text me.</span>
+                    <span class="proj-kind">Web · API · Telegram</span>
                   </span>
                 </button>
                 <div class="proj-detail" hidden>
-                  <p>A Discord bot that runs week-to-week Premier League match predictions. It uses the Fotmob, IMGBB,
-                    Discord and AWS APIs, with reaction events to track weekly picks and season-long statistics.
-                    Involves some spoofing, including Selenium drivers, to get an active cookie so the API works.</p>
+                  <p>My golf balls have a QR code on them. Scan one and my phone gets a Telegram message, then you land
+                    on a form to tell me the course, the hole and where it was hiding. Every find goes on a map.</p>
+                  <p>It all runs on one Cloudflare Worker. It handles the QR redirect, the course search (OpenStreetMap
+                    data) and the API behind the form and map, and saves everything in a D1 database. Rate limiting and
+                    a honeypot field keep the spam out.</p>
+                  <p>The finds are public if you want to play with them: <code>jaceiverson.com/api/golf/finds</code>.
+                  </p>
                   <div class="card-tags">
-                    <span class="tag">Python</span><span class="tag">Discord API</span><span
-                      class="tag tag-accent">AWS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag tag-accent">Cloudflare Workers</span>
+                    <span class="tag">D1</span>
+                    <span class="tag">Telegram Bot API</span>
+                    <span class="tag">Leaflet</span>
+                  </div>
+                  <div class="proj-links">
+                    <a href="golf/found-a-ball/" class="btn btn-navy btn-sm"><svg width="16" height="16"
+                        aria-hidden="true">
+                        <use href="#i-link" />
+                      </svg>See the map</a>
+                    <a href="https://github.com/jaceiverson/jaceiversonprofile/tree/master/workers/golf-api"
+                      target="_blank" rel="noopener" class="btn btn-navy btn-sm"><svg width="16" height="16"
+                        aria-hidden="true">
+                        <use href="#i-github" />
+                      </svg>View the Worker</a>
                   </div>
                 </div>
               </article>
 
-            </div>
-          </section>
-
-          <!-- ===================== On this site ===================== -->
-          <section class="proj-group" data-cat="site" aria-labelledby="g-site">
-            <div class="proj-group-head">
-              <h2 id="g-site">On this site</h2>
-              <p>Things you can try right here.</p>
-            </div>
-            <div class="proj-grid">
+              <article class="proj" id="trading-bot">
+                <button type="button" class="proj-tile" aria-haspopup="dialog">
+                  <span class="proj-icon" aria-hidden="true">📈</span>
+                  <span class="proj-text">
+                    <span class="proj-name">$100 Trading Bot</span>
+                    <span class="proj-blurb">Claude day trades $100 and texts me how it went.</span>
+                    <span class="proj-kind">Python · Telegram</span>
+                  </span>
+                </button>
+                <div class="proj-detail" hidden>
+                  <p>A game to see if Claude can beat the S&amp;P 500 with $100. Every weekday morning it researches the
+                    news, picks a stock and sends me the plan on Telegram. Then it places the trade on Robinhood,
+                    manages the stop and target, and messages me each fill and a wrap-up at the end of the day. I can
+                    message the bot with questions too.</p>
+                  <p>It doesn't get free rein. A separate guard script checks every order for the right account, size,
+                    time of day and order type, and there's a kill switch if the account drops too low.</p>
+                  <p>Just an experiment with money I'm fine losing. Definitely not financial advice.</p>
+                  <div class="card-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag tag-accent">Claude Code</span>
+                    <span class="tag">Robinhood MCP</span>
+                    <span class="tag">Telegram Bot API</span>
+                  </div>
+                </div>
+              </article>
 
               <article class="proj" id="games">
                 <button type="button" class="proj-tile" aria-haspopup="dialog">
@@ -505,97 +652,6 @@
                   </div>
                   <div class="proj-links">
                     <a href="bs" class="btn btn-navy btn-sm">Generate some B.S.</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="proj" id="portfolio-site">
-                <button type="button" class="proj-tile" aria-haspopup="dialog">
-                  <span class="proj-icon" aria-hidden="true">🌐</span>
-                  <span class="proj-text">
-                    <span class="proj-name">This Site</span>
-                    <span class="proj-blurb">Plain HTML and CSS, a Python resume generator, and a dark mode.</span>
-                    <span class="proj-kind">Web</span>
-                  </span>
-                </button>
-                <div class="proj-detail" hidden>
-                  <p>This site, built from scratch (kinda, I mean thanks AI) with plain HTML, CSS and a Python-powered
-                    resume generator. Hosted on GitHub Pages with a custom domain. I think it looks pretty neat and
-                    you're here, so it must be alright.</p>
-                  <div class="card-tags">
-                    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Python</span><span
-                      class="tag tag-accent">GitHub Pages</span>
-                  </div>
-                  <div class="proj-links">
-                    <a href="https://github.com/jaceiverson/jaceiversonprofile" target="_blank" rel="noopener"
-                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
-                        <use href="#i-github" />
-                      </svg>View on GitHub</a>
-                  </div>
-                </div>
-              </article>
-
-            </div>
-          </section>
-
-          <!-- ===================== Tools & libraries ===================== -->
-          <section class="proj-group" data-cat="tools" aria-labelledby="g-tools">
-            <div class="proj-group-head">
-              <h2 id="g-tools">Tools &amp; libraries</h2>
-              <p>Small utilities that save me time.</p>
-            </div>
-            <div class="proj-grid">
-
-              <article class="proj" id="background-auto-updater" data-img="img/snowbasin-background.gif"
-                data-img-alt="Time lapse of an April 2026 snowstorm, from images captured on 4-26-2026">
-                <button type="button" class="proj-tile" aria-haspopup="dialog">
-                  <span class="proj-icon" aria-hidden="true">🖼️</span>
-                  <span class="proj-text">
-                    <span class="proj-name">Background Auto-Updater</span>
-                    <span class="proj-blurb">My desktop wallpaper is a live view of the ski resort.</span>
-                    <span class="proj-kind">Python</span>
-                  </span>
-                </button>
-                <div class="proj-detail" hidden>
-                  <p>Automatically updates your desktop wallpaper on a schedule using Python. It pulls images from a
-                    configured source and applies them without any manual steps. Works great for an "image of the day"
-                    page (like NASA's). I set mine up for my local ski resort's mountain camera.</p>
-                  <p>The time lapse above is three days of captured images from a storm, turned into a GIF with Mac
-                    Shortcuts.</p>
-                  <div class="card-tags">
-                    <span class="tag">Python</span><span class="tag">Automation</span>
-                  </div>
-                  <div class="proj-links">
-                    <a href="https://github.com/jaceiverson/background-auto-updater" target="_blank" rel="noopener"
-                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
-                        <use href="#i-github" />
-                      </svg>View on GitHub</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="proj" id="aoc-util">
-                <button type="button" class="proj-tile" aria-haspopup="dialog">
-                  <span class="proj-icon" aria-hidden="true">🎄</span>
-                  <span class="proj-text">
-                    <span class="proj-name">Advent of Code Utility</span>
-                    <span class="proj-blurb">Pulls each day's input and sets up the files, so I can just solve.</span>
-                    <span class="proj-kind">Python</span>
-                  </span>
-                </button>
-                <div class="proj-detail" hidden>
-                  <p>If you've heard of Advent of Code you know it's great. This utility (mostly for me) automates
-                    pulling each day's input and creating the files, so I can focus on solving the puzzles Eric puts
-                    out. It also keeps a star summary in my README.</p>
-                  <div class="card-tags">
-                    <span class="tag">Python</span><span class="tag">Automation</span><span class="tag">Web
-                      Scraping</span>
-                  </div>
-                  <div class="proj-links">
-                    <a href="https://github.com/jaceiverson/aoc-util" target="_blank" rel="noopener"
-                      class="btn btn-navy btn-sm"><svg width="16" height="16" aria-hidden="true">
-                        <use href="#i-github" />
-                      </svg>View on GitHub</a>
                   </div>
                 </div>
               </article>
