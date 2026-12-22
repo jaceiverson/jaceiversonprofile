@@ -14,6 +14,7 @@
   <!-- Bump ?v= whenever the CSS changes, or phones can pair new HTML with a stale cached stylesheet -->
   <link rel="stylesheet" href="../css/style.css?v=5">
   <link rel="stylesheet" href="../css/cardoku.css?v=7">
+  <link rel="stylesheet" href="../css/cardoku-calculator.css?v=1">
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175301597-1"></script>
   <script>
@@ -74,6 +75,11 @@
         <a href="https://cardoku.com" target="_blank" rel="noopener">cardoku.com</a>.
         Including daily challenges and daily leaderboards.
       </p>
+
+      <div class="calc-tabs" role="tablist" aria-label="Cardoku views">
+        <button type="button" class="calc-tab active" role="tab" aria-selected="true" data-tab="play">Play</button>
+        <button type="button" class="calc-tab" role="tab" aria-selected="false" data-tab="calc">Score Calculator</button>
+      </div>
 
       <div class="cdk" id="cardoku">
 
@@ -147,6 +153,34 @@
           </div>
         </aside>
       </div>
+
+      <!-- Score Calculator tab: score a manual game played with real cards (rules match cardoku-godot) -->
+      <section class="calc" id="calcPanel" aria-label="Score calculator">
+        <div class="calc-top">
+          <div class="calc-total"><b id="calcTotal">0</b><span>Score</span></div>
+          <dl class="calc-summary">
+            <dt>Sets complete</dt><dd id="calcComplete">0 / 27</dd>
+            <dt>Sets total</dt><dd id="calcSetsTotal">0</dd>
+            <dt>Discard penalty</dt><dd id="calcPenalty">0</dd>
+          </dl>
+          <label class="calc-field">Discards (9 pts each)
+            <input type="number" id="calcDiscards" min="0" step="1" value="0" inputmode="numeric">
+          </label>
+          <button type="button" class="btn btn-outline btn-sm calc-clear" id="calcClear">Clear</button>
+        </div>
+        <p class="calc-help">Tick <b>Completed</b> for each row, column, or box you filled. Then tick the bonuses it
+          earned. They add up: Clean ×2, Flush ×2, Straight ×3 (includes Clean), Royal ×2 (includes Straight and Flush).
+          A box Royal has to run A 2 3 on top; otherwise it's a Straight Flush (×7), so tick Clean, Flush, and Straight.</p>
+        <div class="calc-list">
+          <div class="calc-columns" aria-hidden="true">
+            <span>Set</span><span>Base</span><span>Completed</span>
+            <span class="calc-col-clean">Clean ×2</span><span class="calc-col-flush">Flush ×2</span>
+            <span class="calc-col-straight">Straight ×3</span><span class="calc-col-royal">Royal ×2</span>
+            <span>Mult</span><span>Points</span>
+          </div>
+          <div id="calcBody"></div>
+        </div>
+      </section>
 
       <details class="cdk-rules cdk-section" data-section="rules">
         <summary class="section-header">
@@ -452,6 +486,7 @@
   </script>
   <script src="../js/cardoku.js?v=2"></script>
   <script src="../js/cardoku-transfer.js?v=2"></script>
+  <script src="../js/cardoku-calculator.js?v=1"></script>
 </body>
 
 </html>

@@ -1,0 +1,269 @@
+/* Cardoku score calculator (games/cardoku.html, js/cardoku-calculator.js) */
+
+.calc-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  border-bottom: 2px solid var(--warm-dark);
+}
+
+.calc-tab {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.calc-tab:hover { opacity: 1; }
+
+.calc-tab.active {
+  opacity: 1;
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.calc {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--warm-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+/* Stays on screen while you scroll the sets, just under the site's sticky navbar (its height is set in JS) */
+.calc-top {
+  position: sticky;
+  top: var(--calc-top-offset, 0px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: -1.25rem -1.25rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--warm-dark);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.calc-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background: var(--warm);
+  border: 1px solid var(--warm-dark);
+}
+
+.calc-total b {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.calc-total span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.calc-summary {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.15rem 0.6rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.calc-summary dt { opacity: 0.75; }
+.calc-summary dd { margin: 0; text-align: right; font-weight: 600; color: var(--navy); }
+
+.calc-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--navy);
+}
+
+.calc-field input {
+  width: 4.5rem;
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--warm-dark);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+}
+
+.calc-clear { margin-left: auto; min-height: 44px; }
+
+.calc-help {
+  margin: 0 0 1rem;
+  color: var(--navy);
+  opacity: 0.8;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Desktop: one aligned row per set. Each set is a grid; the column labels use the same template. */
+.calc-columns,
+.calc-set {
+  display: grid;
+  grid-template-columns: 96px 64px 130px repeat(4, minmax(96px, 1fr)) 64px 84px;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+}
+
+.calc-columns {
+  padding: 0.4rem 0.6rem;
+  background: var(--warm);
+  border: 1px solid var(--warm-dark);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.calc-group {
+  border: 1px solid var(--warm-dark);
+  border-top: 0;
+}
+
+.calc-group:first-of-type {
+  border-top: 0;
+}
+
+.calc-group-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0.6rem;
+  background: var(--warm-dark);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.calc-group-head::-webkit-details-marker { display: none; }
+
+.calc-count { font-weight: 600; opacity: 0.8; }
+
+.calc-set {
+  padding: 0.5rem 0.6rem;
+  border-top: 1px solid var(--warm-dark);
+  color: var(--navy);
+  font-size: 0.92rem;
+}
+
+/* On desktop the set's head and bonus chips sit in the one grid, in column order */
+.calc-set-head,
+.calc-bonuses { display: contents; }
+
+.calc-set-name { font-weight: 600; }
+.calc-set-base { opacity: 0.75; }
+.calc-mult { text-align: center; font-weight: 600; order: 8; }
+.calc-points { text-align: right; font-weight: 700; order: 9; }
+.calc-chip-clean { order: 4; }
+.calc-chip-flush { order: 5; }
+.calc-chip-straight { order: 6; }
+.calc-chip-royal { order: 7; }
+
+.calc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--warm-dark);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calc-chip:hover { border-color: var(--accent); }
+
+.calc-chip:has(.calc-check:checked) {
+  background: rgba(19, 154, 67, 0.14);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.calc-check {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.calc-chip-text { line-height: 1.15; min-width: 0; }
+
+/* Phones: each set is a card, with big chips for its bonuses */
+@media (max-width: 640px) {
+  .calc { padding: 0.9rem; }
+
+  .calc-top { margin: -0.9rem -0.9rem 0.9rem; padding: 0.6rem 0.9rem; }
+
+  .calc-columns { display: none; }
+
+  .calc-group {
+    border: 0;
+    margin-bottom: 0.75rem;
+  }
+
+  .calc-group-head {
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.75rem;
+  }
+
+  .calc-set {
+    display: block;
+    margin-top: 0.5rem;
+    padding: 0.7rem;
+    border: 1px solid var(--warm-dark);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .calc-set-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+  }
+
+  .calc-set-name { font-size: 1.05rem; flex: 1 1 auto; }
+  .calc-points { font-size: 1.05rem; order: 0; }
+  .calc-mult { order: 0; }
+
+  .calc-bonuses {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .calc-chip { justify-content: center; }
+  .calc-chip-done { order: 0; }
+}
