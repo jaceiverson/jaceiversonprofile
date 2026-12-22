@@ -218,6 +218,11 @@
         panel.style.display = showCalc ? 'block' : 'none';
       });
     });
+
+    // A link to games/cardoku#calc (the games page "Scorepad" button) opens the calculator
+    if (location.hash === '#calc') {
+      document.querySelector('.calc-tab[data-tab="calc"]').click();
+    }
   }
 
   // The site's navbar is sticky at the top, so the score bar has to sit below it
