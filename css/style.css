@@ -544,7 +544,12 @@ h3 { font-size: 1.2rem; font-weight: 600; }
 .link-icon-linkedin { background: #0077b5; color: #fff; }
 .link-icon-email    { background: var(--accent-100); color: var(--accent); }
 .link-icon-resume   { background: var(--navy-50);    color: var(--navy); }
-.link-icon-app      { object-fit: cover; }
+/* App icons: same rounding and shadow as .apps-list .proj-icon in projects.css */
+.link-icon-app {
+  object-fit: cover;
+  border-radius: 22.5%;
+  box-shadow: 0 1px 2px rgba(20, 54, 66, 0.22), 0 3px 8px rgba(20, 54, 66, 0.20);
+}
 
 .link-info {}
 .link-name {
