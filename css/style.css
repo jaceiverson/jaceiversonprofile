@@ -544,6 +544,7 @@ h3 { font-size: 1.2rem; font-weight: 600; }
 .link-icon-linkedin { background: #0077b5; color: #fff; }
 .link-icon-email    { background: var(--accent-100); color: var(--accent); }
 .link-icon-resume   { background: var(--navy-50);    color: var(--navy); }
+.link-icon-app      { object-fit: cover; }
 
 .link-info {}
 .link-name {
