@@ -28,3 +28,8 @@ database_id = "ba15b706-d37a-4dcf-b056-24a90748056a"
 #   TELEGRAM_BOT_TOKEN  from @BotFather; with TELEGRAM_CHAT_ID, sends you an alert per find
 #   TELEGRAM_CHAT_ID    your chat id with the bot
 #   IP_SALT           any random string; salts the IP hash used for rate limiting
+
+# Save Worker logs, including why Turnstile rejected a submission.
+# Dashboard: Workers & Pages > golf-api > Observability.
+[observability]
+enabled = true

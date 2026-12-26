@@ -217,13 +217,17 @@ async function photon(q, cf, limit) {
 }
 
 async function verifyTurnstile(secret, token, ip) {
-  if (!token) return false;
+  if (!token) {
+    console.warn('turnstile rejected: no token sent');
+    return false;
+  }
   const form = new FormData();
   form.append('secret', secret);
   form.append('response', token);
   form.append('remoteip', ip);
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
   const out = await res.json();
+  if (!out.success) console.warn('turnstile rejected', out['error-codes'], out.hostname);
   return out.success === true;
 }
 
