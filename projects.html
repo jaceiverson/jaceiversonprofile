@@ -311,6 +311,7 @@
               <textarea name="why" id="betaWhy" rows="3" required
                 placeholder="How you'd use it, what you hope it does, or what you'd test."></textarea>
             </label>
+            <div class="beta-wide" id="betaTurnstile"></div>
             <div class="beta-submit beta-wide">
               <button type="submit" class="btn btn-primary" id="betaSend">Send my request</button>
               <p class="beta-note" id="betaNote">I'll send a TestFlight invite to your email.
@@ -1197,11 +1198,49 @@
         });
       });
 
+      // Cloudflare Turnstile bot check, the same widget as golf/found-a-ball (workers/beta-api verifies it).
+      // Loaded when the beta section is first opened. Off outside jaceiverson.com, the only place the key works.
+      const TURNSTILE_SITE_KEY = location.hostname === 'jaceiverson.com' ? '0x4AAAAAAGdtaNg4o4nDW_s6' : '';
+      let turnstileId = null;
+      let turnstileFailed = false;
+      let turnstileLoading = false;
+      function loadTurnstile() {
+        if (!TURNSTILE_SITE_KEY || turnstileLoading) return;
+        turnstileLoading = true;
+        window.onBetaTurnstileLoad = () => {
+          turnstileId = turnstile.render('#betaTurnstile', {
+            sitekey: TURNSTILE_SITE_KEY,
+            action: 'beta',
+            appearance: 'interaction-only',
+            callback: () => { turnstileFailed = false; },
+            'error-callback': () => { turnstileFailed = true; },
+          });
+        };
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onBetaTurnstileLoad&render=explicit';
+        s.async = true;
+        s.onerror = () => { turnstileFailed = true; };
+        document.head.appendChild(s);
+      }
+      const betaDetails = document.getElementById('beta');
+      betaDetails.addEventListener('toggle', () => { if (betaDetails.open) loadTurnstile(); });
+      if (betaDetails.open) loadTurnstile();
+
       // Sends the request to Telegram through workers/beta-api. If that can't be reached,
       // falls back to the visitor's email app (emailFallback).
       const betaSend = document.getElementById('betaSend');
       const betaNote = document.getElementById('betaNote');
       async function sendBeta(data, emailFallback) {
+        if (TURNSTILE_SITE_KEY) {
+          const token = turnstileId !== null ? turnstile.getResponse(turnstileId) : '';
+          if (!token && turnstileFailed) {   // blocked or down: don't leave them stuck
+            betaError.textContent = "Couldn't send it from here, so your email app will open with your request filled in.";
+            emailFallback();
+            return;
+          }
+          if (!token) { betaError.textContent = "Still checking you're not a robot. Try again in a second."; return; }
+          data.turnstile = token;
+        }
         betaSend.disabled = true;
         betaSend.textContent = 'Sending…';
         try {
@@ -1224,6 +1263,7 @@
           emailFallback();
         } finally {
           if (betaSend.textContent !== 'Sent!') { betaSend.disabled = false; betaSend.textContent = 'Send my request'; }
+          if (turnstileId !== null) turnstile.reset(turnstileId);   // each token works once
         }
       }
 

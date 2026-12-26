@@ -138,7 +138,13 @@ async function notify(env, f, note) {
 
 // Each QR scan: a row in the SCANS database (bots included, flagged), then a Telegram alert
 // for real visitors. Skips link-preview bots so a shared link doesn't ping.
+// Past SCAN_LIMIT (wrangler.toml) a scan is neither saved nor sent; the finder is redirected either way.
 async function notifyScan(request, env) {
+  if (env.SCAN_LIMIT) {
+    const { success } = await env.SCAN_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' });
+    if (!success) return;
+  }
+
   const ua = request.headers.get('User-Agent') || '';
   const isBot = /bot|crawler|spider|preview|facebookexternalhit|slack|whatsapp|telegram|discord/i.test(ua);
   const cf = request.cf || {};

@@ -23,6 +23,13 @@ binding = "SCANS"
 database_name = "golf-scans"
 database_id = "ba15b706-d37a-4dcf-b056-24a90748056a"
 
+# QR scans (/B): at most 5 a minute from one address are saved and sent to Telegram. Past that the finder
+# is still redirected. namespace_id is any number unique to this account (beta-api uses 2001).
+[[ratelimits]]
+name = "SCAN_LIMIT"
+namespace_id = "2002"
+simple = { limit = 5, period = 60 }
+
 # Optional secrets (wrangler secret put NAME):
 #   TURNSTILE_SECRET  turns on the Cloudflare Turnstile check
 #   TELEGRAM_BOT_TOKEN  from @BotFather; with TELEGRAM_CHAT_ID, sends you an alert per find

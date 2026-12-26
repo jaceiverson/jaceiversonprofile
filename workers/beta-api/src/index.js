@@ -1,8 +1,9 @@
 // Beta sign-ups for the iPhone apps on jaceiverson.com/projects.
 //
-//   POST /api/beta  {name, email, apps: [...], why, website}  ->  {"ok": true}
+//   POST /api/beta  {name, email, apps: [...], why, website, turnstile}  ->  {"ok": true}
 //
 // Each request is sent to Telegram with the same bot as golf-api (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID).
+// `turnstile` is the page's Cloudflare Turnstile token, checked when the TURNSTILE_SECRET secret is set.
 // `website` is a honeypot: people never see it, bots fill it in.
 
 const ORIGINS = ['https://jaceiverson.com', 'https://www.jaceiverson.com'];
@@ -52,6 +53,10 @@ export default {
       if (!why) problems.push('why you want to join');
       if (problems.length) return json({ error: `Please add ${problems.join(', ')}.` }, 400);
 
+      if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env.TURNSTILE_SECRET, body.turnstile, ip))) {
+        return json({ error: "Couldn't verify you're human. Refresh and try again." }, 400);
+      }
+
       if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) throw new Error('Telegram secrets are not set');
       const text = [
         '🧪 Beta request',
@@ -76,3 +81,18 @@ export default {
     }
   },
 };
+
+async function verifyTurnstile(secret, token, ip) {
+  if (typeof token !== 'string' || !token) {
+    console.warn('turnstile rejected: no token sent');
+    return false;
+  }
+  const form = new FormData();
+  form.append('secret', secret);
+  form.append('response', token);
+  form.append('remoteip', ip);
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+  const out = await res.json();
+  if (!out.success) console.warn('turnstile rejected', out['error-codes'], out.hostname);
+  return out.success === true;
+}

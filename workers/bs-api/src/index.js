@@ -12,7 +12,7 @@ function phrase() {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== '/api/bs' && url.pathname !== '/api/bs/') {
       return fetch(request);
@@ -22,6 +22,14 @@ export default {
       'Access-Control-Allow-Origin': '*',
       'Cache-Control': 'no-store',
     };
+    if (env.LIMITER) {
+      const { success } = await env.LIMITER.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' });
+      if (!success) {
+        return Response.json({ error: 'Too many requests. Try again in a few seconds.' },
+          { status: 429, headers: { ...headers, 'Retry-After': '10' } });
+      }
+    }
+
     const bs = phrase();
     if (url.searchParams.get('format') === 'text') {
       return new Response(bs + '\n', { headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -7,3 +7,10 @@ workers_dev = false
 routes = [
   { pattern = "jaceiverson.com/api/bs*", zone_name = "jaceiverson.com" },
 ]
+
+# About one phrase a second from one address: 10 per 10 seconds (the period can only be 10 or 60). namespace_id is any number unique to this account
+# (beta-api uses 2001, golf-api 2002).
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2003"
+simple = { limit = 10, period = 10 }

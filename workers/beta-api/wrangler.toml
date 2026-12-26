@@ -17,3 +17,4 @@ simple = { limit = 3, period = 60 }
 # Secrets (wrangler secret put NAME), the same bot and chat as golf-api:
 #   TELEGRAM_BOT_TOKEN  from @BotFather
 #   TELEGRAM_CHAT_ID    your chat id with the bot
+#   TURNSTILE_SECRET    turns on the Turnstile check (same widget and secret as golf-api)
